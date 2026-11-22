@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+
+  <!-- ======================================================
+       kultur-bosanska-kahva.html
+       Kultur-Beitrag: Bosanska kahva – mehr als nur ein Kaffee | LinguaBosna
+       Rubrik: Essen & Trinken · Typ: Erklärstück
+       Erstellt aus TEMPLATE_Kultur_Beitrag.html – Regeln in
+       WORKFLOW_Kultur.md.
+
+       Besonderheit: Das Reihenfolge-Spiel (Block 4). Der Nutzer tippt
+       die sechs Schritte des Kaffee-Rituals der Reihe nach an. ALLE
+       Texte des Spiels (Schritte bosnisch + deutsch, Tetka-Fata-
+       Hinweise, Schlusssätze) stehen an EINER Stelle: im JSON-Block
+       id="kahvaDaten" am Ende der Datei. Das Skript darunter liest
+       nur aus und mischt die Buttons.
+
+       Wortformen nach vokabeln_flat.json: „džezva“ (Entscheidung Alen,
+       22.11.2026 – die gesprochene Form „đezva“ wird im Text einmal
+       genannt) und „rahat-lokum“ mit Bindestrich.
+
+       Zubereitung: Die Quellen beschreiben verschiedene Familien-
+       varianten (Wasser zuerst / Kaffee zuerst in die vorgewärmte
+       Kanne, Wasser abgießen ja/nein). Im Spiel stehen deshalb nur
+       Schritte, deren Reihenfolge in ALLEN Varianten gleich ist.
+       ====================================================== -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ── SEO ─────────────────────────────────────────────────── -->
+  <title>LinguaBosna – Bosanska kahva: mehr als nur ein Kaffee</title>
+  <meta name="description" content="Džezva, fildžan, rahat-lokum: Warum „popiti kahvu“ in Bosnien Zeit füreinander heißt und wie bosanska kahva gekocht wird – mit Ritual-Spiel.">
+  <link rel="canonical" href="https://linguabosna.com/Code/5_Kultur/kultur-bosanska-kahva.html">
+
+  <!-- ── Open Graph ─────────────────────────────────────────────── -->
+  <meta property="og:type"        content="article">
+  <meta property="og:title"       content="LinguaBosna – Bosanska kahva: mehr als nur ein Kaffee">
+  <meta property="og:description" content="Džezva, fildžan, rahat-lokum: Warum „popiti kahvu“ in Bosnien Zeit füreinander heißt und wie bosanska kahva gekocht wird – mit Ritual-Spiel.">
+  <meta property="og:url"         content="https://linguabosna.com/Code/5_Kultur/kultur-bosanska-kahva.html">
+  <meta property="og:image"       content="https://linguabosna.com/Bilder/logo/Logo-Version2.png">
+  <meta property="og:site_name"   content="LinguaBosna">
+  <meta property="og:locale"      content="de_DE">
+
+  <!-- ── Twitter Card ───────────────────────────────────────────── -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="LinguaBosna – Bosanska kahva: mehr als nur ein Kaffee">
+  <meta name="twitter:description" content="Džezva, fildžan, rahat-lokum: Warum „popiti kahvu“ in Bosnien Zeit füreinander heißt und wie bosanska kahva gekocht wird – mit Ritual-Spiel.">
+  <meta name="twitter:image"       content="https://linguabosna.com/Bilder/logo/Logo-Version2.png">
+
+  <link rel="stylesheet" href="/Code/Style.css">
+  <link rel="stylesheet" href="/Code/5_Kultur/Style_5_Kultur.css">
+  <script src="/Code/LB_main.js" defer></script>
+  <script src="/Code/5_Kultur/kultur.js" defer></script>
+
+  <!-- Google Fonts (Pflicht) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome (Pflicht) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- ── Favicon (LinguaBosna-Logo) ───────────────────────────── -->
+  <link rel="icon" type="image/png" href="/Bilder/favicon/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/Bilder/favicon/favicon.svg" />
+  <link rel="shortcut icon" href="/Bilder/favicon/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/Bilder/favicon/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="LinguaBosna" />
+  <link rel="manifest" href="/Bilder/favicon/site.webmanifest" />
+
+  <!-- ── Strukturierte Daten (schema.org / JSON-LD) ─────────────── -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Bosanska kahva – mehr als nur ein Kaffee",
+        "description": "Džezva, fildžan, rahat-lokum: Warum „popiti kahvu“ in Bosnien Zeit füreinander heißt und wie bosanska kahva gekocht wird – mit Ritual-Spiel.",
+        "url": "https://linguabosna.com/Code/5_Kultur/kultur-bosanska-kahva.html",
+        "mainEntityOfPage": "https://linguabosna.com/Code/5_Kultur/kultur-bosanska-kahva.html",
+        "image": "https://linguabosna.com/Bilder/logo/Logo-Version2.png",
+        "inLanguage": "de",
+        "datePublished": "2026-11-22",
+        "dateModified": "2026-11-22",
+        "isAccessibleForFree": true,
+        "articleSection": "Kultur – Essen & Trinken",
+        "author":    { "@type": "Organization", "name": "LinguaBosna", "url": "https://linguabosna.com/" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "LinguaBosna",
+          "url": "https://linguabosna.com/",
+          "logo": { "@type": "ImageObject", "url": "https://linguabosna.com/Bilder/logo/Logo-Version2.png" }
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Kultur", "item": "https://linguabosna.com/Code/5_Kultur/kultur-uebersicht.html" },
+          { "@type": "ListItem", "position": 2, "name": "Bosanska kahva – mehr als nur ein Kaffee" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+</head>
+<body class="kultur-beitrag">
+
+  <div id="header"></div>
+
+  <main>
+
+    <!-- =====================================================
+         BLOCK 1 — KOPF
+         ===================================================== -->
+    <nav class="breadcrumb" aria-label="Brotkrümel-Navigation">
+      <a href="/Code/5_Kultur/kultur-uebersicht.html">Kultur</a>
+      <span class="breadcrumb-sep" aria-hidden="true"><i class="fas fa-chevron-right"></i></span>
+      <span lang="bs">Bosanska kahva</span>
+    </nav>
+
+    <span class="kultur-rubrik">Essen &amp; Trinken</span>
+    <h1><span lang="bs">Bosanska kahva</span> – mehr als nur ein Kaffee</h1>
+    <p class="kultur-unterzeile">Wer in Bosnien „Komm auf einen Kaffee“ sagt, meint selten fünf Minuten – eher den ganzen Nachmittag.</p>
+    <p class="kultur-meta"><i class="far fa-clock" aria-hidden="true"></i>3 Min. Lesezeit</p>
+
+    <!-- Kopfbild: eigene SVG-Illustration (keine Bildrechte nötig).
+         Von der Seite gesehen: ein Kupfertablett (tacna), darauf links
+         eine Zuckerschale mit Würfeln, in der Mitte die džezva mit
+         langem Griff und Dampf, davor ein Tellerchen rahat-lokum,
+         rechts zwei fildžani ohne Henkel. Ein fildžan ist einmal als
+         <g id="fildzanForm"> definiert und wird zweimal benutzt.
+         Rein dekorativ (aria-hidden), die Bildunterschrift sagt,
+         worum es geht. -->
+    <figure class="kultur-bild">
+      <svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="kahvaVerlauf" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#0A3D62"/>
+            <stop offset="1" stop-color="#1a5876"/>
+          </linearGradient>
+          <!-- Ein fildžan: Porzellan, ohne Henkel, mit blauem Rand,
+               Goldpunkten und Kaffee samt Schaum obendrauf -->
+          <g id="fildzanForm">
+            <path d="M-32 0 L32 0 Q30 34 16 48 L-16 48 Q-30 34 -32 0 Z" fill="#fbf8f2" stroke="#e1d9c9" stroke-width="2"/>
+            <path d="M-31 9 Q0 13 31 9" fill="none" stroke="#0A3D62" stroke-width="4"/>
+            <g fill="#F4C542">
+              <circle cx="-14" cy="25" r="3"/>
+              <circle cx="0" cy="27" r="3"/>
+              <circle cx="14" cy="25" r="3"/>
+            </g>
+            <ellipse cx="0" cy="0" rx="32" ry="6" fill="#5a3418"/>
+            <ellipse cx="0" cy="0" rx="23" ry="4" fill="#b8865a"/>
+            <rect x="-14" y="48" width="28" height="6" rx="2" fill="#efe8da"/>
+          </g>
+        </defs>
+        <rect width="800" height="300" rx="14" fill="url(#kahvaVerlauf)"/>
+
+        <!-- Dezente Goldpunkte als Schmuck -->
+        <g fill="#F4C542" fill-opacity="0.5">
+          <circle cx="80" cy="60" r="4"/>
+          <circle cx="120" cy="120" r="3"/>
+          <circle cx="690" cy="55" r="3"/>
+          <circle cx="740" cy="120" r="4"/>
+        </g>
+
+        <!-- Tablett (tacna), Kupfer, leicht von oben gesehen -->
+        <ellipse cx="400" cy="240" rx="312" ry="46" fill="#9c5428"/>
+        <ellipse cx="400" cy="235" rx="296" ry="39" fill="#cf8447"/>
+        <ellipse cx="400" cy="235" rx="250" ry="29" fill="none" stroke="#f0b27a" stroke-width="2" stroke-opacity="0.6"/>
+
+        <!-- Zuckerschale mit Würfeln (kocke šećera) -->
+        <path d="M128 200 Q130 240 170 242 Q210 240 212 200 Z" fill="#c97b3f"/>
+        <ellipse cx="170" cy="200" rx="42" ry="9" fill="#e39b5c"/>
+        <g fill="#ffffff" stroke="#e3dccd" stroke-width="1.5">
+          <rect x="146" y="182" width="18" height="18" rx="2" transform="rotate(-8 155 191)"/>
+          <rect x="170" y="183" width="18" height="18" rx="2" transform="rotate(6 179 192)"/>
+          <rect x="158" y="166" width="18" height="18" rx="2" transform="rotate(14 167 175)"/>
+        </g>
+
+        <!-- Dampf über der džezva -->
+        <g fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round">
+          <path d="M316 118 C306 104 326 92 316 76"/>
+          <path d="M334 114 C324 98 344 86 334 66"/>
+          <path d="M352 118 C342 104 362 92 352 78"/>
+        </g>
+
+        <!-- džezva: langer Griff, Körper, Hals, Ausguss -->
+        <path d="M362 146 L494 100" stroke="#7a3f1a" stroke-width="10" stroke-linecap="round"/>
+        <path d="M364 143 L492 99" stroke="#b86a32" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="496" cy="99" r="7" fill="#7a3f1a"/>
+        <path d="M268 232 C262 200 280 170 298 150 L362 150 C380 170 398 200 392 232 Q330 244 268 232 Z" fill="#c97b3f"/>
+        <path d="M298 150 L292 132 L368 132 L362 150 Z" fill="#b86a32"/>
+        <path d="M292 132 L272 124 L298 141 Z" fill="#b86a32"/>
+        <ellipse cx="330" cy="132" rx="38" ry="5" fill="#e39b5c"/>
+        <path d="M276 205 Q330 215 384 205" fill="none" stroke="#7a3f1a" stroke-width="3" stroke-opacity="0.6"/>
+        <path d="M285 222 C281 200 291 178 305 160" fill="none" stroke="#f2b37a" stroke-width="6" stroke-linecap="round" stroke-opacity="0.7"/>
+
+        <!-- Tellerchen mit rahat-lokum -->
+        <ellipse cx="470" cy="256" rx="50" ry="11" fill="#f4f0e8"/>
+        <g fill="#f6d3dc" stroke="#ffffff" stroke-width="2">
+          <rect x="436" y="234" width="20" height="18" rx="4"/>
+          <rect x="460" y="232" width="20" height="18" rx="4"/>
+          <rect x="484" y="234" width="20" height="18" rx="4"/>
+          <rect x="448" y="216" width="20" height="18" rx="4"/>
+        </g>
+
+        <!-- Zwei fildžani -->
+        <use href="#fildzanForm" transform="translate(575 176)"/>
+        <use href="#fildzanForm" transform="translate(665 180)"/>
+      </svg>
+      <figcaption>Alles auf einer <span lang="bs">tacna</span>: die <span lang="bs">džezva</span>, zwei <span lang="bs">fildžani</span>, Zuckerwürfel und <span lang="bs">rahat-lokum</span>. · Illustration: LinguaBosna</figcaption>
+    </figure>
+
+
+    <!-- =====================================================
+         BLOCK 2 — AUF EINEN BLICK
+         ===================================================== -->
+    <section class="kultur-blick" aria-labelledby="blick-titel">
+      <h2 id="blick-titel">Auf einen Blick</h2>
+      <ul>
+        <li><strong lang="bs">Popiti kahvu</strong> heißt wörtlich „einen Kaffee trinken“, gemeint ist aber meist: sich Zeit füreinander nehmen und plaudern.</li>
+        <li>Die Kahva kommt in der <strong lang="bs">džezva</strong> an den Tisch, einem Kännchen mit langem Griff, dazu kleine Tässchen (<strong lang="bs">fildžani</strong>), Zuckerwürfel und oft <strong lang="bs">rahat-lokum</strong>.</li>
+        <li>Anders als beim türkischen Kaffee trifft der Kaffee auf schon heißes Wasser, und der Zucker kommt traditionell nicht in die Kanne.</li>
+      </ul>
+    </section>
+
+
+    <!-- =====================================================
+         BLOCK 3 — ABSCHNITTE
+         ===================================================== -->
+    <section class="kultur-abschnitt">
+      <h2>Warum dauert ein Kaffee in Bosnien so lange?</h2>
+      <p>Wenn dich jemand fragt <span lang="bs">„Hoćemo na kahvu?“</span> (Gehen wir auf einen Kaffee?), plan lieber eine Stunde ein. <strong lang="bs">Popiti kahvu</strong> heißt wörtlich „einen Kaffee trinken“, gemeint ist aber: sich zusammensetzen und Zeit füreinander haben. Mit der Nachbarin am Morgen, mit der Familie nach dem Essen, und jeder <strong lang="bs">gost</strong> (Gast) bekommt sowieso eine Kahva angeboten. Getrunken wird langsam, in kleinen Schlucken, und dazu gehört der <strong lang="bs">muhabet</strong>, das gemütliche Plaudern über alles Mögliche. Wer seine Kahva in zwei Minuten hinunterkippt, hat das Wichtigste verpasst.</p>
+
+      <p class="kultur-unterueberschrift">Sätze, die du beim Kaffee hörst</p>
+      <dl class="kultur-begriffe">
+        <dt lang="bs">Jesi li za kahvu?</dt><dd>Hast du Lust auf einen Kaffee? (wörtlich: Bist du für einen Kaffee?)</dd>
+        <dt lang="bs">Sjedi, sad ću skuhati kahvu.</dt><dd>Setz dich, ich koche gleich Kaffee.</dd>
+        <dt lang="bs">Hoćeš li još jedan fildžan?</dt><dd>Möchtest du noch ein Tässchen?</dd>
+        <dt lang="bs">Ne žuri, popij kahvu.</dt><dd>Hetz nicht, trink erst deinen Kaffee.</dd>
+        <dt lang="bs">Hvala na kahvi!</dt><dd>Danke für den Kaffee!</dd>
+      </dl>
+
+      <aside class="kultur-tetka" aria-label="Tetka Fata meint">
+        <div class="kultur-tetka-bild" aria-hidden="true"><i class="fas fa-mug-hot"></i></div>
+        <div class="kultur-tetka-blase">
+          <span class="kultur-tetka-name">Tetka Fata meint</span>
+          <p><span lang="bs">Polahko, dušo!</span> (Langsam, Schatz!) Bei mir wird die Kahva nicht im Stehen getrunken. Erst setzt du dich, dann erzählst du – und dann gibt's noch einen <span lang="bs">fildžan</span>.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="kultur-abschnitt">
+      <h2>Was gehört auf die <span lang="bs">tacna</span>?</h2>
+      <p>Die <strong lang="bs">bosanska kahva</strong> wird nicht in der Küche in Tassen gegossen. Sie kommt in der Kanne an den Tisch, zusammen mit allem, was dazugehört, auf einer <strong lang="bs">tacna</strong> (Tablett, auch <span lang="bs">poslužavnik</span>). Oft gießt sich jeder selbst ein, so viel und so langsam, wie er mag.</p>
+
+      <dl class="kultur-begriffe">
+        <dt lang="bs">džezva</dt><dd>Kännchen mit langem Griff, oft aus Kupfer. Darin wird die Kahva gekocht und serviert. Gesprochen oft auch <span lang="bs">đezva</span>.</dd>
+        <dt lang="bs">fildžan</dt><dd>Kleines Tässchen ohne Henkel, Mehrzahl <span lang="bs">fildžani</span>.</dd>
+        <dt lang="bs">kocka šećera</dt><dd>Zuckerwürfel. Viele tunken ihn kurz in die Kahva, beißen ein Stück ab und trinken dann einen Schluck.</dd>
+        <dt lang="bs">rahat-lokum</dt><dd>Weiches Gelee-Konfekt mit Puderzucker, als kleine Süßigkeit dazu.</dd>
+      </dl>
+
+      <div class="kultur-wusstest">
+        <i class="fas fa-lightbulb" aria-hidden="true"></i>
+        <p><strong>Wusstest du?</strong> Ein <strong lang="bs">ibrik</strong> ist bei uns meist eine Wasserkanne mit Schnabel, oft aus Kupfer – kein Kaffeekännchen. Im Englischen wird das Kaffeekännchen dagegen oft „ibrik“ genannt. Also nicht verwechseln: Gekocht wird die Kahva in der <span lang="bs">džezva</span>.</p>
+      </div>
+    </section>
+
+    <section class="kultur-abschnitt">
+      <h2>Wie wird <span lang="bs">bosanska kahva</span> gekocht?</h2>
+      <p>Der Kaffee ist sehr fein gemahlen, fast wie Puder. Das Wichtigste: Er kommt erst mit heißem Wasser zusammen. In vielen Familien kocht zuerst das Wasser in der <strong lang="bs">džezva</strong>, dann kommt der Kaffee hinein. Andere geben den Kaffee in die vorgewärmte Kanne und gießen kochendes Wasser darüber. Dann wird umgerührt und die Kanne noch einmal kurz erhitzt, bis der Schaum (<strong lang="bs">pjena</strong>) aufsteigt – bloß nicht überkochen lassen! Am Tisch wartet man einen Moment, bis sich der Kaffeesatz gesetzt hat.</p>
+      <p>Der türkische Kaffee stammt aus derselben osmanischen Kaffeekultur, nur der Ablauf ist anders: Kaltes Wasser, Kaffee und nach Wunsch Zucker kommen zusammen in die Kanne und werden langsam erhitzt.</p>
+
+      <aside class="kultur-tetka" aria-label="Tetka Fata meint">
+        <div class="kultur-tetka-bild" aria-hidden="true"><i class="fas fa-mug-hot"></i></div>
+        <div class="kultur-tetka-blase">
+          <span class="kultur-tetka-name">Tetka Fata meint</span>
+          <p>Manche gießen vorher etwas heißes Wasser ab und am Ende wieder dazu. Und ich? Das verrate ich nicht, <span lang="bs">dušo</span> – jede Tetka hat ihr Geheimnis.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="kultur-abschnitt">
+      <h2><span lang="bs">Kahva</span> oder <span lang="bs">kafa</span> – was sagt man denn nun?</h2>
+      <p>Du hörst mehrere Formen. <strong lang="bs">Kahva</strong> ist die Form, die der Bosnisch-Standard bevorzugt. Das <span lang="bs">h</span> verrät die Herkunft: Das Wort kam in osmanischer Zeit aus dem türkischen <i lang="tr">kahve</i>, und das geht auf das arabische <i lang="ar-Latn">qahwa</i> zurück. Im Alltag hörst du in ganz Bosnien und Herzegowina aber auch <strong lang="bs">kafa</strong> (so heißt das Wort im Serbischen) und, vor allem bei Kroaten, <strong lang="hr">kava</strong> (so heißt es im Kroatischen). Gemeint ist immer dasselbe Getränk, und niemand wird dich korrigieren, wenn du <span lang="bs">kafa</span> oder <span lang="hr">kava</span> sagst. Bei LinguaBosna lernst du <strong lang="bs">kahva</strong>.</p>
+
+      <div class="kultur-wusstest">
+        <i class="fas fa-lightbulb" aria-hidden="true"></i>
+        <p><strong>Wusstest du?</strong> Wer besonders herzlich einlädt, sagt <strong lang="bs">kahvica</strong>, also „Käffchen“. <span lang="bs">„Hoćemo na kahvicu?“</span> klingt gleich noch gemütlicher.</p>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         BLOCK 4 — INTERAKTIV: RITUAL IN DIE RICHTIGE REIHENFOLGE
+         Oben die Reihe (<ol id="kahvaReihe">) mit sechs leeren Plätzen,
+         darunter die Schritt-Buttons (#kahvaSchritte, gemischt).
+         Richtig angetippt → der Schritt wandert in die Reihe.
+         Zu früh angetippt → Button kurz rot + Tetka-Fata-Hinweis,
+         welcher Schritt eigentlich dran ist.
+         Alle Texte: JSON-Block id="kahvaDaten" am Ende der Datei.
+         Ohne JavaScript bleibt das Spiel versteckt (class="hidden"),
+         stattdessen erscheint der <noscript>-Hinweis.
+         ===================================================== -->
+    <section class="kultur-interaktiv" aria-labelledby="interaktiv-titel">
+      <h2 id="interaktiv-titel"><i class="fas fa-list-ol" aria-hidden="true"></i> Bring das Ritual in die richtige Reihenfolge</h2>
+      <p class="kultur-interaktiv-hinweis">Tippe die sechs Schritte so an, wie Tetka Fata ihre Kahva macht: von der Einladung bis zum ersten <span lang="bs">fildžan</span>.</p>
+
+      <noscript><p>Für das Spiel brauchst du JavaScript. Wie die Kahva gekocht wird, steht im Abschnitt „Wie wird bosanska kahva gekocht?“.</p></noscript>
+
+      <div id="kahvaSpiel" class="hidden">
+        <p class="kultur-schritt" id="reiheTitel">Deine Reihenfolge</p>
+        <ol class="kultur-reihe" id="kahvaReihe" aria-labelledby="reiheTitel"></ol>
+
+        <p class="kultur-schritt" id="schritteTitel">Was kommt als Nächstes?</p>
+        <div class="kultur-wahl kultur-wahl-liste" role="group" aria-labelledby="schritteTitel" id="kahvaSchritte"></div>
+
+        <!-- Rückmeldung von Tetka Fata. aria-live: Screenreader lesen
+             Hinweise und den Schlusssatz vor, sobald sie erscheinen. -->
+        <div class="kultur-ergebnis">
+          <p class="kultur-ergebnis-fata" id="kahvaFata" aria-live="polite"><i class="fas fa-mug-hot" aria-hidden="true"></i>Tetka Fata: Na, dann zeig mal, wie du Kahva machst!</p>
+        </div>
+
+        <button type="button" class="kultur-wahl-btn hidden" id="kahvaNochmal"><i class="fas fa-rotate-right" aria-hidden="true"></i> Noch einmal spielen</button>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         BLOCK 5 — WÖRTER AUS DIESEM BEITRAG
+         Wortformen aus vokabeln_flat.json: Kapitel „Essen & Trinken"
+         (kahva, šećer), „Mahlzeiten & Geschirr" (poslužiti),
+         „Bosnische Küche" (rahat-lokum), „Familie: Onkel, Tante &
+         Verwandtenbesuch" (popiti kahvu), „Feiertage & Bräuche"
+         (gost), „Umgangssprache & Bosnizismen 2"
+         (džezva, fildžan, muhabet) und „Orientalizmi – Kulturlexik"
+         (ibrik). tacna, kocka šećera, pjena und kafa stehen (noch)
+         nicht im Bestand und fehlen deshalb hier.
+         ===================================================== -->
+    <section class="kultur-woerter" aria-labelledby="woerter-titel">
+      <h2 id="woerter-titel">Wörter aus diesem Beitrag</h2>
+      <ul>
+        <li><a href="/Code/2_Vokabeln/LB_2-2_Woerterbuch.html?q=kahva"><span class="wort" lang="bs">kahva</span><span class="bedeutung">Kaffee</span></a></li>
+        <li><a href="/Code/2_Vokabeln/LB_2-2_Woerterbuch.html?q=popiti%20kahvu"><span class="wort" lang="bs">popiti kahvu</span><span class="bedeutung">Kaffee trinken (soziales Ritual)</span></a></li>
+        <li><a href="/Code/2_Vokabeln/LB_2-2_Woerterbuch.html?q=džezva"><span class="wort" lang="bs">džezva</span><span class="bedeutung">Kaffeekännchen</span></a></li>
+        <li><a href="/Code/2_Vokabeln/LB_2-2_Woerterbuch.html?q=fildžan"><span class="wort" lang="bs">fildžan</span><span class="bedeutung">Mokkatasse (ohne Henkel)</span></a></li>
+        <li><a href="/Code/2_Vokabeln/LB_2-2_Woerterbuch.html?q=šećer"><span class="wort" lang="bs">šećer</span><span class="bedeutung">Zucker</span></a></li>
+        <li><a href="/Code/2_Vokabeln/LB_2-2_Woerterbuch.html?q=rahat-lokum"><span class="wort" lang="bs">rahat-lokum</span><span class="bedeutung">Lokum (Gelee-Konfekt)</span></a></li>
+        <li><a href="/Code/2_Vokabeln/LB_2-2_Woerterbuch.html?q=muhabet"><span class="wort" lang="bs">muhabet</span><span class="bedeutung">geselliges Plaudern</span></a></li>
+        <li><a href="/Code/2_Vokabeln/LB_2-2_Woerterbuch.html?q=gost"><span class="wort" lang="bs">gost</span><span class="bedeutung">Gast</span></a></li>
+        <li><a href="/Code/2_Vokabeln/LB_2-2_Woerterbuch.html?q=poslužiti"><span class="wort" lang="bs">poslužiti</span><span class="bedeutung">servieren / bewirten</span></a></li>
+        <li><a href="/Code/2_Vokabeln/LB_2-2_Woerterbuch.html?q=ibrik"><span class="wort" lang="bs">ibrik</span><span class="bedeutung">kupferne Wasserkanne</span></a></li>
+      </ul>
+      <p class="kultur-woerter-hinweis">Noch mehr Küchenwörter findest du im <a href="/Code/2_Vokabeln/LB_2-2_Woerterbuch.html?q=kahva">Wörterbuch</a> und zum Üben in den Kapiteln „Essen &amp; Trinken“ und „Bosnische Küche“ des <a href="/Code/2_Vokabeln/LB_2_Vokabeln.html">Vokabeltrainers</a>.</p>
+    </section>
+
+
+    <!-- =====================================================
+         BLOCK 6 — MINI-QUIZ (HTML nicht verändern)
+         ===================================================== -->
+    <section class="kultur-quiz" aria-labelledby="quiz-titel">
+      <h2 id="quiz-titel">Hast du aufgepasst?</h2>
+
+      <div class="quiz-container" id="quizContainer">
+        <div class="quiz-progress">
+          <span id="quizProgress">Frage 1</span>
+          <div class="quiz-bar"><div class="quiz-bar-fill" id="quizBarFill"></div></div>
+        </div>
+        <div class="quiz-question" id="quizQuestion" aria-live="polite"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback hidden" id="quizFeedback" aria-live="polite"></div>
+        <button type="button" class="quiz-next-btn hidden" id="quizNextBtn">Nächste Frage →</button>
+      </div>
+
+      <div class="quiz-result hidden" id="quizResult">
+        <i class="fas fa-trophy" aria-hidden="true"></i>
+        <p class="result-score" id="resultScore"></p>
+        <p class="result-text" id="resultText"></p>
+        <button type="button" class="quiz-retry-btn" id="quizRetryBtn">Quiz wiederholen</button>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         BLOCK 7 — WEITER GEHT'S
+         ===================================================== -->
+    <section class="kultur-weiter" aria-labelledby="weiter-titel">
+      <h2 id="weiter-titel">Weiter geht's</h2>
+      <div class="kultur-weiter-grid">
+        <a href="/Code/3_Grammatik/Grammatik_A2/grammatik-akkusativ.html">
+          <i class="fas fa-bullseye" aria-hidden="true"></i>
+          <span><strong>Akkusativ</strong><span lang="bs">popiti kahvu</span>: Warum aus <span lang="bs">kahva</span> hier <span lang="bs">kahvu</span> wird.</span>
+        </a>
+        <a href="/Code/4_Lernen/lernen-aspektpaare.html">
+          <i class="fas fa-arrows-left-right" aria-hidden="true"></i>
+          <span><strong>Aspektpaare üben</strong><span lang="bs">piti</span> oder <span lang="bs">popiti</span>? Trinken oder austrinken – üb den Unterschied.</span>
+        </a>
+        <a href="/Code/5_Kultur/kultur-cevapi.html">
+          <i class="fas fa-fire" aria-hidden="true"></i>
+          <span><strong><span lang="bs">Ćevapi</span>: Woran erkennst du gute?</strong>Was vor der Kahva auf den Tisch kommt – mit Bestell-Generator.</span>
+        </a>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         BLOCK 8 — QUELLEN & BILDNACHWEIS
+         ===================================================== -->
+    <section class="kultur-quellen" aria-labelledby="quellen-titel">
+      <h2 id="quellen-titel">Quellen &amp; Bildnachweis</h2>
+      <ul>
+        <li>Zu Zubereitung, Servieren und Zuckerwürfel: Tim Clancy, <a href="https://www.viadinarica.com/index.php/en/stories/winter/458-the-culture-of-coffee-3">„The Culture of Coffee – More than a drink, real kafa is a ritual“</a>, Via Dinarica (29.10.2019), und Visit B&amp;H, <a href="https://visitbih.ba/?p=2952">„Bosnian coffee is drunk with pleasure and no haste“</a> (12.09.2017), beide abgerufen am 22.11.2026</li>
+        <li>Zur Zubereitung des türkischen Kaffees: UNESCO, <a href="https://ich.unesco.org/en/RL/turkish-coffee-culture-and-tradition-00645">„Turkish coffee culture and tradition“</a> (Immaterielles Kulturerbe, eingetragen 2013), abgerufen am 22.11.2026</li>
+        <li>Zum Kaffee als Anlass zum Gespräch und zu <span lang="bs">kahva</span>/<span lang="bs">kafa</span>/<span lang="hr">kava</span>: Maja Bjelajac, <a href="https://www.slobodnaevropa.org/a/kafa_kao_izgovor_za_razgovor/24272717.html" lang="bs">„Kafa kao ‚izgovor za razgovor‘“</a>, Radio Slobodna Evropa (25.07.2011), abgerufen am 22.11.2026; zur Herkunft des Wortes: Abdulah Škaljić, <i lang="bs">Turcizmi u srpskohrvatskom jeziku</i>, Sarajevo: Svjetlost, 1965; zur Standardform <span lang="bs">kahva</span>: Senahid Halilović, <i lang="bs">Pravopis bosanskoga jezika</i>, Sarajevo, 2018</li>
+        <li>Illustration (<span lang="bs">džezva</span>, <span lang="bs">fildžani</span> und <span lang="bs">rahat-lokum</span> auf der <span lang="bs">tacna</span>): LinguaBosna</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <div id="footer"></div>
+
+
+  <!-- ======================================================
+       QUIZ-DATEN (JSON) — Logik in /Code/5_Kultur/kultur.js
+       ====================================================== -->
+  <script type="application/json" id="kulturQuizDaten">
+  {
+    "fragen": [
+      {
+        "frage": "Jemand fragt dich: „{Hoćemo na kahvu?}“ Was ist meistens gemeint?",
+        "optionen": ["Schnell einen Kaffee im Stehen trinken", "Sich zusammensetzen und Zeit füreinander haben", "Kaffeebohnen für zu Hause kaufen"],
+        "richtig": 1,
+        "erklaerung": "{Popiti kahvu} heißt eigentlich: sich Zeit nehmen. Dazu gehört der {muhabet}, das gemütliche Plaudern."
+      },
+      {
+        "frage": "Worin wird die Kahva gekocht und an den Tisch gebracht?",
+        "optionen": ["Im {fildžan}", "Im {ibrik}", "In der {džezva}"],
+        "richtig": 2,
+        "erklaerung": "Gekocht und serviert wird in der {džezva}. Der {fildžan} ist das Tässchen, der {ibrik} eine Wasserkanne."
+      },
+      {
+        "frage": "Was ist bei der {bosanska kahva} anders als beim türkischen Kaffee?",
+        "optionen": ["Der Kaffee kommt erst mit heißem Wasser zusammen, und der Zucker nicht in die Kanne", "Sie wird mit Milch aufgekocht", "Sie wird durch einen Filter gegossen"],
+        "richtig": 0,
+        "erklaerung": "Beim türkischen Kaffee kommen kaltes Wasser, Kaffee und nach Wunsch Zucker zusammen in die Kanne. Bei der {bosanska kahva} ist das Wasser schon heiß, und der Zucker liegt als Würfel daneben."
+      },
+      {
+        "frage": "Was machen viele mit dem Zuckerwürfel ({kocka šećera})?",
+        "optionen": ["Sie kochen ihn in der {džezva} mit", "Sie tunken ihn kurz ein, beißen ab und trinken einen Schluck", "Sie heben ihn für den nächsten Gast auf"],
+        "richtig": 1,
+        "erklaerung": "Der Würfel wird kurz in die Kahva getunkt und abgebissen, dann folgt ein Schluck. Wer so trinkt, rührt nicht um."
+      },
+      {
+        "frage": "Woher kommt das {h} in {kahva}?",
+        "optionen": ["Aus dem deutschen Wort „Kaffee“", "Es ist nur eine Schreibmode", "Aus dem türkischen „kahve“"],
+        "richtig": 2,
+        "erklaerung": "{Kahva} kam in osmanischer Zeit aus dem türkischen „kahve“ (arabisch „qahwa“). Im Alltag hört man auch {kafa}."
+      },
+      {
+        "frage": "Was ist ein {fildžan}?",
+        "optionen": ["Ein kleines Tässchen ohne Henkel", "Ein Tablett aus Kupfer", "Ein Gelee-Konfekt mit Puderzucker"],
+        "richtig": 0,
+        "erklaerung": "Der {fildžan} ist das Tässchen. Das Tablett heißt {tacna} (oder {poslužavnik}), das Konfekt {rahat-lokum}."
+      }
+    ],
+    "ergebnis": {
+      "top":  "{Svaka čast!} (Hut ab!) Du weißt alles über die Kahva – Tetka Fata stellt dir schon einen {fildžan} hin. 🎉",
+      "gut":  "Gut gemacht! Schau dir noch einmal an, wie die Kahva gekocht wird – dann klappt es beim nächsten Besuch auch mit der {džezva}.",
+      "rest": "Kein Problem – lies den Beitrag in Ruhe nochmal, probier das Ritual-Spiel aus und versuch es erneut!"
+    }
+  }
+  </script>
+
+
+  <!-- ======================================================
+       KAHVA-DATEN (JSON) — Texte für das Reihenfolge-Spiel (Block 4)
+
+       Hier steht ALLES, was das Spiel sagt. Aufbau:
+         schritte  – die sechs Schritte in der RICHTIGEN Reihenfolge,
+                     je bs (bosnisch, Tetka spricht dich an) und
+                     de (deutsch; bosnische Wörter darin in {Klammern}).
+                     Das Skript mischt sie selbst.
+         hinweise  – Tetka-Fata-Hinweis, wenn zu früh getippt wurde.
+                     hinweise[0] erscheint, wenn eigentlich Schritt 1
+                     dran wäre, hinweise[1] bei Schritt 2 usw.
+                     (Für Schritt 6 braucht es keinen: Ist nur noch
+                     ein Button übrig, ist er immer richtig.)
+         start     – Satz vor dem ersten Antippen
+         richtig   – kurzes Lob nach einem richtigen Schritt
+         fertig    – Schlusssatz, ohne einen einzigen Fehler
+         fertigMitUmweg – Schlusssatz, wenn zwischendurch etwas falsch war
+       Bosnische Wörter in {Klammern} (wie im Quiz) → <span lang="bs">.
+       Typografische Anführungszeichen („ “) verwenden – ein gerades "
+       würde das JSON beenden.
+       ====================================================== -->
+  <script type="application/json" id="kahvaDaten">
+  {
+    "schritte": [
+      { "bs": "Jesi li za kahvu?",                       "de": "Erst einmal fragen: Hast du Lust auf eine Kahva?" },
+      { "bs": "Prokuhaj vodu.",                          "de": "Wasser zum Kochen bringen" },
+      { "bs": "Pomiješaj kahvu s vrućom vodom.",         "de": "Kaffee und heißes Wasser in der {džezva} verrühren" },
+      { "bs": "Vrati džezvu na vatru da se digne pjena.", "de": "Noch einmal kurz erhitzen, bis der Schaum aufsteigt" },
+      { "bs": "Posluži kahvu na tacni.",                 "de": "In der {džezva} auf der {tacna} servieren" },
+      { "bs": "Sačekaj malo, pa sipaj u fildžan.",       "de": "Kurz warten, bis sich der Satz setzt – dann in den {fildžan} gießen" }
+    ],
+    "hinweise": [
+      "{Polahko, dušo!} Bei uns fängt die Kahva nicht in der Küche an, sondern mit einer Frage. Mit welcher?",
+      "Und womit willst du die Kahva machen, {dušo}? Ohne heißes Wasser geht gar nichts.",
+      "Das Wasser kocht – aber da fehlt doch noch das Wichtigste!",
+      "Fast! Aber ohne {pjena} (Schaum) bringst du mir keine Kahva an den Tisch. Erst noch einmal kurz auf die Hitze.",
+      "Nicht so schnell! Die Kahva muss erst an den Tisch – in der {džezva}, auf der {tacna}."
+    ],
+    "start":   "Na, dann zeig mal, wie du Kahva machst!",
+    "richtig": "{Tako je!} (Genau!) Und weiter?",
+    "fertig":  "{Svaka čast!} (Hut ab!) Kein einziger Fehler – du darfst bei mir Kahva kochen. Jetzt den Zuckerwürfel eintunken, abbeißen und erzählen!",
+    "fertigMitUmweg": "{Eto} (Na also!), fertig ist die Kahva! Ein paar Umwege durch meine Küche – macht nichts, {dušo}. Jetzt den Zuckerwürfel eintunken, abbeißen und erzählen!"
+  }
+  </script>
+
+
+  <!-- ======================================================
+       REIHENFOLGE-SPIEL (Block 4)
+
+       Ablauf:
+         1. Schritte aus dem JSON lesen, Buttons in gemischter
+            Reihenfolge bauen (nie zufällig schon richtig sortiert),
+            sechs leere Plätze in der Reihe anlegen.
+         2. Klick auf einen Button:
+            – richtig (= der nächste Schritt): Platz in der Reihe
+              füllen, Button entfernen, Fokus auf den nächsten Button
+            – zu früh: Button kurz rot, Tetka-Hinweis zum Schritt,
+              der eigentlich dran ist; Fehler mitzählen
+         3. Alle sechs gelegt: Schlusssatz (mit/ohne Fehler),
+            Buttons weg, „Noch einmal spielen“ anzeigen.
+       Texte werden nur per textContent bzw. createElement gesetzt
+       (kein innerHTML) – so kann kein Zeichen aus dem JSON
+       versehentlich als HTML gelesen werden.
+       ====================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      var spielBox = document.getElementById('kahvaSpiel');
+      var datenEl  = document.getElementById('kahvaDaten');
+      if (!spielBox || !datenEl) return;
+
+      var daten;
+      try {
+        daten = JSON.parse(datenEl.textContent);
+      } catch (e) {
+        return;   // Daten kaputt: Spiel bleibt versteckt
+      }
+
+      var reiheEl   = document.getElementById('kahvaReihe');
+      var schritteEl = document.getElementById('kahvaSchritte');
+      var titelEl   = document.getElementById('schritteTitel');
+      var fataEl    = document.getElementById('kahvaFata');
+      var nochmalEl = document.getElementById('kahvaNochmal');
+
+      var naechster = 0;   // Index des Schritts, der als Nächstes dran ist
+      var fehler    = 0;   // wie oft zu früh getippt wurde
+
+      // Text mit {bosnisch}-Klammern in ein Element schreiben:
+      // jedes {wort} wird zu <span lang="bs">wort</span>
+      function mitBosnisch(el, text) {
+        text.split(/(\{[^}]*\})/).forEach(function (teil) {
+          if (!teil) return;
+          if (teil.charAt(0) === '{') {
+            var span = document.createElement('span');
+            span.lang = 'bs';
+            span.textContent = teil.slice(1, -1);
+            el.appendChild(span);
+          } else {
+            el.appendChild(document.createTextNode(teil));
+          }
+        });
+      }
+
+      // Tetka-Fata-Zeile neu schreiben (Icon + „Tetka Fata: “ + Spruch)
+      function tetkaSagt(text) {
+        fataEl.textContent = '';
+        var icon = document.createElement('i');
+        icon.className = 'fas fa-mug-hot';
+        icon.setAttribute('aria-hidden', 'true');
+        fataEl.appendChild(icon);
+        fataEl.appendChild(document.createTextNode('Tetka Fata: '));
+        mitBosnisch(fataEl, text);
+      }
+
+      // Zweizeiliger Inhalt (bosnisch oben, deutsch darunter) –
+      // gleich aufgebaut im Button und in der fertigen Reihe.
+      // Beide Zeilen stecken in EINEM Container-<span>: Die Listenzeile
+      // ist ein Flex-Container (Nummernkreis links), ohne Container
+      // stünden Bosnisch und Deutsch sonst nebeneinander.
+      function inhaltBauen(el, schritt) {
+        var box = document.createElement('span');
+        var bs = document.createElement('span');
+        bs.className = 'kultur-reihe-bs';
+        bs.lang = 'bs';
+        bs.textContent = schritt.bs;
+        var de = document.createElement('span');
+        de.className = 'kultur-reihe-de';
+        mitBosnisch(de, schritt.de);   // {džezva} usw. → lang="bs"
+        box.appendChild(bs);
+        box.appendChild(de);
+        el.appendChild(box);
+      }
+
+      // Zahlen 0…n-1 mischen (Fisher-Yates); falls dabei zufällig
+      // die richtige Reihenfolge herauskommt, noch einmal mischen
+      function gemischt(n) {
+        var r = [];
+        for (var i = 0; i < n; i++) r.push(i);
+        do {
+          for (var j = n - 1; j > 0; j--) {
+            var k = Math.floor(Math.random() * (j + 1));
+            var t = r[j]; r[j] = r[k]; r[k] = t;
+          }
+        } while (r.every(function (x, idx) { return x === idx; }));
+        return r;
+      }
+
+      function klick(btn) {
+        var nr = Number(btn.getAttribute('data-schritt'));
+
+        if (nr !== naechster) {
+          // Zu früh: kurz rot markieren, Hinweis zum fehlenden Schritt
+          fehler++;
+          btn.classList.add('kultur-reihe-falsch');
+          setTimeout(function () { btn.classList.remove('kultur-reihe-falsch'); }, 900);
+          tetkaSagt(daten.hinweise[naechster] || daten.start);
+          return;
+        }
+
+        // Richtig: Platz in der Reihe füllen, Button entfernen
+        var platz = reiheEl.children[naechster];
+        platz.textContent = '';
+        platz.classList.add('gelegt');
+        inhaltBauen(platz, daten.schritte[naechster]);
+        btn.remove();
+        naechster++;
+
+        if (naechster < daten.schritte.length) {
+          tetkaSagt(daten.richtig);
+          var erster = schritteEl.querySelector('button');
+          if (erster) erster.focus();
+        } else {
+          // Fertig: Buttons-Bereich weg, Schlusssatz, „Nochmal“ zeigen
+          schritteEl.classList.add('hidden');
+          titelEl.classList.add('hidden');
+          tetkaSagt(fehler === 0 ? daten.fertig : daten.fertigMitUmweg);
+          nochmalEl.classList.remove('hidden');
+          nochmalEl.focus();
+        }
+      }
+
+      // (Neu-)Start: Reihe leeren, Buttons gemischt aufbauen
+      function starten() {
+        naechster = 0;
+        fehler = 0;
+        reiheEl.textContent = '';
+        schritteEl.textContent = '';
+
+        daten.schritte.forEach(function () {
+          var li = document.createElement('li');
+          li.textContent = '…';
+          reiheEl.appendChild(li);
+        });
+
+        gemischt(daten.schritte.length).forEach(function (nr) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'kultur-wahl-btn';
+          btn.setAttribute('data-schritt', String(nr));
+          inhaltBauen(btn, daten.schritte[nr]);
+          btn.addEventListener('click', function () { klick(btn); });
+          schritteEl.appendChild(btn);
+        });
+
+        schritteEl.classList.remove('hidden');
+        titelEl.classList.remove('hidden');
+        nochmalEl.classList.add('hidden');
+        tetkaSagt(daten.start);
+      }
+
+      nochmalEl.addEventListener('click', function () {
+        starten();
+        var erster = schritteEl.querySelector('button');
+        if (erster) erster.focus();
+      });
+
+      starten();
+      spielBox.classList.remove('hidden');
+    })();
+  </script>
+
+</body>
+</html>

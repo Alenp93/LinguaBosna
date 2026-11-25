@@ -1,7 +1,7 @@
 # WORKFLOW: Kultur-Beiträge – LinguaBosna
 
 Verbindliche Arbeitsgrundlage für den Kultur-Bereich. Analog zu
-`WORKFLOW_Grammatikseiten.md` und `WORKFLOW_Lernen.md`: **Diese Datei ist die
+`Doku/Workflows/WORKFLOW_Grammatikseiten.md` und `Doku/Workflows/WORKFLOW_Lernen.md`: **Diese Datei ist die
 Quelle der Wahrheit** – CLAUDE.md verweist nur hierher.
 
 Stand: November 2026 · Grundlage: Konzept vom 02.11.2026, Entscheidungen von Alen
@@ -40,9 +40,9 @@ kurz als selten und lang.
 | Gemeinsames CSS | `Code/5_Kultur/Style_5_Kultur.css` (Übersicht + Beiträge) |
 | Gemeinsames JS | `Code/5_Kultur/kultur.js` (Rubrik-Filter + Mini-Quiz) |
 | Bilder | `Bilder/kultur/[thema].webp` (bzw. `[thema]-2.webp` …) |
-| Vorlage | `TEMPLATE_Kultur_Beitrag.html` (Repo-Root) |
-| Prüfskript | `test_kultur_beitrag.py` (Repo-Root) |
-| Inhaltsprüfung | Subagent `.claude/agents/kultur-pruefer.md` (Kopie: `kultur-pruefer.md` im Repo-Root) |
+| Vorlage | `Doku/Seitenvorlagen/TEMPLATE_Kultur_Beitrag.html` |
+| Prüfskript | `Werkzeuge/test_kultur_beitrag.py` |
+| Inhaltsprüfung | Subagent `.claude/agents/kultur-pruefer.md` (Kopie für den Chat: `Doku/Agenten-Kopien/kultur-pruefer.md`) |
 
 - **Dateinamen nur ASCII:** `kultur-cevapi.html`, nicht `kultur-ćevapi.html`
   (Umlaut-/Sonderzeichen-Dateinamen sind unter Windows/Git/GitHub Pages eine
@@ -102,7 +102,7 @@ kurz als selten und lang.
 
 **Gesamtlänge:** ca. **400–900 Wörter** Fließtext (ohne Quiz, Tabellen und
 Wörterliste). Lesezeit = Wortzahl ÷ 200, aufgerundet.
-`test_kultur_beitrag.py` zählt nach und meldet Abweichungen.
+`Werkzeuge/test_kultur_beitrag.py` zählt nach und meldet Abweichungen.
 
 **Lange Übersichten** (z. B. alle Verwandtschaftswörter) stehen in einer
 zugeklappten `<details class="kultur-aufklapp">`-Tabelle: für Google und ohne
@@ -126,7 +126,7 @@ JavaScript vollständig im HTML, aber ohne die Seite optisch zu verlängern.
   geschweiften Klammern: `"optionen": ["{zet}", "{djever}", "{šura}"]`,
   `"erklaerung": "Die Teigplatte ist die {jufka}."` – `kultur.js` macht daraus
   `<span lang="bs">`, die Klammern sind auf der Seite unsichtbar. Gilt für
-  Frage, Optionen, Erklärung und Ergebnistexte. `test_kultur_beitrag.py` meldet
+  Frage, Optionen, Erklärung und Ergebnistexte. `Werkzeuge/test_kultur_beitrag.py` meldet
   offene oder verschachtelte Klammern als Fehler.
 
 ### Verlinkung
@@ -230,9 +230,9 @@ Instagram, Zeitungs- und Restaurantseiten, Pinterest: **nie**.
 
 ## 8. Prüfung (vor jedem Commit)
 
-1. **Struktur & Mobil:** `PYTHONUTF8=1 python test_kultur_beitrag.py kultur-[thema].html`
+1. **Struktur & Mobil:** `PYTHONUTF8=1 python Werkzeuge/test_kultur_beitrag.py kultur-[thema].html`
    (Blöcke, Wortzahlen, Lesezeit, Quiz-JSON, Bilder + Nachweis, Wörterbuch-Links,
-   keine `?kapitel=`-Links, Verlinkung auf der Übersicht, SEO via `test_seo.py`,
+   keine `?kapitel=`-Links, Verlinkung auf der Übersicht, SEO via `Werkzeuge/test_seo.py`,
    Überlauf und Touch-Targets bei 900/628/480/360/320 px)
 2. **Sprache:** Subagent `bosnisch-pruefer` – alle bosnischen Wörter, Sätze und
    Quizoptionen (ijekavisch, Bosnisch-Standard, Abgleich mit `vokabeln_flat.json`).
@@ -242,8 +242,8 @@ Instagram, Zeitungs- und Restaurantseiten, Pinterest: **nie**.
    Jede Faktenaussage braucht eine Quelle (intern, nicht jede muss im Beitrag stehen).
    Die drei Prüfungen ersetzen sich nicht gegenseitig: Das Skript prüft Struktur,
    `bosnisch-pruefer` die Sprache, `kultur-pruefer` den Inhalt.
-4. **Usability** (bei neuen Bausteinen): `PYTHONUTF8=1 python test_usability.py Code/5_Kultur/kultur-[thema].html`
-5. `PYTHONUTF8=1 python build_sitemap.py` und `sitemap.xml` mitcommitten.
+4. **Usability** (bei neuen Bausteinen): `PYTHONUTF8=1 python Werkzeuge/test_usability.py Code/5_Kultur/kultur-[thema].html`
+5. `PYTHONUTF8=1 python Werkzeuge/build_sitemap.py` und `sitemap.xml` mitcommitten.
 
 Alle Ergebnisse Alen zeigen, bevor committed wird.
 

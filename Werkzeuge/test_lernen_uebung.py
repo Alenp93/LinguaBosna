@@ -6,8 +6,8 @@ test_lernen_uebung.py — Struktur-/Mobil-Validierung für LinguaBosna-Lernen-Se
 Analog zu test_grammatikseite.py (siehe dort), aber für Code/4_Lernen/*.html.
 
 Aufruf:
-    python3 test_lernen_uebung.py lernen-[typ].html
-    python3 test_lernen_uebung.py /voller/pfad/lernen-[typ].html
+    python3 Werkzeuge/test_lernen_uebung.py lernen-[typ].html
+    python3 Werkzeuge/test_lernen_uebung.py /voller/pfad/lernen-[typ].html
 
 Wichtigster Unterschied zu test_grammatikseite.py: Lernen-Seiten tragen ihren
 Inhalt NICHT statisch im HTML, sondern laden ihn per fetch() aus einer eigenen
@@ -133,9 +133,9 @@ if 'href="/Code' not in html and 'src="/Code' not in html:
 # ── [2b] SEO (delegiert an test_seo.py) ──────────────────────────
 print("\n[2b] SEO (via test_seo.py)")
 
-seo_script = REPO_ROOT / "test_seo.py"
+seo_script = REPO_ROOT / "Werkzeuge" / "test_seo.py"
 if not seo_script.exists():
-    warn("test_seo.py nicht im Repo-Root gefunden — SEO-Prüfung übersprungen")
+    warn("Werkzeuge/test_seo.py nicht gefunden — SEO-Prüfung übersprungen")
 else:
     proc = subprocess.run(
         [sys.executable, str(seo_script), str(page_path)],

@@ -1,12 +1,12 @@
 # WORKFLOW: Lernen-Bereich (Übungsaufgaben) erstellen
 
 > Prozess-Referenz für LinguaBosna. Gehört ins Project Knowledge, analog zu
-> `WORKFLOW_Grammatikseiten.md`.
+> `Doku/Workflows/WORKFLOW_Grammatikseiten.md`.
 >
 > ✅ **Status dieser Datei:** Gegen den echten Repo-Stand von `Code/4_Lernen/`
 > abgeglichen (Stand 2026-08-28). Die früheren 🔲-Platzhalter sind ausgefüllt.
 > Die Struktur-Validierung (Abschnitt 6) ist seit 2026-08-28 mit
-> `test_lernen_uebung.py` ebenfalls abgedeckt.
+> `Werkzeuge/test_lernen_uebung.py` ebenfalls abgedeckt.
 
 ---
 
@@ -59,14 +59,14 @@ Selbstkontrolle direkt nach dem Lesen) ist der Lernen-Bereich auf
 - Neue Datendateien liegen unter `Code/4_Lernen/[typ]_data.json` (bestätigt,
   z. B. `Code/4_Lernen/luckentext_data.json`).
 
-**Vokabellücken beim Übungsbau → `VOKABEL_BACKLOG.md` (nicht nebenbei einbauen).**
+**Vokabellücken beim Übungsbau → `Doku/Status/VOKABEL_BACKLOG.md` (nicht nebenbei einbauen).**
 Beim Schreiben von Beispielsätzen fallen regelmäßig Wörter auf, die es im Bestand
 noch nicht gibt – vor allem Funktionswörter (Zeitadverbien, Konjunktionen), weil
 `vokabeln_flat.json` thematisch geschnitten ist. Solche Wörter werden **gesammelt,
 nicht spontan in die Vokabel-JSON geschrieben**: Ein Einzeleintrag würde entweder
 die 35er-Kapitelgrenze reißen oder in einem Kapitel mit falschem Niveau landen.
 Deshalb nach jedem neuen Set die verwendeten Wörter gegen `vokabeln_flat.json`
-abgleichen und die Fehlenden mit Niveau-Vorschlag in `VOKABEL_BACKLOG.md` eintragen.
+abgleichen und die Fehlenden mit Niveau-Vorschlag in `Doku/Status/VOKABEL_BACKLOG.md` eintragen.
 Umgekehrt gilt weiterhin: Wo der Bestand eine Form **hat**, ist sie verbindlich
 (`kahva` nicht `kafa`, `jučer` nicht `juče`, `sedmica` nicht `tjedan`).
 
@@ -150,7 +150,7 @@ Aspektpaare in der Vokabel-JSON ergänzt werden.
 > nicht, und die Taste „Meine Antwort war auch richtig" fängt es auf. Nach dieser Taste sagt der
 > grüne Kasten „Als richtig gezählt", nicht mehr „Leider falsch".
 >
-> **(f) Prüfung:** `test_lernen_uebung.py` klickt nur die erste Set-Karte und deckt damit weder
+> **(f) Prüfung:** `Werkzeuge/test_lernen_uebung.py` klickt nur die erste Set-Karte und deckt damit weder
 > den Freitext noch den Erzähltext ab. Beide Sets wurden einzeln im Browser durchgespielt: exakte
 > Eingabe, fehlende Sonderzeichen, `dj`-Schreibung, lange Form, leeres Feld, falsche Antwort samt
 > Selbstkorrektur (doppelt geklickt), „Lösung zeigen", Enter, Ergebnisschirm; beim Erzähltext eine
@@ -206,9 +206,9 @@ Aspektpaare in der Vokabel-JSON ergänzt werden.
 >   Die Quiz-Ablenker kommen dort aus dem Kapitel der abgefragten Karte (sonst gäbe es bei
 >   weniger als vier fälligen Karten Fragen mit nur einer Antwort). Neu im Ergebnisbildschirm
 >   jeder Wiederholungs-Runde: „Weitere fällige Karten (n)", wenn mehr als eine Runde fällig war.
-> - **Prüfung:** `test_lernen_uebung.py` ist hier **nicht anwendbar** (es verlangt die drei
+> - **Prüfung:** `Werkzeuge/test_lernen_uebung.py` ist hier **nicht anwendbar** (es verlangt die drei
 >   Übungsbildschirme); Head, Favicon und SEO-Teil laufen durch, die Struktur-Fehler sind
->   erwartet. Stattdessen `test_seo.py` + `test_usability.py` auf die Seite und den
+>   erwartet. Stattdessen `Werkzeuge/test_seo.py` + `Werkzeuge/test_usability.py` auf die Seite und den
 >   Trainer, und die Wege im Browser durchspielen (leerer Kasten, nichts fällig, fällig,
 >   Aspektpaar, verwaiste Karte, ?wiederholung=1 ohne fällige Karten).
 > - **`noindex, follow`:** Der Inhalt entsteht erst im Browser aus dem persönlichen
@@ -503,7 +503,7 @@ Aspektpaare in der Vokabel-JSON ergänzt werden.
 >
 > **(h) `žena` wurde bewusst NICHT verwendet**, obwohl `grammatik-faelle.html` es als
 > Musterwort für alle sieben Fälle benutzt: Das Wort fehlt weiterhin im Bestand
-> (`VOKABEL_BACKLOG.md`). Es war auch nicht nötig – `sestra`, `majka`, `škola`, `kuća`,
+> (`Doku/Status/VOKABEL_BACKLOG.md`). Es war auch nicht nötig – `sestra`, `majka`, `škola`, `kuća`,
 > `knjiga`, `soba`, `prijateljica`, `učiteljica`, `komšinica` und `prodavnica` zeigen
 > dasselbe Feminin-Paradigma und stehen alle im Bestand. Bei den Dativ-/Lokativ-Formen sind
 > Wörter auf `-ka`/`-ga` (`knjiga → knjizi`, `djevojka → djevojci`) nur als **Distraktor**
@@ -670,7 +670,7 @@ Aspektpaare in der Vokabel-JSON ergänzt werden.
 > Aufgabe verdecken; ein „Lösung zeigen"-Ausgang ist Pflicht, weil man bei freier
 > Eingabe – anders als bei Multiple Choice – nicht raten kann.
 >
-> ⚠️ **`test_lernen_uebung.py` kann Freitext-Übungen nicht generisch bedienen.**
+> ⚠️ **`Werkzeuge/test_lernen_uebung.py` kann Freitext-Übungen nicht generisch bedienen.**
 > Struktur-, Head- und Mobilprüfung laufen vollständig, aber der Feedback-Zustand
 > wird mit einem ⚠-Hinweis übersprungen (fünf Hinweise, einer je Viewport). Die
 > Interaktionspfade wurden deshalb einzeln im Browser durchgespielt: Aspektwahl,
@@ -691,7 +691,7 @@ Aspektpaare in der Vokabel-JSON ergänzt werden.
 > **Warum Stufe 2 eine eigene Seite ist und kein Modus von Stufe 1:** Die
 > Alternative wäre ein Umschalter „Multiple Choice / freie Eingabe" auf der
 > bestehenden Seite gewesen. Dagegen sprach, dass jede Seite ihren eigenen
-> SEO-Block, ihre Sitemap-Zeile und ihren eigenen Lauf von `test_lernen_uebung.py`
+> SEO-Block, ihre Sitemap-Zeile und ihren eigenen Lauf von `Werkzeuge/test_lernen_uebung.py`
 > braucht – bei einer gemischten Seite hätte der Test nur den Multiple-Choice-Teil
 > abgedeckt. Preis dafür: rund 120 Zeilen Ladelogik (`bildePaare`, `mischen`,
 > Bildschirmwechsel) sind dupliziert. Das ist im Projekt so üblich, es gibt kein
@@ -775,20 +775,20 @@ Aspektpaare in der Vokabel-JSON ergänzt werden.
 - **Sprache:** `bosnisch-pruefer`-Subagent auch für Lernen-Inhalte aufrufen
   (Distraktoren eingeschlossen – auch falsche Optionen müssen sprachlich
   sauber sein, nicht nur die korrekte Lösung).
-- **SEO:** `python3 test_seo.py <datei>` prüft die SEO-Grundausstattung auch für
+- **SEO:** `python3 Werkzeuge/test_seo.py <datei>` prüft die SEO-Grundausstattung auch für
   Lernen-Seiten (Canonical, Open Graph, Twitter, gültiges JSON-LD, Description-Länge,
   offene `[PLATZHALTER]`, `defer`). Nach einer neuen Übung zusätzlich
-  `python3 build_sitemap.py` ausführen und die aktualisierte `sitemap.xml` mitcommitten.
-- **Struktur (Mobile/Layout):** ✅ `test_lernen_uebung.py` (seit 2026-08-28, Repo-Root).
-  Aufruf: `python3 test_lernen_uebung.py lernen-[typ].html` (Datei- oder Pfadangabe,
-  wie bei `test_grammatikseite.py`; findet Repo-Root automatisch). Prüft:
+  `python3 Werkzeuge/build_sitemap.py` ausführen und die aktualisierte `sitemap.xml` mitcommitten.
+- **Struktur (Mobile/Layout):** ✅ `Werkzeuge/test_lernen_uebung.py` (seit 2026-08-28).
+  Aufruf: `python3 Werkzeuge/test_lernen_uebung.py lernen-[typ].html` (Datei- oder Pfadangabe,
+  wie bei `Werkzeuge/test_grammatikseite.py`; findet Repo-Root automatisch). Prüft:
   - Struktur: die drei Bildschirme (Start/Übung/Ergebnis), Set-Karten-Grid, Fortschritt,
     Feedback- und Ergebnis-Elemente
   - Head-Pflichten: Fonts, FontAwesome, Favicon-Block, `defer` bei `LB_main.js`,
     keine relativen (`../`) Pfade
-  - SEO: ruft `test_seo.py` für dieselbe Datei mit auf (keine doppelte Prüflogik)
+  - SEO: ruft `Werkzeuge/test_seo.py` für dieselbe Datei mit auf (keine doppelte Prüflogik)
   - Mobiltest bei 900/628/480/360/320 px **mit echtem JavaScript**: anders als
-    `test_grammatikseite.py` (das Scripts entfernt und nur HTML+CSS zusammenklebt)
+    `Werkzeuge/test_grammatikseite.py` (das Scripts entfernt und nur HTML+CSS zusammenklebt)
     startet dieses Skript einen lokalen HTTP-Server auf dem Repo-Root, weil
     Lernen-Seiten ihren Inhalt per `fetch()` aus einer JSON-Datei nachladen –
     ohne echten Server und aktives JS blieben die Container leer. Geprüft werden
@@ -820,7 +820,7 @@ Lernende beim Thema einsteigen, nicht bei der Übungsart.
   (`div.quiz-result`), noch innerhalb der `<section>`.
 - **Baustein:** `div.uebung-cta-box` mit `a.uebung-cta` – die Klassen liegen bereits
   in `Style_3_Grammatik_Detail.css`, es ist kein neues CSS nötig. Exakter Wortlaut
-  und Beispiel: `WORKFLOW_Grammatikseiten.md`, Abschnitt 2, „Übungs-Button am Ende
+  und Beispiel: `Doku/Workflows/WORKFLOW_Grammatikseiten.md`, Abschnitt 2, „Übungs-Button am Ende
   von Block 5".
 - **Deep-Link nur, wenn die Übung das Kapitel mit genau einem Thema/Set abdeckt**
   (z. B. `?thema=akkusativ` beim Lückentext) – der Parameter überspringt dann die

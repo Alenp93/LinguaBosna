@@ -1,8 +1,8 @@
 # Status: Qualitätsprüfung Grammatikseiten (Sprache & Lerneffekt)
 
 > Fahrplan für die nachträgliche Zweitprüfung aller 37 bestehenden Grammatikseiten.
-> Anders als beim Neubau (siehe `WORKFLOW_Grammatikseiten.md`) geht es hier nicht um
-> Struktur (die ist mit `test_grammatikseite.py` schon abgedeckt), sondern um zwei
+> Anders als beim Neubau (siehe `Doku/Workflows/WORKFLOW_Grammatikseiten.md`) geht es hier nicht um
+> Struktur (die ist mit `Werkzeuge/test_grammatikseite.py` schon abgedeckt), sondern um zwei
 > Dinge, die bisher nur beim jeweiligen Erstbau geprüft wurden: **Sprache** und
 > **Lerneffekt/Didaktik**. Diese Datei ist der Tracker über viele Sessions hinweg –
 > **eine Seite pro Session**, siehe `CLAUDE.md` Abschnitt „Arbeitsweise".
@@ -15,7 +15,7 @@
 2. **Sprachprüfung:** `bosnisch-pruefer`-Subagent aufrufen (wie beim Neubau,
    Prüfpunkte siehe `.claude/agents/bosnisch-pruefer.md`).
 3. **Lerneffekt-Prüfung** (neu, manuell anhand der Didaktik-Checkliste aus
-   `WORKFLOW_Grammatikseiten.md` Abschnitt 4, aber rückwärts angewendet –
+   `Doku/Workflows/WORKFLOW_Grammatikseiten.md` Abschnitt 4, aber rückwärts angewendet –
    also "ist das noch da?", nicht "was wähle ich"):
    - Hook/Aha-Moment am Anfang noch klar erkennbar?
    - Callbacks zu Kapiteln, die es bei Erstellung dieser Seite noch nicht gab
@@ -26,7 +26,7 @@
    - Progression stimmig mit allen inzwischen dazugekommenen Seiten (z. B.
      verweist eine A2-Seite nicht auf einen B1-Begriff, der erst nach ihr kam)?
 4. Beide Ergebnisse (✓/⚠-Listen) Alen zeigen.
-5. Nur nach Freigabe: Korrektur einbauen, `test_grammatikseite.py` erneut laufen
+5. Nur nach Freigabe: Korrektur einbauen, `Werkzeuge/test_grammatikseite.py` erneut laufen
    lassen (Struktur darf durch Textänderungen nicht brechen), committen.
 6. Zeile unten aktualisieren: Status, Datum, Kurzbefund.
 
@@ -123,7 +123,7 @@ aufsteigender Reihenfolge am einfachsten nachvollziehbar.
 ## Grob-Scan 05.09.2026 (Triage, keine Tiefenprüfung)
 
 Automatisierter Scan über alle 37 Seiten nach den fünf Kriterien aus
-`TEMPLATE_Scan_Sprachfehler_Alle.md` (Ekavismen, kroat./serb. Sondervarianten,
+`Doku/Prompts/TEMPLATE_Scan_Sprachfehler_Alle.md` (Ekavismen, kroat./serb. Sondervarianten,
 Abgleich gegen `vokabeln_flat.json` nach Schreibweise und Niveau, Aspektpaare
 gegen `par_id`, Widersprüche zwischen Seiten), ergänzt um eine Sichtprüfung
 aller Beispieltabellen und aller 370 Quiz-Antworten.

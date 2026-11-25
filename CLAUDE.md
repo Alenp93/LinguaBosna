@@ -31,6 +31,32 @@ Alen hat nur Grundkenntnisse in Webdesign/Programmierung.
   da relative Pfade bei verschachtelten Unterordnern brechen. Absolute Pfade benötigen einen
   Webserver-Kontext (kein `file://`-Testen im Browser ohne lokalen Server).
 
+## Repo-Struktur (seit November 2026)
+
+Im Root liegt nur, was GitHub Pages dort **zwingend** braucht (`index.html`, `404.html`,
+`CNAME`, `robots.txt`, `sitemap.xml`) plus `CLAUDE.md` (wird von Claude Code automatisch
+geladen), `README.md` (GitHub) und `.gitignore`. Alles andere ist nach Funktion sortiert:
+
+| Ordner | Inhalt |
+|---|---|
+| `Code/` | Die Webseite selbst (HTML, CSS, JS, JSON-Daten) – Aufbau siehe unten |
+| `Bilder/` | Bilder, Logos, Favicons der Webseite |
+| `Inhalt/` | Rohmaterial/Quelldaten, die nicht auf die Seite gehören (z. B. `Vokabeln/Sammlung.xlsx`) |
+| `Werkzeuge/` | Alle Python-Skripte: `test_*.py` (Prüfungen), `build_*.py` (Generatoren), `lb_testlib.py` (gemeinsame Bibliothek) |
+| `Doku/Workflows/` | `WORKFLOW_*.md` – die verbindlichen Arbeitsanweisungen (Grammatik, Lernen, Kultur) |
+| `Doku/Seitenvorlagen/` | `TEMPLATE_*.html` – Boilerplate für neue Grammatik- bzw. Kultur-Seiten |
+| `Doku/Prompts/` | Fertige Prompt-Vorlagen für Einzel-Sessions (`PROMPTS_*.md`, `TEMPLATE_Pruefung_*`/`TEMPLATE_Scan_*`) |
+| `Doku/Status/` | Tracker, Backlogs und Prüfberichte (`STATUS_*.md`, `VOKABEL_BACKLOG.md`, `vokabel_check_report.md`) |
+| `Doku/Agenten-Kopien/` | Kopien der drei Prüf-Agenten für den normalen Chat/Projektwissen. **Das Original liegt in `.claude/agents/`** (dort wird es von Claude Code geladen); bei Änderungen beide Orte angleichen |
+| `.claude/` | Claude-Code-Konfiguration (`agents/`, `launch.json`) |
+| `Instagram-Vorlagen/` | Social-Media-Material, git-ignoriert, nicht Teil der Webseite |
+
+Die Skripte werden **aus dem Repo-Root** aufgerufen, z. B. `python Werkzeuge/test_seo.py --all`;
+sie finden den Root selbst (über `Code/Style.css`), funktionieren also auch aus anderen Ordnern.
+**Neue Dateien nach diesem Schema ablegen**, nicht in den Root. Kommentare in den Seiten unter
+`Code/` nennen Workflow-/Vorlagen-Dateien teils nur mit Dateinamen (ohne Ordner) – die Namen
+sind eindeutig, sie wurden bewusst nicht in 28 Seiten nachgezogen.
+
 ## Zielgruppe & Sprachliche Ausrichtung
 
 - Diaspora, Deutschsprachige, Kinder/Jugendliche/Erwachsene, Fortgeschrittene
@@ -109,7 +135,7 @@ box-shadow: 0 12px 30px rgba(0,0,0,0.13);
 **Usability-Checkliste (verbindlich, jede neue/geänderte Seite):**
 Ein allgemeiner Grundsatz wie „Mobile-first-Denken" allein reicht erfahrungsgemäß
 nicht – er wird beim Bauen einer konkreten Seite leicht übersehen. Deshalb hier
-konkret, was zu prüfen ist (automatisiert über `test_usability.py`, siehe
+konkret, was zu prüfen ist (automatisiert über `Werkzeuge/test_usability.py`, siehe
 Validierungs-Workflow):
 - Kontrast: mindestens 4,5:1 für Fließtext, 3:1 ab 24px bzw. 18.66px+fett.
   Gilt auch für Hervorhebungsfarben auf Weiß – reines Gold `#F4C542` erreicht
@@ -150,21 +176,21 @@ seitengenaue Werte erlaubt.
 Für Grammatikseiten gibt es eine vollständige, verbindliche Arbeitsgrundlage im Repo selbst.
 **Bevor du eine neue Grammatikseite erstellst oder änderst, lies zuerst:**
 
-1. `WORKFLOW_Grammatikseiten.md` – enthält alle festen Regeln (Dateinamen, 6-Block-Struktur,
+1. `Doku/Workflows/WORKFLOW_Grammatikseiten.md` – enthält alle festen Regeln (Dateinamen, 6-Block-Struktur,
    exakte Quiz-IDs, Antwortverteilung, Pfade, Kapitel-Taxonomie A1–C2, Didaktik-Checkliste,
    Ablageorte im Repo, Antwortformat der Auslieferung)
-2. `TEMPLATE_Grammatik_Detailseite.html` – Boilerplate mit `[ECKIGE KLAMMERN]`-Platzhaltern
-3. `test_grammatikseite.py` – Pflicht-Validierung nach jeder neuen/geänderten Seite
-   (Aufruf: `python3 test_grammatikseite.py grammatik-[thema].html`; findet Repo-Root und
+2. `Doku/Seitenvorlagen/TEMPLATE_Grammatik_Detailseite.html` – Boilerplate mit `[ECKIGE KLAMMERN]`-Platzhaltern
+3. `Werkzeuge/test_grammatikseite.py` – Pflicht-Validierung nach jeder neuen/geänderten Seite
+   (Aufruf: `python3 Werkzeuge/test_grammatikseite.py grammatik-[thema].html`; findet Repo-Root und
    CSS-Dateien automatisch, prüft Mobile-Overflow, Struktur, Quiz-IDs und mehr)
 4. `.claude/agents/bosnisch-pruefer.md` – Subagent für die unabhängige sprachliche
    Zweitprüfung (ijekavisch, Bosnisch vs. kroatisch/serbisch, Turzismen, Register,
    Konsistenz mit `vokabeln_flat.json`). MUSS nach jeder neuen/geänderten Grammatikseite
-   aufgerufen werden, zusätzlich zu `test_grammatikseite.py` – prüft Sprache, nicht Struktur.
+   aufgerufen werden, zusätzlich zu `Werkzeuge/test_grammatikseite.py` – prüft Sprache, nicht Struktur.
    Nur Leserechte (Read/Grep/Glob/WebSearch), korrigiert nichts selbst, liefert nur eine
    ✓/⚠-Liste zur Entscheidung durch Alen.
 
-Diese Datei hier dupliziert diese Regeln bewusst **nicht** – WORKFLOW_Grammatikseiten.md ist
+Diese Datei hier dupliziert diese Regeln bewusst **nicht** – Doku/Workflows/WORKFLOW_Grammatikseiten.md ist
 die Quelle der Wahrheit, damit nichts auseinanderdriftet. Nach jeder neuen Seite: entsprechende
 Karte in `LB_3_Grammatik.html` von „Demnächst" auf aktiven Link umstellen (siehe Workflow-Doku).
 
@@ -172,26 +198,26 @@ Karte in `LB_3_Grammatik.html` von „Demnächst" auf aktiven Link umstellen (si
 
 Für den „Lernen"-Bereich (Übungsaufgaben zu Grammatik + Vokabeln, ergänzend zu den
 Grammatik-Erklärseiten und dem Vokabeltrainer) gibt es eine eigene Arbeitsgrundlage,
-analog zu WORKFLOW_Grammatikseiten.md:
+analog zu Doku/Workflows/WORKFLOW_Grammatikseiten.md:
 
-1. `WORKFLOW_Lernen.md` – enthält feste Regeln je Übungstyp (Dateinamen, Ablageorte,
+1. `Doku/Workflows/WORKFLOW_Lernen.md` – enthält feste Regeln je Übungstyp (Dateinamen, Ablageorte,
    Interaktionsmuster, Datenquellen-Prinzip, Pool-Größen-Richtwerte, Status-Übersicht
    aller Übungstypen, Validierungs- und Auslieferungs-Workflow)
 
 **Bevor du eine neue Lernen-Übung erstellst oder änderst, lies zuerst
-`WORKFLOW_Lernen.md`.** Diese Datei hier dupliziert die dortigen Regeln bewusst
+`Doku/Workflows/WORKFLOW_Lernen.md`.** Diese Datei hier dupliziert die dortigen Regeln bewusst
 nicht, aus denselben Gründen wie bei den Grammatikseiten. Nach jeder neuen/geänderten
-Übung: Status-Tabelle in `WORKFLOW_Lernen.md` aktualisieren.
+Übung: Status-Tabelle in `Doku/Workflows/WORKFLOW_Lernen.md` aktualisieren.
 
 ## Kultur-Bereich erstellen – IMMER zuerst diese Datei lesen
 
 Seit November 2026 gibt es den Kultur-Bereich (Menüpunkt „Kultur“,
 `/Code/5_Kultur/kultur-uebersicht.html`). Arbeitsgrundlage, analog zu den Grammatikseiten:
 
-1. `WORKFLOW_Kultur.md` – Zweck, Rubriken, 8-Block-Aufbau, Tonalität und die Figur
+1. `Doku/Workflows/WORKFLOW_Kultur.md` – Zweck, Rubriken, 8-Block-Aufbau, Tonalität und die Figur
    „Tetka Fata“, Bildregeln (Lizenzen, KI-Bilder), NO-GOs, Prüfweg, Status-Tabelle
-2. `TEMPLATE_Kultur_Beitrag.html` – Vorlage mit `[ECKIGEN KLAMMERN]`
-3. `test_kultur_beitrag.py` – Pflicht-Prüfung nach jedem neuen/geänderten Beitrag
+2. `Doku/Seitenvorlagen/TEMPLATE_Kultur_Beitrag.html` – Vorlage mit `[ECKIGEN KLAMMERN]`
+3. `Werkzeuge/test_kultur_beitrag.py` – Pflicht-Prüfung nach jedem neuen/geänderten Beitrag
    (auch für `kultur-uebersicht.html`); dazu wie immer `bosnisch-pruefer`
 4. `.claude/agents/kultur-pruefer.md` – Subagent für die unabhängige **inhaltliche**
    Prüfung (Fakten per Websuche, Mythen, NO-GOs, Ausgewogenheit, Ton/Tetka Fata,
@@ -267,9 +293,9 @@ etwa ein Beitrag pro Woche erscheint.
   Index zusätzlich zur vollen Liste – für die Vor-/Zurück-Kapitel-Navigation, während
   die volle Liste dort weiterhin für die Vokabeln des angezeigten Kapitels (und beim
   Trainer zusätzlich für kapitelübergreifende Wiederholungskarten) gebraucht wird.
-  **Nach jeder Änderung an `vokabeln_flat.json`** `python3 build_kapitel_index.py`
+  **Nach jeder Änderung an `vokabeln_flat.json`** `python3 Werkzeuge/build_kapitel_index.py`
   ausführen und `kapitel_index.json` mitcommitten (`--check` prüft nur, ob er
-  veraltet ist – analog zu `build_sitemap.py`).
+  veraltet ist – analog zu `Werkzeuge/build_sitemap.py`).
 - **Progression: Grundwort nie über dem Kompositum.** `bruto plata` stand auf B2, `bruto`
   aber auf C1 – der Lernende trifft das zusammengesetzte Wort, bevor er den Baustein kennt.
   Im August 2026 wurden neun solcher Inversionen aufgelöst. Prüfbar mit einem Abgleich
@@ -322,13 +348,13 @@ build_b1_split.py → build_b2.py → build_resplit.py → build_c1.py → build
 `build_resplit.py` enthält die autoritative MASTER-Kapitelliste und globale Neunummerierung –
 diese Datei ist am kritischsten für Konsistenz.
 
-⚠️ **Stand August 2026: Diese Build-Skripte liegen nicht im Repository** (nur `build_sitemap.py`
-und `build_kapitel_index.py` sind vorhanden). Die Kapitel 81–90 (ehemals 73–82; Nummern
+⚠️ **Stand August 2026: Diese Build-Skripte liegen nicht im Repository** (nur `Werkzeuge/build_sitemap.py`
+und `Werkzeuge/build_kapitel_index.py` sind vorhanden). Die Kapitel 81–90 (ehemals 73–82; Nummern
 Stand August 2026, seither erneut verschoben) wurden deshalb direkt in `vokabeln_flat.json`
 geschrieben, nicht über die Pipeline erzeugt. Wer neue Kapitel anlegt, arbeitet also an der JSON
 selbst – und muss die Regeln oben (Kapitelgröße, ein Niveau je Kapitel, Wortart-Konvention,
 Sortierung nach Kapitelnummer) von Hand einhalten. Geprüft werden diese Regeln seit
-September 2026 von `test_vokabeln.py` (siehe Validierungs-Workflow unten) – das Skript
+September 2026 von `Werkzeuge/test_vokabeln.py` (siehe Validierungs-Workflow unten) – das Skript
 ersetzt die fehlende Pipeline nicht, fängt aber jeden Regelbruch danach ab.
 
 ⚠️ **Globale Neunummerierung im August 2026:** Beim Auffüllen von A1 sind acht neue Kapitel
@@ -351,10 +377,10 @@ Deshalb wurde global neu nummeriert, sortiert nach (Niveau, bisherige Nummer): A
 A2 = 23–48, B1 = 49–84, B2 = 85–106, C1 = 107–120, C2 = 121–130. Die Reihenfolge der
 Kapitel innerhalb eines Niveaus ist dabei gleich geblieben.
 **Neue Kapitel** also hinten anhängen (nächste freie Nummer, richtiges Niveau) und dann
-`python build_kapitelnummern.py` ausführen – es sortiert nach Niveau, schiebt die
+`python Werkzeuge/build_kapitelnummern.py` ausführen – es sortiert nach Niveau, schiebt die
 Nummern nach und behält Dateiformat und Reihenfolge der Einträge bei (`--check` prüft nur).
-Danach wie immer `build_kapitel_index.py` → `build_woerterbuch.py` → `build_sitemap.py`.
-`test_vokabeln.py` meldet eine falsche Reihenfolge als harten Fehler.
+Danach wie immer `Werkzeuge/build_kapitel_index.py` → `Werkzeuge/build_woerterbuch.py` → `Werkzeuge/build_sitemap.py`.
+`Werkzeuge/test_vokabeln.py` meldet eine falsche Reihenfolge als harten Fehler.
 Nebeneffekt wie im August 2026: alte `?kapitel=N`-Links zeigen auf ein anderes Kapitel.
 Der gespeicherte Lernfortschritt der Besucher (Haken, Karteikasten) wurde im November 2026
 **mitgenommen**: `LB_fortschritt.js` rechnet Stände der Version < 3 einmalig über die Tabelle
@@ -389,7 +415,7 @@ aus **drei** Teilen, die zusammengehören:
    zerlegt nur Buchstaben mit Akzent; `đ` ist ein eigenes Zeichen und bliebe sonst
    unauffindbar, wenn jemand „djubre"/„dubre" tippt.
 3. **`Code/2_Vokabeln/woerterbuch/`** – 32 **statische** Seiten (Übersicht + je Buchstabe),
-   erzeugt von `build_woerterbuch.py`. Sie existieren aus einem einzigen Grund: Der
+   erzeugt von `Werkzeuge/build_woerterbuch.py`. Sie existieren aus einem einzigen Grund: Der
    `<main>`-Bereich der dynamischen Seite enthält im ausgelieferten HTML **null** Vokabeln
    (alles entsteht per JS) und genau **einen** Link – den auf `woerterbuch/index.html`.
    Ein Crawler tippt nicht in Suchfelder, `?q=kuca` entsteht also nie von selbst. Erst
@@ -402,7 +428,7 @@ aus **drei** Teilen, die zusammengehören:
    - Die Seiten benutzen dieselben CSS-Klassen wie die dynamische Seite
      (`.wb-liste`, `.wb-eintrag`, `.wb-abc-btn` aus `Style_2-2_Woerterbuch.css`) und
      brauchen deshalb kein eigenes Stylesheet.
-   - **Die Slug-Zuordnung in `build_woerterbuch.py` (`Č` → `c-caron`, `Š` → `s-caron`,
+   - **Die Slug-Zuordnung in `Werkzeuge/build_woerterbuch.py` (`Č` → `c-caron`, `Š` → `s-caron`,
      `Dž` → `dz` …) darf sich nicht mehr ändern**, sonst brechen bereits indexierte
      Adressen. Dateinamen sind reines ASCII, weil Umlaut-Dateinamen im Repo unter
      Windows/Git/GitHub Pages eine bekannte Fehlerquelle sind.
@@ -412,9 +438,9 @@ aus **drei** Teilen, die zusammengehören:
 
 **Nach jeder Änderung an `vokabeln_flat.json`** also drei Skripte, in dieser Reihenfolge:
 ```
-python3 build_kapitel_index.py
-python3 build_woerterbuch.py
-python3 build_sitemap.py
+python3 Werkzeuge/build_kapitel_index.py
+python3 Werkzeuge/build_woerterbuch.py
+python3 Werkzeuge/build_sitemap.py
 ```
 Alle drei kennen `--check` (Exit 1, wenn veraltet) und alle drei Ergebnisse mitcommitten.
 
@@ -449,7 +475,7 @@ auf jeder Seite. Es hängt sich öffentlich an `window.LBFortschritt`.
   ins Bild scrollt (IntersectionObserver), und ein Quiz-Ergebnis wird nur bei
   Verbesserung überschrieben (bestes Ergebnis bleibt erhalten). Das Modul
   fasst dafür **keine der 38 Grammatikseiten einzeln an** – es hört zentral
-  auf die laut `WORKFLOW_Grammatikseiten.md` eingefrorenen Quiz-IDs
+  auf die laut `Doku/Workflows/WORKFLOW_Grammatikseiten.md` eingefrorenen Quiz-IDs
   (`quizContainer`, `quizResult`, `resultScore`), daher funktioniert es auch
   auf jeder künftigen Seite aus dem Template automatisch mit.
 - **Sichtbar gemacht wird der Fortschritt** als kleine Haken-Plakette auf den
@@ -495,7 +521,7 @@ auf jeder Seite. Es hängt sich öffentlich an `window.LBFortschritt`.
   **ganzen** Karteikasten (Filter Fällig/Box 1–3/Alle). Sie löst die Schlüssel rückwärts
   auf (`loeseSchluesselAuf()`) und löscht nie etwas – Aufräumen bleibt beim Trainer.
   Ändert sich `cardKey()`, muss diese Auflösung mitgezogen werden. Details und Prüfweg:
-  `WORKFLOW_Lernen.md`.
+  `Doku/Workflows/WORKFLOW_Lernen.md`.
 - **Löschen:** Auf der Datenschutzseite (`LB_93_Datenschutz.html`,
   Abschnitt 10) gibt es eine Statuszeile und einen „Lernfortschritt
   löschen"-Button (`LBFortschritt.alleLoeschen()`). Die Statuszeile
@@ -531,7 +557,7 @@ auf jeder Seite. Es hängt sich öffentlich an `window.LBFortschritt`.
     über den Viewport gebläht; `body { overflow-x:hidden }` klippt den Überlauf dann unsichtbar
     (weder Seite noch Wrapper scrollen). `width:100%` bindet `main` an die Viewport-Breite,
     erst dadurch greift `overflow-x:auto` am Wrapper. (`box-sizing:border-box` ist global.)
-  - Empirisch mit `test_grammatikseite.py` (Playwright, 320–900 px) bestätigt: 0 Seiten-Überlauf,
+  - Empirisch mit `Werkzeuge/test_grammatikseite.py` (Playwright, 320–900 px) bestätigt: 0 Seiten-Überlauf,
     breite Tabellen scrollen intern. **Achtung:** `min-width:0` an `main` allein behebt das
     **nicht** – nur `width:100%` wirkt. Diese Regel gilt für **alle** Tabellen der Seite.
   - *Historie:* Bis Juli 2026 war der Fix `table-layout: fixed` + `overflow-wrap: break-word`
@@ -556,8 +582,8 @@ auf jeder Seite. Es hängt sich öffentlich an `window.LBFortschritt`.
 Nach jeder neuen/geänderten Grammatikseite zwei getrennte Prüfungen durchführen, bevor
 committed wird:
 
-1. **Struktur:** `test_grammatikseite.py` ausführen (Details siehe
-   `WORKFLOW_Grammatikseiten.md`, Abschnitt 5)
+1. **Struktur:** `Werkzeuge/test_grammatikseite.py` ausführen (Details siehe
+   `Doku/Workflows/WORKFLOW_Grammatikseiten.md`, Abschnitt 5)
 2. **Sprache:** `bosnisch-pruefer`-Subagent aufrufen (siehe oben)
 
 Beide Ergebnisse Alen zeigen, bevor committed wird. Ein grüner Struktur-Test bedeutet nur
@@ -565,14 +591,14 @@ Beide Ergebnisse Alen zeigen, bevor committed wird. Ein grüner Struktur-Test be
 die andere.
 
 Für Lernen-Übungen gilt der Sprach-Check (bosnisch-pruefer) ebenso; die Struktur-Prüfung
-läuft dort über `test_lernen_uebung.py` (siehe `WORKFLOW_Lernen.md`, Abschnitt 6).
+läuft dort über `Werkzeuge/test_lernen_uebung.py` (siehe `Doku/Workflows/WORKFLOW_Lernen.md`, Abschnitt 6).
 
-Für Kultur-Beiträge sind es drei Prüfungen: `test_kultur_beitrag.py` (Struktur),
+Für Kultur-Beiträge sind es drei Prüfungen: `Werkzeuge/test_kultur_beitrag.py` (Struktur),
 `bosnisch-pruefer` (Sprache) und `kultur-pruefer` (Fakten, NO-GOs, Ton) – siehe
-`WORKFLOW_Kultur.md`, Abschnitt 8.
+`Doku/Workflows/WORKFLOW_Kultur.md`, Abschnitt 8.
 
 **Vokabel-Prüfung (nach jeder Änderung an `vokabeln_flat.json`, verbindlich):**
-- `python test_vokabeln.py` prüft die Regeln aus dem Abschnitt „Vokabular-System"
+- `python Werkzeuge/test_vokabeln.py` prüft die Regeln aus dem Abschnitt „Vokabular-System"
   maschinell nach: Wortart-Konvention (`Wortart (Genus)` vs. `Wortart`), ein Niveau je
   Kapitel, Kapitelgröße ≤ 35, Kapitelnummer ↔ -name eindeutig, `nur_woerterbuch` ohne
   Kapitelfelder, Aspektpaare (genau zwei Partner, je ein Aspekt, ein Niveau) und die
@@ -587,56 +613,56 @@ Für Kultur-Beiträge sind es drei Prüfungen: `test_kultur_beitrag.py` (Struktu
   Grammatikseiten.
 
 **SEO-Prüfung (seitentyp-unabhängig, ergänzend):**
-- `python3 test_seo.py [datei]` oder `python3 test_seo.py --all` prüft die SEO-Grundausstattung
+- `python3 Werkzeuge/test_seo.py [datei]` oder `python3 Werkzeuge/test_seo.py --all` prüft die SEO-Grundausstattung
   **jeder** Seite (nicht nur Grammatik): Canonical, Open Graph, Twitter Card, gültiges JSON-LD,
   Description-Länge, offene `[PLATZHALTER]`, `defer`. Fragmente/Vorlage werden übersprungen,
   `noindex`-Seiten (Impressum/Datenschutz/404) nur mit Basis-Checks. Für Grammatikseiten bleibt
-  `test_grammatikseite.py` (Struktur + Mobile) die maßgebliche Prüfung – `test_seo.py` deckt
+  `Werkzeuge/test_grammatikseite.py` (Struktur + Mobile) die maßgebliche Prüfung – `Werkzeuge/test_seo.py` deckt
   zusätzlich alle anderen Seitentypen ab.
-- `python3 build_sitemap.py` erzeugt `sitemap.xml` neu (alle indexierbaren Seiten automatisch,
+- `python3 Werkzeuge/build_sitemap.py` erzeugt `sitemap.xml` neu (alle indexierbaren Seiten automatisch,
   `noindex`/Fragmente/Vorlage ausgeschlossen, `lastmod` aus dem letzten Git-Commit).
-  **Nach jeder neuen Seite ausführen und mitcommitten.** `python3 build_sitemap.py --check`
+  **Nach jeder neuen Seite ausführen und mitcommitten.** `python3 Werkzeuge/build_sitemap.py --check`
   meldet nur, ob die Sitemap veraltet ist (Exit 1), ohne zu schreiben.
-- `python3 build_kapitel_index.py` erzeugt `Code/2_Vokabeln/kapitel_index.json` neu aus
+- `python3 Werkzeuge/build_kapitel_index.py` erzeugt `Code/2_Vokabeln/kapitel_index.json` neu aus
   `vokabeln_flat.json` (siehe Vokabular-System oben). **Nach jeder Änderung an
-  `vokabeln_flat.json` ausführen und mitcommitten.** `python3 build_kapitel_index.py --check`
+  `vokabeln_flat.json` ausführen und mitcommitten.** `python3 Werkzeuge/build_kapitel_index.py --check`
   meldet nur, ob der Index veraltet ist (Exit 1), ohne zu schreiben.
-- `python3 build_woerterbuch.py` erzeugt die 32 statischen Buchstabenseiten unter
+- `python3 Werkzeuge/build_woerterbuch.py` erzeugt die 32 statischen Buchstabenseiten unter
   `Code/2_Vokabeln/woerterbuch/` neu (siehe Wörterbuch-Bereich oben). **Ebenfalls nach jeder
   Änderung an `vokabeln_flat.json` ausführen und mitcommitten**, und zwar *vor*
-  `build_sitemap.py`, damit neue oder entfallene Buchstabenseiten in der Sitemap landen.
+  `Werkzeuge/build_sitemap.py`, damit neue oder entfallene Buchstabenseiten in der Sitemap landen.
   `--check` verhält sich wie bei den anderen beiden.
 - `.claude/agents/seo-pruefer.md` – **optionaler** Subagent für die *redaktionelle* SEO-Qualität
   (Title-/Description-Güte, Keyword-Ausrichtung, interne Verlinkung, Dubletten). Nur Leserechte,
   korrigiert nichts, liefert eine ✓/⚠-Liste. Prüft QUALITÄT, nicht Vorhandensein (das macht
-  `test_seo.py`). Sparsam einsetzen (Token-Kosten) – bei rein technischen Änderungen nicht nötig.
+  `Werkzeuge/test_seo.py`). Sparsam einsetzen (Token-Kosten) – bei rein technischen Änderungen nicht nötig.
 
 **Usability-Prüfung (seitentyp-unabhängig, ergänzend):**
-- `python3 test_usability.py [datei]` oder `python3 test_usability.py --all` prüft die
+- `python3 Werkzeuge/test_usability.py [datei]` oder `python3 Werkzeuge/test_usability.py --all` prüft die
   Usability-Checkliste oben messbar nach: Kontrast (WCAG-Formel), Tap-Targets ≥44px,
   horizontaler Overflow bei 900/628/480/360/320px. Startet dafür selbst einen lokalen
   Server für die Testdauer (kein manuell laufender Server nötig). Nur der Overflow-Check
   ist ein harter Fehler (Exit 1) – Kontrast und Tap-Targets sind Hinweise, weil hier
   Ermessen mitspielt und das Skript neu ist (nicht jeder Altbestand ist sofort behoben).
   Einmalig zusätzlich (nicht pro Seite): entfernter Fokusring ohne Ersatz, fehlendes
-  `prefers-reduced-motion`, fehlender Skip-Link. Ergänzt `test_seo.py` und
-  `test_grammatikseite.py`, ersetzt keins von beiden. Kontrast-Messung ist eine
+  `prefers-reduced-motion`, fehlender Skip-Link. Ergänzt `Werkzeuge/test_seo.py` und
+  `Werkzeuge/test_grammatikseite.py`, ersetzt keins von beiden. Kontrast-Messung ist eine
   Annäherung – bei Text auf Fotos oder stark transparenten Flächen im Zweifel mit den
   Browser-DevTools nachprüfen (Details im Skript-Docstring).
 
 **Gemeinsame Bibliothek:** Alle Prüf- und Build-Skripte teilen sich `lb_testlib.py`
 (Repo-Root finden, ✓/✗/⚠-Ausgabe, HTML-Dateien einsammeln, lokaler Testserver,
 Überlauf-Messung). Vorher hatte jedes Skript eigene Kopien davon – mit dem Ergebnis, dass
-ein Fix nur in einem Skript ankam: `test_seo.py` prüfte deshalb bis September 2026 jede
+ein Fix nur in einem Skript ankam: `Werkzeuge/test_seo.py` prüfte deshalb bis September 2026 jede
 Seite doppelt, weil ihm der Filter für die Arbeitskopie unter `.claude/worktrees/` fehlte,
-den `build_sitemap.py` längst hatte. **Wer an einem dieser Bausteine etwas ändert, ändert
+den `Werkzeuge/build_sitemap.py` längst hatte. **Wer an einem dieser Bausteine etwas ändert, ändert
 ihn in `lb_testlib.py`, nicht im einzelnen Skript.**
 
 **Aufrufname unter Windows:** Die Beispiele oben schreiben `python3`, weil das unter Linux
 üblich ist. Auf Alens Rechner heißt der Befehl **`python`** (es gibt kein `python3` im PATH),
 und bei Umlauten/✓-Zeichen ist `PYTHONUTF8=1` nötig, sonst bricht die Ausgabe mit einem
 UnicodeEncodeError ab. In der Praxis also z. B.:
-`PYTHONUTF8=1 python test_vokabeln.py`
+`PYTHONUTF8=1 python Werkzeuge/test_vokabeln.py`
 
 **Einmalige lokale Einrichtung (falls noch nicht geschehen):** Das Skript braucht Playwright.
 Falls der Testlauf mit „Playwright nicht installiert" fehlschlägt, einmalig ausführen:
@@ -660,13 +686,13 @@ Aspektpaare) fertig sind.
 ## Roadmap (zur Priorisierung, falls relevant)
 
 - B2–C2 Grammatikkapitel (interne Kommentarnummern 24–37 in `LB_3_Grammatik.html`)
-- Lernen-Bereich: weitere Übungstypen (siehe `WORKFLOW_Lernen.md`, Status-Übersicht)
-- SEO-Grundausbau erledigt (sitemap.xml via `build_sitemap.py`, robots.txt, Canonicals,
-  Open Graph/Twitter, schema.org-JSON-LD, Prüfung via `test_seo.py`). Offen: Google Search
+- Lernen-Bereich: weitere Übungstypen (siehe `Doku/Workflows/WORKFLOW_Lernen.md`, Status-Übersicht)
+- SEO-Grundausbau erledigt (sitemap.xml via `Werkzeuge/build_sitemap.py`, robots.txt, Canonicals,
+  Open Graph/Twitter, schema.org-JSON-LD, Prüfung via `Werkzeuge/test_seo.py`). Offen: Google Search
   Console einrichten, Long-Tail-Keywords, dediziertes 1200×630-OG-Bild
 - Audio-Feature reaktivieren (Google Cloud TTS Free Tier)
 - Mögliche zukünftige englische Version (nach Phase 3; JSON hat bereits English-Feldgrundlage)
-- Kultur-Bereich ausbauen (ca. 1 Beitrag/Woche, Plan in `WORKFLOW_Kultur.md`, Abschnitt 11);
+- Kultur-Bereich ausbauen (ca. 1 Beitrag/Woche, Plan in `Doku/Workflows/WORKFLOW_Kultur.md`, Abschnitt 11);
   Blog-Sektion erst später aktivieren
 - **Falls je eine KI-Funktion eingebaut wird** (z. B. Chat-Hilfe, automatische
   Übersetzungs-/Grammatikprüfung mit einem LLM): dann Schutz gegen Prompt-Injection

@@ -3,13 +3,13 @@
 <head>
 
   <!-- ======================================================
-       TEMPLATE_Kultur_Beitrag.html
+       Doku/Seitenvorlagen/TEMPLATE_Kultur_Beitrag.html
        Vorlage für alle Beiträge im Kultur-Bereich | LinguaBosna
 
        ────────────────────────────────────────────────────
        SO WIRD DIE VORLAGE BENUTZT
        ────────────────────────────────────────────────────
-       Verbindliche Regeln: WORKFLOW_Kultur.md (zuerst lesen!)
+       Verbindliche Regeln: Doku/Workflows/WORKFLOW_Kultur.md (zuerst lesen!)
 
        1. Datei kopieren nach /Code/5_Kultur/ und umbenennen:
           kultur-[thema].html  (klein, Bindestriche, NUR ASCII –
@@ -31,9 +31,9 @@
           7 Weiter geht's – 2 bis 4 Links (Kultur, Grammatik, Lernen)
           8 Quellen       – Quellen + Bildnachweis
 
-       4. Prüfen: test_kultur_beitrag.py (Struktur), Subagent
+       4. Prüfen: Werkzeuge/test_kultur_beitrag.py (Struktur), Subagent
           bosnisch-pruefer (Sprache) und Subagent kultur-pruefer
-          (Fakten, NO-GOs, Ton) – siehe WORKFLOW_Kultur.md, Abschnitt 8.
+          (Fakten, NO-GOs, Ton) – siehe Doku/Workflows/WORKFLOW_Kultur.md, Abschnitt 8.
 
        5. Danach: Karte in kultur-uebersicht.html von „Demnächst"
           auf aktiven Link umstellen (oder neu anlegen).
@@ -142,9 +142,9 @@
 
     <!-- =====================================================
          BLOCK 1 — KOPF
-         Rubrik = einer der Namen aus WORKFLOW_Kultur.md, Abschnitt 2.
+         Rubrik = einer der Namen aus Doku/Workflows/WORKFLOW_Kultur.md, Abschnitt 2.
          Lesezeit: Wortzahl ÷ 200, aufgerundet
-         (test_kultur_beitrag.py rechnet nach und meldet Abweichungen).
+         (Werkzeuge/test_kultur_beitrag.py rechnet nach und meldet Abweichungen).
          ===================================================== -->
     <nav class="breadcrumb" aria-label="Brotkrümel-Navigation">
       <a href="/Code/5_Kultur/kultur-uebersicht.html">Kultur</a>
@@ -157,7 +157,7 @@
     <p class="kultur-unterzeile">[UNTERZEILE: 1 Satz mit Augenzwinkern, der neugierig macht.]</p>
     <p class="kultur-meta"><i class="far fa-clock" aria-hidden="true"></i>[N] Min. Lesezeit</p>
 
-    <!-- Beitragsbild. Bildregeln: WORKFLOW_Kultur.md, Abschnitt 6.
+    <!-- Beitragsbild. Bildregeln: Doku/Workflows/WORKFLOW_Kultur.md, Abschnitt 6.
          - Datei unter /Bilder/kultur/[thema].webp, ~1200px breit, < 250 KB
          - width/height angeben (verhindert Springen beim Laden)
          - figcaption mit Bildnachweis ist PFLICHT
@@ -192,7 +192,7 @@
          mehr als ein langer.
          Optional pro Abschnitt: eine „Wusstest du?"-Box.
          Pro Beitrag 1–2 „Tetka Fata meint"-Boxen (Regeln zur Figur:
-         WORKFLOW_Kultur.md, Abschnitt 4).
+         Doku/Workflows/WORKFLOW_Kultur.md, Abschnitt 4).
          ===================================================== -->
     <section class="kultur-abschnitt">
       <h2>[FRAGE 1?]</h2>

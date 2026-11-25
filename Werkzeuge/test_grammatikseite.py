@@ -4,10 +4,10 @@
 test_grammatikseite.py — Pflicht-Validierung für LinguaBosna-Grammatikseiten
 
 Aufruf:
-    python3 test_grammatikseite.py grammatik-[thema].html
-    python3 test_grammatikseite.py /voller/pfad/grammatik-[thema].html
+    python3 Werkzeuge/test_grammatikseite.py grammatik-[thema].html
+    python3 Werkzeuge/test_grammatikseite.py /voller/pfad/grammatik-[thema].html
 
-Prüft (siehe WORKFLOW_Grammatikseiten.md, Abschnitt 5):
+Prüft (siehe Doku/Workflows/WORKFLOW_Grammatikseiten.md, Abschnitt 5):
   1. Mobiltest via Playwright bei 900/628/480/360/320 px (kein Seitenüberlauf)
   2. Strukturzählungen: 10 Quizfragen, 6 Blöcke, 6 example-cards, 6 cheatsheet-items
   3. Head-Pflichten (Fonts, FontAwesome, description, viewport) + Favicon-Block

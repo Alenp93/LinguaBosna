@@ -4,8 +4,8 @@
 test_vokabeln.py — Regelprüfung für vokabeln_flat.json.
 
 Aufruf (im Repo-Root):
-    python test_vokabeln.py           # volle Prüfung
-    python test_vokabeln.py --quiet   # nur Fehler und Hinweise, keine ✓-Zeilen
+    python Werkzeuge/test_vokabeln.py           # volle Prüfung
+    python Werkzeuge/test_vokabeln.py --quiet   # nur Fehler und Hinweise, keine ✓-Zeilen
 
 WARUM DIESES SKRIPT?
 --------------------
@@ -41,7 +41,7 @@ HARTE FEHLER (Exit 1) — technisch bindend, brechen eine konsumierende Seite
       UND Kapitelnummern steigen mit dem Niveau (A1 → C2). Die Buttons
       "Vorheriges/Nächstes Kapitel" gehen strikt nach Nummer: Stehen A2-
       Kapitel hinter C2-Kapiteln, überspringt "Weiter" Kapitel und springt
-      zurück. Abhilfe: python build_kapitelnummern.py
+      zurück. Abhilfe: python Werkzeuge/build_kapitelnummern.py
 
 HINWEISE (⚠, kein Fehlschlag) — Ermessen oder Altbestand
 --------------------------------------------------------
@@ -343,7 +343,7 @@ def main():
         fail(f"Kapitel {b} ({niveau_je_nummer[b]}) folgt auf Kapitel {a} "
              f"({niveau_je_nummer[a]}) — Nummern müssen von A1 bis C2 "
              f"aufsteigen, sonst springt \"Weiter\" zurück/überspringt "
-             f"Kapitel. Abhilfe: python build_kapitelnummern.py")
+             f"Kapitel. Abhilfe: python Werkzeuge/build_kapitelnummern.py")
     if len(ruecksprung) > 10:
         fail(f"… und {len(ruecksprung) - 10} weitere Niveau-Rücksprünge")
     if kap_luecken:
@@ -352,7 +352,7 @@ def main():
         warn(f"Lücken in der Kapitelnummerierung: {kap_luecken[:15]}"
              f"{' …' if len(kap_luecken) > 15 else ''} — harmlos für die "
              f"Navigation, aber unschön. Abhilfe: "
-             f"python build_kapitelnummern.py")
+             f"python Werkzeuge/build_kapitelnummern.py")
     if not ruecksprung and not kap_luecken and nummern_sortiert:
         gut(f"Kapitelnummern 1–{nummern_sortiert[-1]} lückenlos, Niveau "
             f"steigt von {niveau_je_nummer[nummern_sortiert[0]]} bis "
@@ -439,9 +439,9 @@ def main():
         if warnings:
             print(f"  (dazu {len(warnings)} Hinweis(e))")
         print("\n  Nach der Korrektur nicht vergessen:")
-        print("    python build_kapitel_index.py")
-        print("    python build_woerterbuch.py")
-        print("    python build_sitemap.py")
+        print("    python Werkzeuge/build_kapitel_index.py")
+        print("    python Werkzeuge/build_woerterbuch.py")
+        print("    python Werkzeuge/build_sitemap.py")
         return 1
     extra = f" ({len(warnings)} Hinweis(e) — bitte durchsehen)" if warnings else ""
     print(f"✓ Keine harten Fehler{extra}.")

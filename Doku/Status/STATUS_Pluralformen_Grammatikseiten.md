@@ -1,7 +1,7 @@
 # Status: Pluralformen auf den Fall-, Adjektiv- und Pronomenseiten
 
 **Stand:** September 2026 · reine Bestandsaufnahme, **keine Datei geändert**
-**Grundlage:** `TEMPLATE_Scan_Pluralformen.md`
+**Grundlage:** `Doku/Prompts/TEMPLATE_Scan_Pluralformen.md`
 **Geprüft:** 13 Grammatikseiten (A1/A2/B1), jeweils Beispielkarten, alle
 `.letter-table`-Tabellen, `mini-note`-Kästen und Spickzettel
 
@@ -90,7 +90,7 @@ Sibilarisierung im Nominativ Plural, die bei -k/-g/-h-Wörtern in die Irre
 führt (učenika ≠ učenica). Spickzettel um drei Zeilen erweitert. Zwei Sprach-
 prüfrunden mit `bosnisch-pruefer` (Formen durchgehend korrekt, mehrere
 Regelformulierungen nachgeschärft). Dabei aufgefallene Vokabellücken
-(`čovjek`, `ljudi`, `kilogram`) in `VOKABEL_BACKLOG.md` nachgetragen.
+(`čovjek`, `ljudi`, `kilogram`) in `Doku/Status/VOKABEL_BACKLOG.md` nachgetragen.
 
 ### 2.6 Dativ (B1) – *nein*
 
@@ -171,7 +171,7 @@ Genus-Spalten ist das für Lernende nicht auflösbar.
 
 ## 3. Vorschlag zur Reihenfolge der Ergänzungs-Sessions
 
-Eine Session pro Seite, jeweils mit `test_grammatikseite.py` **und**
+Eine Session pro Seite, jeweils mit `Werkzeuge/test_grammatikseite.py` **und**
 `bosnisch-pruefer` (wie bei einem Neubau):
 
 1. ~~**Dativ** und **Instrumental** (B1)~~ – erledigt (2026-09-06).

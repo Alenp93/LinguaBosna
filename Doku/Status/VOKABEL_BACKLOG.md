@@ -388,7 +388,7 @@ Bestandsform gleich natürlich war, wurde sie eingesetzt (`policajac` statt `str
 |---|---|---|
 | **38 Beispielsätze für `ap93`–`ap111`** | `Code/4_Lernen/aspektpaare_data.json` deckt 92 der jetzt 111 Paare ab. Die 19 neuen Tier-Paare erscheinen in der Übung korrekt, im Feedback fehlt aber der Beispielsatz (`beispielHtml()` liefert dann bewusst einen leeren String – kein Fehler, nur eine Lücke). | `lernen-aspektpaare.html` |
 | **`hrana` (Essen / Nahrung, Substantiv f, A1)** | Beim Abgleich aufgefallen: steht **nur** gebunden (`stočna hrana`, `hrana za kućne ljubimce`, `brza hrana`), nie als eigenes Lemma – dasselbe Muster wie bei `priča`/`pričati` und `pomoć` weiter oben. Verstößt außerdem gegen „Grundwort nie über dem Kompositum". | `vokabeln_flat.json` |
-| **Geräuschsätze als Lückentext-Übung** | Die 22 Sätze aus Block 15 (`Krava muče.`, `Pijetao kukuriče.`) sind jetzt Kapiteleinträge in Kap. 41/73. Sie wären zusätzlich eine natürliche Vorlage für ein Lückentext-Set „Tierlaute" (Verb in der 3. Sg. einsetzen). | `WORKFLOW_Lernen.md` |
+| **Geräuschsätze als Lückentext-Übung** | Die 22 Sätze aus Block 15 (`Krava muče.`, `Pijetao kukuriče.`) sind jetzt Kapiteleinträge in Kap. 41/73. Sie wären zusätzlich eine natürliche Vorlage für ein Lückentext-Set „Tierlaute" (Verb in der 3. Sg. einsetzen). | `Doku/Workflows/WORKFLOW_Lernen.md` |
 
 ---
 

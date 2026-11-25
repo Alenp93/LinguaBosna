@@ -4,8 +4,8 @@
 build_woerterbuch.py — erzeugt die statischen Buchstabenseiten des Wörterbuchs.
 
 Aufruf (im Repo-Root):
-    python3 build_woerterbuch.py          # schreibt alle Seiten neu
-    python3 build_woerterbuch.py --check  # nur prüfen, ob sie aktuell sind
+    python3 Werkzeuge/build_woerterbuch.py          # schreibt alle Seiten neu
+    python3 Werkzeuge/build_woerterbuch.py --check  # nur prüfen, ob sie aktuell sind
                                           # (Exit 1, wenn veraltet)
 
 WARUM DIESES SKRIPT?
@@ -565,7 +565,7 @@ def main():
             print(f"✓ Wörterbuch-Seiten sind aktuell ({len(seiten)} Dateien).")
             sys.exit(0)
         print("✗ Wörterbuch-Seiten sind VERALTET — bitte "
-              "`python3 build_woerterbuch.py` ausführen und committen.")
+              "`python3 Werkzeuge/build_woerterbuch.py` ausführen und committen.")
         sys.exit(1)
 
     ziel.mkdir(parents=True, exist_ok=True)
@@ -579,7 +579,7 @@ def main():
         (REPO_ROOT / VOKABELN_REL).read_text(encoding="utf-8")))
     print(f"✓ {len(seiten)} Seiten geschrieben in {ZIEL_REL.as_posix()}/ "
           f"({zahl(woerter)} Wörter)")
-    print("  Nicht vergessen: python3 build_sitemap.py")
+    print("  Nicht vergessen: python3 Werkzeuge/build_sitemap.py")
 
 
 if __name__ == "__main__":

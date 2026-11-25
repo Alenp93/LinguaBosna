@@ -1,7 +1,7 @@
 # WORKFLOW: Grammatik-Erklärseiten erstellen
 
 > Prozess-Referenz für LinguaBosna. Gehört ins Project Knowledge.
-> Zusammen mit `TEMPLATE_Grammatik_Detailseite.html` ist dies die
+> Zusammen mit `Doku/Seitenvorlagen/TEMPLATE_Grammatik_Detailseite.html` ist dies die
 > vollständige Arbeitsgrundlage für jede neue Grammatikseite.
 
 ---
@@ -83,11 +83,11 @@ Fester Baustein, Klassen kommen aus `Style_3_Grammatik_Detail.css`:
   → `lernen-satzbau.html` (ohne `?set=…`).
 - Aspektpaare sind ein Sonderfall aus demselben Grund wie Satzbau: ihre Sets
   richten sich nach Niveau, nicht nach Kapitel, daher ebenfalls ohne Parameter
-  verlinken, sobald diese Verlinkung nachgezogen wird (siehe `WORKFLOW_Lernen.md`,
+  verlinken, sobald diese Verlinkung nachgezogen wird (siehe `Doku/Workflows/WORKFLOW_Lernen.md`,
   Abschnitt 7).
 
 **Gegenrichtung:** Die Pflicht, diesen Button zu setzen, liegt bei der *Übung* –
-siehe `WORKFLOW_Lernen.md`, Abschnitt 7. Wer eine neue Lernen-Übung baut, trägt sie
+siehe `Doku/Workflows/WORKFLOW_Lernen.md`, Abschnitt 7. Wer eine neue Lernen-Übung baut, trägt sie
 auf der passenden Grammatikseite nach.
 
 ### Seiten-Navigation (Vor/Zurück) – Konvention
@@ -155,10 +155,10 @@ Fließtext nennen („Kapitel 26") – diese Verweise blieben sonst falsch zurü
 
 ## 5. Pflicht-Validierung nach jeder Seite
 
-Testskript ausführen (liegt als `test_grammatikseite.py` bereit):
+Testskript ausführen (liegt als `Werkzeuge/test_grammatikseite.py` bereit):
 
 ```
-python3 test_grammatikseite.py grammatik-[thema].html
+python3 Werkzeuge/test_grammatikseite.py grammatik-[thema].html
 ```
 
 > **Windows:** `python` statt `python3` verwenden (`python3` startet dort den
@@ -193,12 +193,12 @@ Wenn die Prüfung erfolgreich durchgeführt wurde, dann die jeweilige Karte in L
 **Danach Sitemap aktualisieren (Pflicht, sonst fehlt die neue Seite bei Google):**
 
 ```
-python3 build_sitemap.py
+python3 Werkzeuge/build_sitemap.py
 ```
 
 Das Skript sammelt alle indexierbaren Seiten selbst ein und schreibt `sitemap.xml` neu –
 die neue Grammatikseite ist damit automatisch enthalten. Die geänderte `sitemap.xml`
-mitcommitten. Optional zusätzlich `python3 test_seo.py <datei>` für die reine SEO-Grund-
+mitcommitten. Optional zusätzlich `python3 Werkzeuge/test_seo.py <datei>` für die reine SEO-Grund-
 ausstattung (Canonical, OG, JSON-LD, offene Platzhalter) – ergänzt den Struktur-Test.
 
 ## 6. Antwortformat der Auslieferung

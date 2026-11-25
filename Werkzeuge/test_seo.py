@@ -8,10 +8,10 @@ prüft die SEO-Grundausstattung JEDER Seite — Startseite, Vokabeln, Lernen,
 künftiger Blog usw.
 
 Aufruf (im Repo-Root):
-    python3 test_seo.py                      # alle Seiten (wie --all)
-    python3 test_seo.py --all                # alle indexierbaren Seiten
-    python3 test_seo.py index.html           # eine einzelne Seite
-    python3 test_seo.py Code/2_Vokabeln/LB_2_Vokabeln.html
+    python3 Werkzeuge/test_seo.py                      # alle Seiten (wie --all)
+    python3 Werkzeuge/test_seo.py --all                # alle indexierbaren Seiten
+    python3 Werkzeuge/test_seo.py index.html           # eine einzelne Seite
+    python3 Werkzeuge/test_seo.py Code/2_Vokabeln/LB_2_Vokabeln.html
 
 Geprüft pro Seite:
   - <meta charset> + viewport, aussagekräftiger <title> (nicht "Document"/leer)

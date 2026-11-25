@@ -5,8 +5,8 @@ build_kapitelnummern.py — sortiert die Vokabelkapitel nach Niveau und
 nummeriert sie lückenlos neu durch.
 
 Aufruf (im Repo-Root):
-    python build_kapitelnummern.py           # schreibt vokabeln_flat.json neu
-    python build_kapitelnummern.py --check   # nur prüfen, Exit 1 wenn unsortiert
+    python Werkzeuge/build_kapitelnummern.py           # schreibt vokabeln_flat.json neu
+    python Werkzeuge/build_kapitelnummern.py --check   # nur prüfen, Exit 1 wenn unsortiert
 
 WARUM GIBT ES DAS?
 ------------------
@@ -22,15 +22,15 @@ SO ARBEITEST DU MIT NEUEN KAPITELN
 ----------------------------------
 1. Neue Kapitel hinten in vokabeln_flat.json anhängen, mit der nächsten
    freien Nummer (z. B. 131, 132 …) und ihrem richtigen Niveau.
-2. `python build_kapitelnummern.py` ausführen. Das Skript sortiert stabil
+2. `python Werkzeuge/build_kapitelnummern.py` ausführen. Das Skript sortiert stabil
    nach (Niveau, bisherige Nummer): Die Reihenfolge INNERHALB eines Niveaus
    bleibt, die neuen Kapitel landen am Ende ihres Niveaus, alle Nummern
    dahinter rücken nach.
 3. Danach die drei üblichen Skripte (Reihenfolge beachten):
-       python build_kapitel_index.py
-       python build_woerterbuch.py
-       python build_sitemap.py
-4. `python test_vokabeln.py` — prüft, dass alles stimmt.
+       python Werkzeuge/build_kapitel_index.py
+       python Werkzeuge/build_woerterbuch.py
+       python Werkzeuge/build_sitemap.py
+4. `python Werkzeuge/test_vokabeln.py` — prüft, dass alles stimmt.
 
 Das Verschieben von Nummern ist unkritisch, weil keine Datei Kapitelnummern
 fest verdrahtet hat (siehe CLAUDE.md, „Globale Neunummerierung"). Einziger
@@ -107,7 +107,7 @@ def main():
             sys.exit(0)
         print(f"✗ {len(verschoben)} von {len(mapping)} Kapiteln stehen nicht "
               f"in Niveau-Reihenfolge — bitte "
-              f"`python build_kapitelnummern.py` ausführen.")
+              f"`python Werkzeuge/build_kapitelnummern.py` ausführen.")
         sys.exit(1)
 
     if not verschoben:
@@ -142,9 +142,9 @@ def main():
     for alt in sorted(verschoben):
         print(f"    {alt:>3} → {verschoben[alt]:>3}")
     print("\n  Nicht vergessen (in dieser Reihenfolge):")
-    print("    python build_kapitel_index.py")
-    print("    python build_woerterbuch.py")
-    print("    python build_sitemap.py")
+    print("    python Werkzeuge/build_kapitel_index.py")
+    print("    python Werkzeuge/build_woerterbuch.py")
+    print("    python Werkzeuge/build_sitemap.py")
 
 
 if __name__ == "__main__":

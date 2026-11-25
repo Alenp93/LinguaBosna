@@ -5,12 +5,12 @@ test_kultur_beitrag.py — Struktur-/Mobil-Validierung für den Kultur-Bereich
 
 Analog zu test_grammatikseite.py und test_lernen_uebung.py, aber für
 Code/5_Kultur/*.html. Die Regeln, die hier geprüft werden, stehen in
-WORKFLOW_Kultur.md (Quelle der Wahrheit).
+Doku/Workflows/WORKFLOW_Kultur.md (Quelle der Wahrheit).
 
 Aufruf (Windows: PYTHONUTF8=1 python …):
-    python test_kultur_beitrag.py kultur-[thema].html
-    python test_kultur_beitrag.py kultur-uebersicht.html     # Übersichtsseite
-    python test_kultur_beitrag.py Code/5_Kultur/kultur-[thema].html
+    python Werkzeuge/test_kultur_beitrag.py kultur-[thema].html
+    python Werkzeuge/test_kultur_beitrag.py kultur-uebersicht.html     # Übersichtsseite
+    python Werkzeuge/test_kultur_beitrag.py Code/5_Kultur/kultur-[thema].html
 
 Geprüft bei einem BEITRAG:
   [1] Struktur: die 8 Blöcke (Kopf, Auf einen Blick, Abschnitte, Wörter,
@@ -54,7 +54,7 @@ utf8_ausgabe()
 REPO_ROOT = repo_root()
 KULTUR_DIR = REPO_ROOT / "Code" / "5_Kultur"
 
-# Feste Rubriknamen laut WORKFLOW_Kultur.md, Abschnitt 2
+# Feste Rubriknamen laut Doku/Workflows/WORKFLOW_Kultur.md, Abschnitt 2
 RUBRIKEN = {
     "familie":    "Familie & Zusammenleben",
     "essen":      "Essen & Trinken",
@@ -65,7 +65,7 @@ RUBRIKEN = {
     "diaspora":   "Diaspora & Humor",
 }
 
-# Richtwerte laut WORKFLOW_Kultur.md, Abschnitt 4
+# Richtwerte laut Doku/Workflows/WORKFLOW_Kultur.md, Abschnitt 4
 WORTE_GESAMT = (400, 900)
 WORTE_ABSCHNITT_MAX = 120
 WOERTER_ANZAHL = (5, 10)
@@ -194,7 +194,7 @@ def pruefe_head():
 # ── [SEO] delegiert an test_seo.py ───────────────────────────────
 def pruefe_seo():
     print("\n[SEO] via test_seo.py")
-    seo_script = REPO_ROOT / "test_seo.py"
+    seo_script = REPO_ROOT / "Werkzeuge" / "test_seo.py"
     if not seo_script.exists():
         warn("test_seo.py nicht gefunden — SEO-Prüfung übersprungen")
         return
@@ -496,7 +496,7 @@ def pruefe_bilder():
             if kb > BILD_MAX_KB:
                 warn(f"Bild {src}: {kb:.0f} KB (Richtwert < {BILD_MAX_KB} KB)")
             if datei.suffix.lower() != ".webp":
-                warn(f"Bild {src}: kein WebP (Richtwert laut WORKFLOW_Kultur.md)")
+                warn(f"Bild {src}: kein WebP (Richtwert laut Doku/Workflows/WORKFLOW_Kultur.md)")
             if datei.exists() and kb <= BILD_MAX_KB:
                 ok(f"Bild {src} ({kb:.0f} KB)")
 

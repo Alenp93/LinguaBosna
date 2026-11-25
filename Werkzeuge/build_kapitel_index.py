@@ -4,8 +4,8 @@
 build_kapitel_index.py — erzeugt kapitel_index.json aus vokabeln_flat.json.
 
 Aufruf (im Repo-Root):
-    python3 build_kapitel_index.py          # schreibt kapitel_index.json neu
-    python3 build_kapitel_index.py --check  # nur prüfen, ob der Index aktuell
+    python3 Werkzeuge/build_kapitel_index.py          # schreibt kapitel_index.json neu
+    python3 Werkzeuge/build_kapitel_index.py --check  # nur prüfen, ob der Index aktuell
                                              # ist (Exit 1, wenn veraltet)
 
 Warum ein eigener Index?
@@ -86,7 +86,7 @@ def main():
             print(f"✓ kapitel_index.json ist aktuell ({len(index)} Kapitel).")
             sys.exit(0)
         print("✗ kapitel_index.json ist VERALTET — bitte "
-              "`python3 build_kapitel_index.py` ausführen und committen.")
+              "`python3 Werkzeuge/build_kapitel_index.py` ausführen und committen.")
         sys.exit(1)
 
     target.write_text(text, encoding="utf-8")

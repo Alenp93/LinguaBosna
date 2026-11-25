@@ -4,8 +4,8 @@
 build_sitemap.py — erzeugt sitemap.xml automatisch aus allen HTML-Seiten.
 
 Aufruf (im Repo-Root):
-    python3 build_sitemap.py          # schreibt sitemap.xml neu
-    python3 build_sitemap.py --check  # nur prüfen, ob sitemap.xml aktuell ist
+    python3 Werkzeuge/build_sitemap.py          # schreibt sitemap.xml neu
+    python3 Werkzeuge/build_sitemap.py --check  # nur prüfen, ob sitemap.xml aktuell ist
                                       # (Exit 1, wenn veraltet — für CI/Kontrolle)
 
 Warum ein Skript?
@@ -15,7 +15,7 @@ Warum ein Skript?
 Was ist "indexierbar"? Aufgenommen wird jede *.html mit <head> und <title>,
 AUSSER:
   - Fragmenten ohne eigenen <head> (LB_header.html, LB_footer.html, Blog-Platzhalter)
-  - der Vorlage TEMPLATE_Grammatik_Detailseite.html
+  - der Vorlage Doku/Seitenvorlagen/TEMPLATE_Grammatik_Detailseite.html
   - Seiten mit <meta name="robots" content="noindex..."> (z.B. Impressum,
     Datenschutz, 404) — die gehören bewusst NICHT in die Sitemap.
 
@@ -131,7 +131,7 @@ def main():
         if current == xml:
             print(f"✓ sitemap.xml ist aktuell ({len(entries)} URLs).")
             sys.exit(0)
-        print("✗ sitemap.xml ist VERALTET — bitte `python3 build_sitemap.py` "
+        print("✗ sitemap.xml ist VERALTET — bitte `python3 Werkzeuge/build_sitemap.py` "
               "ausführen und committen.")
         sys.exit(1)
 

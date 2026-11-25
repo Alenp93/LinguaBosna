@@ -9,10 +9,10 @@ Grundwerte auf JEDER Seite — Startseite, Vokabeln, Lernen, Grammatik usw.
 Es ersetzt keine dieser beiden Prüfungen, sondern kommt als dritte dazu.
 
 Aufruf (im Repo-Root):
-    python3 test_usability.py                      # alle Seiten (wie --all)
-    python3 test_usability.py --all
-    python3 test_usability.py index.html
-    python3 test_usability.py Code/2_Vokabeln/LB_2_Vokabeln.html
+    python3 Werkzeuge/test_usability.py                      # alle Seiten (wie --all)
+    python3 Werkzeuge/test_usability.py --all
+    python3 Werkzeuge/test_usability.py index.html
+    python3 Werkzeuge/test_usability.py Code/2_Vokabeln/LB_2_Vokabeln.html
 
 Geprüft wird über einen selbst gestarteten lokalen Server (python -m
 http.server auf einem freien Port), damit dynamisch nachgeladene Inhalte

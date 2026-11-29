@@ -282,6 +282,13 @@ etwa ein Beitrag pro Woche erscheint.
 - **Register-Kennzeichnung gehört ins Deutsch-Feld**, nicht in ein eigenes Feld – in Klammern,
   z. B. `"Leiter (ugs.; Standard: ljestve)"`, `"Schraubenzieher (Germ.; Standard: odvijač)"`.
   Ohne diese Klammer werden Bosnismus und Standardform in der Rückrichtung ununterscheidbar.
+- **Das Deutsch-Feld gibt keine Antwort vor (November 2026).** Der Trainer zeigt es als Frage
+  und als Antwortknopf. Deshalb steht dort **nie** die eigene Lösung oder ein Teil davon, nie
+  das Wort einer anderen Karte desselben Kapitels, nie ein zweites richtiges Wort und auch
+  kein deutscher Zusatz, der zur Lösung führt (`nicht: wann` bei `kada`). Zusatzwissen ohne
+  Platz (Varianten, Abkürzungen, Wortherkunft) entfällt ersatzlos – es gibt bewusst **kein**
+  eigenes Hinweisfeld. Erlaubt bleibt der Verweis auf ein anderes Standardwort als Brücke
+  (`Standard: prozor` bei `pendžer`).
 - **Datei bleibt nach Kapitelnummer sortiert.** Die Reihenfolge der Kapitel innerhalb eines
   Niveaus ergibt sich in der Übersicht aus dem ersten Auftreten in der JSON.
 - **`kapitel_index.json` ist ein generierter Auszug**, nicht von Hand pflegen. Die

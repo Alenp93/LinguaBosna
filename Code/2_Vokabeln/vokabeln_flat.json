@@ -358,7 +358,7 @@
     "Kapitelname": "Höflichkeit & Anlässe",
     "Niveau": "A1",
     "Bosnisch": "sretan bajram",
-    "Deutsch": "frohes Bajram(-Fest)",
+    "Deutsch": "frohes Fest (zu den zwei großen islamischen Feiertagen)",
     "Wortart": "Phrase"
   },
   {
@@ -556,7 +556,7 @@
     "Kapitelname": "Höflichkeit & Anlässe",
     "Niveau": "A1",
     "Bosnisch": "dobar tek",
-    "Deutsch": "guten Appetit (auch kroat.; in BiH meist: prijatno)",
+    "Deutsch": "guten Appetit (in Bosnien seltener; auch kroat.)",
     "Wortart": "Phrase"
   },
   {
@@ -1208,7 +1208,7 @@
     "Kapitelname": "Zahlen 11–1000 & Ordnungszahlen",
     "Niveau": "A1",
     "Bosnisch": "zadnji",
-    "Deutsch": "letzter (ugs.; Standard: posljednji)",
+    "Deutsch": "letzter (ugs.)",
     "Wortart": "Adjektiv"
   },
   {
@@ -2197,7 +2197,7 @@
     "Kapitelname": "Verwandtschaft & Lebensphasen",
     "Niveau": "A1",
     "Bosnisch": "dedo",
-    "Deutsch": "Opa (bosn.; Standard: djed)",
+    "Deutsch": "Opa (bosn.)",
     "Wortart (Genus)": "Substantiv (m)"
   },
   {
@@ -3097,7 +3097,7 @@
     "Kapitelname": "Essen & Trinken",
     "Niveau": "A1",
     "Bosnisch": "ćevapi",
-    "Deutsch": "Ćevapi",
+    "Deutsch": "gegrillte Hackfleischröllchen",
     "Wortart (Genus)": "Substantiv (m)"
   },
   {
@@ -3531,7 +3531,7 @@
     "Kapitelname": "Obst & Gemüse",
     "Niveau": "A1",
     "Bosnisch": "šargarepa",
-    "Deutsch": "Karotte (regional; Standard: mrkva)",
+    "Deutsch": "Karotte (regional)",
     "Wortart (Genus)": "Substantiv (f)"
   },
   {
@@ -3549,7 +3549,7 @@
     "Kapitelname": "Obst & Gemüse",
     "Niveau": "A1",
     "Bosnisch": "pasulj",
-    "Deutsch": "Bohnen (regional; Standard: grah)",
+    "Deutsch": "Bohnen (regional)",
     "Wortart (Genus)": "Substantiv (m)"
   },
   {
@@ -3594,7 +3594,7 @@
     "Kapitelname": "Obst & Gemüse",
     "Niveau": "A1",
     "Bosnisch": "nana",
-    "Deutsch": "Minze (in BiH üblich; nicht: Oma)",
+    "Deutsch": "Minze (in BiH üblich)",
     "Wortart (Genus)": "Substantiv (f)"
   },
   {
@@ -10072,7 +10072,7 @@
     "Kapitelname": "Bosnische Küche",
     "Niveau": "A2",
     "Bosnisch": "pita",
-    "Deutsch": "Pita (Gericht aus dünn gezogenem Teig)",
+    "Deutsch": "gefülltes Gebäck aus hauchdünnem Teig (Oberbegriff)",
     "Wortart (Genus)": "Substantiv (f)"
   },
   {
@@ -10108,7 +10108,7 @@
     "Kapitelname": "Bosnische Küche",
     "Niveau": "A2",
     "Bosnisch": "buregdžinica",
-    "Deutsch": "Burek-Imbiss",
+    "Deutsch": "Pita-Imbiss",
     "Wortart (Genus)": "Substantiv (f)"
   },
   {
@@ -10117,7 +10117,7 @@
     "Kapitelname": "Bosnische Küche",
     "Niveau": "A2",
     "Bosnisch": "sarma",
-    "Deutsch": "Sarma (Kohlrouladen)",
+    "Deutsch": "Kohlrouladen",
     "Wortart (Genus)": "Substantiv (f)"
   },
   {
@@ -10126,7 +10126,7 @@
     "Kapitelname": "Bosnische Küche",
     "Niveau": "A2",
     "Bosnisch": "japrak",
-    "Deutsch": "Japrak (Rouladen in Wein- oder Blattgemüseblättern)",
+    "Deutsch": "gefüllte Weinblätter",
     "Wortart (Genus)": "Substantiv (m)"
   },
   {
@@ -10135,7 +10135,7 @@
     "Kapitelname": "Bosnische Küche",
     "Niveau": "A2",
     "Bosnisch": "dolma",
-    "Deutsch": "Dolma (gefülltes Gemüse)",
+    "Deutsch": "gefülltes Gemüse",
     "Wortart (Genus)": "Substantiv (f)"
   },
   {
@@ -10225,7 +10225,7 @@
     "Kapitelname": "Bosnische Küche",
     "Niveau": "A2",
     "Bosnisch": "kajmak",
-    "Deutsch": "Kajmak (Rahmaufstrich)",
+    "Deutsch": "Rahmaufstrich",
     "Wortart (Genus)": "Substantiv (m)"
   },
   {
@@ -10234,7 +10234,7 @@
     "Kapitelname": "Bosnische Küche",
     "Niveau": "A2",
     "Bosnisch": "ajvar",
-    "Deutsch": "Ajvar (Paprikamus)",
+    "Deutsch": "Paprikamus",
     "Wortart (Genus)": "Substantiv (m)"
   },
   {
@@ -10243,7 +10243,7 @@
     "Kapitelname": "Bosnische Küche",
     "Niveau": "A2",
     "Bosnisch": "pinđur",
-    "Deutsch": "Pinđur (Gemüsemus)",
+    "Deutsch": "grobes Tomaten-Paprika-Mus (oft mit Auberginen)",
     "Wortart (Genus)": "Substantiv (m)"
   },
   {
@@ -10279,7 +10279,7 @@
     "Kapitelname": "Bosnische Küche",
     "Niveau": "A2",
     "Bosnisch": "baklava",
-    "Deutsch": "Baklava (Sirupgebäck)",
+    "Deutsch": "Sirupgebäck aus dünnen Teigblättern mit Nüssen",
     "Wortart (Genus)": "Substantiv (f)"
   },
   {
@@ -10288,7 +10288,7 @@
     "Kapitelname": "Bosnische Küche",
     "Niveau": "A2",
     "Bosnisch": "tufahija",
-    "Deutsch": "Tufahija (Apfel-Walnuss-Dessert)",
+    "Deutsch": "Apfel-Walnuss-Dessert",
     "Wortart (Genus)": "Substantiv (f)"
   },
   {
@@ -10297,7 +10297,7 @@
     "Kapitelname": "Bosnische Küche",
     "Niveau": "A2",
     "Bosnisch": "hurmašice",
-    "Deutsch": "Hurmašice (Sirupgebäck)",
+    "Deutsch": "längliches kleines Gebäck in Zuckersirup",
     "Wortart (Genus)": "Substantiv (f)"
   },
   {
@@ -10306,7 +10306,7 @@
     "Kapitelname": "Bosnische Küche",
     "Niveau": "A2",
     "Bosnisch": "kadaif",
-    "Deutsch": "Kadaif (Fadenteig-Dessert)",
+    "Deutsch": "Fadenteig-Dessert",
     "Wortart (Genus)": "Substantiv (m)"
   },
   {
@@ -10315,7 +10315,7 @@
     "Kapitelname": "Bosnische Küche",
     "Niveau": "A2",
     "Bosnisch": "šampita",
-    "Deutsch": "Šampita (Baiserschnitte)",
+    "Deutsch": "Baiserschnitte",
     "Wortart (Genus)": "Substantiv (f)"
   },
   {
@@ -10324,7 +10324,7 @@
     "Kapitelname": "Bosnische Küche",
     "Niveau": "A2",
     "Bosnisch": "halva",
-    "Deutsch": "Halva (Süßspeise)",
+    "Deutsch": "Süßspeise aus geröstetem Mehl und Zuckersirup",
     "Wortart (Genus)": "Substantiv (f)"
   },
   {
@@ -10342,7 +10342,7 @@
     "Kapitelname": "Bosnische Küche",
     "Niveau": "A2",
     "Bosnisch": "rahat-lokum",
-    "Deutsch": "Lokum (Gelee-Konfekt)",
+    "Deutsch": "Gelee-Konfekt",
     "Wortart (Genus)": "Substantiv (m)"
   },
   {
@@ -10360,7 +10360,7 @@
     "Kapitelname": "Bosnische Küche",
     "Niveau": "A2",
     "Bosnisch": "boza",
-    "Deutsch": "Boza (Getreidegetränk)",
+    "Deutsch": "vergorenes Getreidegetränk",
     "Wortart (Genus)": "Substantiv (f)"
   },
   {
@@ -10369,7 +10369,7 @@
     "Kapitelname": "Bosnische Küche",
     "Niveau": "A2",
     "Bosnisch": "juha",
-    "Deutsch": "Suppe (regional/kroat.; in BiH meist: supa)",
+    "Deutsch": "Suppe (regional/kroat.)",
     "Wortart (Genus)": "Substantiv (f)"
   },
   {
@@ -10469,7 +10469,7 @@
     "Kapitelname": "Religion & Glaube",
     "Niveau": "A2",
     "Bosnisch": "halal",
-    "Deutsch": "halal (religiös erlaubt)",
+    "Deutsch": "religiös erlaubt (islam.)",
     "Wortart": "Adjektiv"
   },
   {
@@ -10478,7 +10478,7 @@
     "Kapitelname": "Religion & Glaube",
     "Niveau": "A2",
     "Bosnisch": "haram",
-    "Deutsch": "haram (religiös verboten)",
+    "Deutsch": "religiös verboten (islam.)",
     "Wortart": "Adjektiv"
   },
   {
@@ -10487,7 +10487,7 @@
     "Kapitelname": "Religion & Glaube",
     "Niveau": "A2",
     "Bosnisch": "imam",
-    "Deutsch": "Imam",
+    "Deutsch": "Vorbeter (islam.)",
     "Wortart (Genus)": "Substantiv (m)"
   },
   {
@@ -10523,7 +10523,7 @@
     "Kapitelname": "Religion & Glaube",
     "Niveau": "A2",
     "Bosnisch": "franjevac",
-    "Deutsch": "Franziskaner (in BiH ugs.: fratar)",
+    "Deutsch": "Franziskaner",
     "Wortart (Genus)": "Substantiv (m)"
   },
   {
@@ -10649,7 +10649,7 @@
     "Kapitelname": "Religion & Glaube",
     "Niveau": "A2",
     "Bosnisch": "pogreb",
-    "Deutsch": "Beerdigung (kroat.; in BiH meist: sahrana)",
+    "Deutsch": "Beerdigung (kroat.)",
     "Wortart (Genus)": "Substantiv (m)"
   },
   {
@@ -10749,7 +10749,7 @@
     "Kapitelname": "Feiertage & Bräuche",
     "Niveau": "A2",
     "Bosnisch": "bajramluk",
-    "Deutsch": "Bajram-Geschenk",
+    "Deutsch": "Geschenk zum islamischen Fest",
     "Wortart (Genus)": "Substantiv (m)"
   },
   {
@@ -12258,7 +12258,7 @@
     "Kapitelname": "Tiere: Zootiere",
     "Niveau": "A2",
     "Bosnisch": "deva",
-    "Deutsch": "Kamel (ugs. auch: kamila)",
+    "Deutsch": "Kamel",
     "Wortart (Genus)": "Substantiv (f)"
   },
   {
@@ -12528,7 +12528,7 @@
     "Kapitelname": "Familie: Verwandtschaft & Generationen",
     "Niveau": "A2",
     "Bosnisch": "nećakinja",
-    "Deutsch": "Nichte (allg., Tochter von Bruder oder Schwester; auch: nećaka)",
+    "Deutsch": "Nichte (allg., Tochter von Bruder oder Schwester)",
     "Wortart (Genus)": "Substantiv (f)"
   },
   {
@@ -12690,7 +12690,7 @@
     "Kapitelname": "Familie: Onkel, Tante & Verwandtenbesuch",
     "Niveau": "A2",
     "Bosnisch": "amidžinica / strina",
-    "Deutsch": "Tante, Frau des Vaterbruders (amidžinica zu amidža, bosn.; strina zu stric)",
+    "Deutsch": "Tante, Frau des Vaterbruders",
     "Wortart (Genus)": "Substantiv (f)"
   },
   {
@@ -12699,7 +12699,7 @@
     "Kapitelname": "Familie: Onkel, Tante & Verwandtenbesuch",
     "Niveau": "A2",
     "Bosnisch": "daidžinica / ujna",
-    "Deutsch": "Tante, Frau des Mutterbruders (daidžinica zu daidža, bosn.; ujna zu ujak)",
+    "Deutsch": "Tante, Frau des Mutterbruders",
     "Wortart (Genus)": "Substantiv (f)"
   },
   {
@@ -12717,7 +12717,7 @@
     "Kapitelname": "Familie: Onkel, Tante & Verwandtenbesuch",
     "Niveau": "A2",
     "Bosnisch": "amidžić",
-    "Deutsch": "Cousin, Sohn des Vaterbruders (bosn., zu amidža)",
+    "Deutsch": "Cousin, Sohn des Vaterbruders (bosn.)",
     "Wortart (Genus)": "Substantiv (m)"
   },
   {
@@ -12726,7 +12726,7 @@
     "Kapitelname": "Familie: Onkel, Tante & Verwandtenbesuch",
     "Niveau": "A2",
     "Bosnisch": "amidžična",
-    "Deutsch": "Cousine, Tochter des Vaterbruders (bosn., zu amidža)",
+    "Deutsch": "Cousine, Tochter des Vaterbruders (bosn.)",
     "Wortart (Genus)": "Substantiv (f)"
   },
   {
@@ -12735,7 +12735,7 @@
     "Kapitelname": "Familie: Onkel, Tante & Verwandtenbesuch",
     "Niveau": "A2",
     "Bosnisch": "daidžić",
-    "Deutsch": "Cousin, Sohn des Mutterbruders (bosn., zu daidža)",
+    "Deutsch": "Cousin, Sohn des Mutterbruders (bosn.)",
     "Wortart (Genus)": "Substantiv (m)"
   },
   {
@@ -12744,7 +12744,7 @@
     "Kapitelname": "Familie: Onkel, Tante & Verwandtenbesuch",
     "Niveau": "A2",
     "Bosnisch": "daidžična",
-    "Deutsch": "Cousine, Tochter des Mutterbruders (bosn., zu daidža)",
+    "Deutsch": "Cousine, Tochter des Mutterbruders (bosn.)",
     "Wortart (Genus)": "Substantiv (f)"
   },
   {
@@ -13016,7 +13016,7 @@
     "Kapitelname": "Familienalltag & Zuhause",
     "Niveau": "A2",
     "Bosnisch": "prati veš",
-    "Deutsch": "Wäsche waschen (veš = Germ.; Standard: rublje)",
+    "Deutsch": "Wäsche waschen",
     "Wortart": "Phrase"
   },
   {
@@ -13125,7 +13125,7 @@
     "Kapitelname": "Familienalltag & Zuhause",
     "Niveau": "A2",
     "Bosnisch": "Neka vam je sretno i berićetno!",
-    "Deutsch": "Möge es euch Glück und Segen bringen! (berićet = Segen, Turzismus)",
+    "Deutsch": "Möge es euch Glück und Segen bringen!",
     "Wortart": "Phrase"
   },
   {
@@ -13517,7 +13517,7 @@
     "Kapitelname": "Arbeit & Karriere 1",
     "Niveau": "B1",
     "Bosnisch": "konkurs",
-    "Deutsch": "Stellenausschreibung (nicht: Insolvenz — das ist stečaj)",
+    "Deutsch": "Stellenausschreibung",
     "Wortart (Genus)": "Substantiv (m)"
   },
   {
@@ -14923,7 +14923,7 @@
     "Kapitelname": "Gesundheit & Symptome 2",
     "Niveau": "B1",
     "Bosnisch": "ozdraviti",
-    "Deutsch": "genesen / gesund werden (gebräuchlicher als izliječiti se)",
+    "Deutsch": "gesund werden",
     "Wortart": "Verb",
     "aspekt": "svršeni"
   },
@@ -17288,7 +17288,7 @@
     "Kapitelname": "Umgangssprache & Bosnizismen 2",
     "Niveau": "B1",
     "Bosnisch": "veš-mašina",
-    "Deutsch": "Waschmaschine (Germ.; Standard: mašina za pranje veša)",
+    "Deutsch": "Waschmaschine (Germ.)",
     "Wortart (Genus)": "Substantiv (f)"
   },
   {
@@ -17297,7 +17297,7 @@
     "Kapitelname": "Umgangssprache & Bosnizismen 2",
     "Niveau": "B1",
     "Bosnisch": "fertig",
-    "Deutsch": "fertig / erledigt (Germ.; Standard: gotovo)",
+    "Deutsch": "erledigt (Germ.)",
     "Wortart": "Phrase"
   },
   {
@@ -18013,7 +18013,7 @@
     "Kapitelname": "Werkzeug & Baustelle",
     "Niveau": "B1",
     "Bosnisch": "ekser",
-    "Deutsch": "Nagel (in BiH üblich; normativ auch čavao)",
+    "Deutsch": "Nagel (in BiH üblich)",
     "Wortart (Genus)": "Substantiv (m)"
   },
   {
@@ -18031,7 +18031,7 @@
     "Kapitelname": "Werkzeug & Baustelle",
     "Niveau": "B1",
     "Bosnisch": "šaraf",
-    "Deutsch": "Schraube (Germ.; Standard: vijak)",
+    "Deutsch": "Schraube (Germ.)",
     "Wortart (Genus)": "Substantiv (m)"
   },
   {
@@ -18067,7 +18067,7 @@
     "Kapitelname": "Werkzeug & Baustelle",
     "Niveau": "B1",
     "Bosnisch": "burgija",
-    "Deutsch": "Bohrer (ugs.; Standard: svrdlo)",
+    "Deutsch": "Bohrer (ugs.)",
     "Wortart (Genus)": "Substantiv (f)"
   },
   {
@@ -18642,7 +18642,7 @@
     "Kapitelname": "Einrichtung & Möbel",
     "Niveau": "B1",
     "Bosnisch": "kada",
-    "Deutsch": "Badewanne (nicht: wann)",
+    "Deutsch": "Badewanne",
     "Wortart (Genus)": "Substantiv (f)"
   },
   {
@@ -18767,7 +18767,7 @@
     "Kapitelname": "Wohnen zur Miete & Nebenkosten",
     "Niveau": "B1",
     "Bosnisch": "kirija",
-    "Deutsch": "Miete (ugs.; Standard: stanarina)",
+    "Deutsch": "Miete (ugs.)",
     "Wortart (Genus)": "Substantiv (f)"
   },
   {
@@ -20825,7 +20825,7 @@
     "Kapitelname": "Tiere: Hof, Haltung & Tierarzt",
     "Niveau": "B1",
     "Bosnisch": "tornjak",
-    "Deutsch": "Tornjak (bosn.-herzeg. Hirtenhund)",
+    "Deutsch": "bosnisch-herzegowinischer Hirtenhund",
     "Wortart (Genus)": "Substantiv (m)"
   },
   {
@@ -20986,7 +20986,7 @@
     "Kapitelname": "Verwandtschaft durch Heirat & Paten",
     "Niveau": "B1",
     "Bosnisch": "badžanak",
-    "Deutsch": "Mann der Schwester der Ehefrau (ugs. auch: badžo)",
+    "Deutsch": "Mann der Schwester der Ehefrau",
     "Wortart (Genus)": "Substantiv (m)"
   },
   {
@@ -21143,7 +21143,7 @@
     "Kapitelname": "Verwandtschaft durch Heirat & Paten",
     "Niveau": "B1",
     "Bosnisch": "On je razveden.",
-    "Deutsch": "Er ist geschieden. (f: Ona je razvedena.)",
+    "Deutsch": "Er ist geschieden.",
     "Wortart": "Phrase"
   },
   {
@@ -21450,7 +21450,7 @@
     "Kapitelname": "Liebe, Partnerschaft & Verlobung",
     "Niveau": "B1",
     "Bosnisch": "ljubiti",
-    "Deutsch": "küssen (nicht: lieben — das ist voljeti)",
+    "Deutsch": "küssen",
     "Wortart": "Verb",
     "aspekt": "nesvršeni",
     "par_id": "ap119"
@@ -21931,7 +21931,7 @@
     "Kapitelname": "Schwangerschaft & Geburt",
     "Niveau": "B1",
     "Bosnisch": "Čestitam na prinovi!",
-    "Deutsch": "Herzlichen Glückwunsch zur Geburt! (prinova = Familienzuwachs)",
+    "Deutsch": "Herzlichen Glückwunsch zur Geburt!",
     "Wortart": "Phrase"
   },
   {
@@ -25465,7 +25465,7 @@
     "Kapitelname": "Hausbau: Ausbau & Oberflächen",
     "Niveau": "B2",
     "Bosnisch": "farbati",
-    "Deutsch": "streichen (mit Farbe)",
+    "Deutsch": "streichen (z. B. Zaun, Fenster)",
     "Wortart": "Verb",
     "aspekt": "nesvršeni",
     "par_id": "ap34"
@@ -25487,7 +25487,7 @@
     "Kapitelname": "Hausbau: Ausbau & Oberflächen",
     "Niveau": "B2",
     "Bosnisch": "krečiti",
-    "Deutsch": "weißen / kalken (mit kreč)",
+    "Deutsch": "weißen / kalken",
     "Wortart": "Verb",
     "aspekt": "nesvršeni",
     "par_id": "ap35"
@@ -25813,7 +25813,7 @@
     "Kapitelname": "Hausbau: Haustechnik & Dämmung",
     "Niveau": "B2",
     "Bosnisch": "energetski certifikat",
-    "Deutsch": "Energieausweis (FBiH; RS: energetski sertifikat)",
+    "Deutsch": "Energieausweis",
     "Wortart (Genus)": "Substantiv (m)"
   },
   {
@@ -25952,7 +25952,7 @@
     "Kapitelname": "Grundstück & Baugenehmigung",
     "Niveau": "B2",
     "Bosnisch": "katastarska čestica",
-    "Deutsch": "Katasterparzelle (k.č.)",
+    "Deutsch": "Katasterparzelle",
     "Wortart (Genus)": "Substantiv (f)"
   },
   {
@@ -25970,7 +25970,7 @@
     "Kapitelname": "Grundstück & Baugenehmigung",
     "Niveau": "B2",
     "Bosnisch": "zemljišnoknjižni izvadak",
-    "Deutsch": "Grundbuchauszug (ZK izvadak)",
+    "Deutsch": "Grundbuchauszug",
     "Wortart (Genus)": "Substantiv (m)"
   },
   {
@@ -25979,7 +25979,7 @@
     "Kapitelname": "Grundstück & Baugenehmigung",
     "Niveau": "B2",
     "Bosnisch": "vlasnički list",
-    "Deutsch": "Eigentumsblatt (kroat./ugs. Variante zu ZK izvadak)",
+    "Deutsch": "Eigentumsblatt (kroat./ugs.)",
     "Wortart (Genus)": "Substantiv (m)"
   },
   {
@@ -26087,7 +26087,7 @@
     "Kapitelname": "Grundstück & Baugenehmigung",
     "Niveau": "B2",
     "Bosnisch": "urbanistička saglasnost",
-    "Deutsch": "Bauvorbescheid (FBiH; RS: lokacijski uslovi)",
+    "Deutsch": "Bauvorbescheid",
     "Wortart (Genus)": "Substantiv (f)"
   },
   {
@@ -26550,7 +26550,7 @@
     "Kapitelname": "Versicherung, Steuer & Soziales",
     "Niveau": "B2",
     "Bosnisch": "mirovinsko osiguranje",
-    "Deutsch": "Rentenversicherung (kroat.; in BiH: penzijsko osiguranje)",
+    "Deutsch": "Rentenversicherung (kroat.)",
     "Wortart (Genus)": "Substantiv (n)"
   },
   {
@@ -26712,7 +26712,7 @@
     "Kapitelname": "Versicherung, Steuer & Soziales",
     "Niveau": "B2",
     "Bosnisch": "porezna uprava",
-    "Deutsch": "Steuerbehörde (RS: Poreska uprava)",
+    "Deutsch": "Steuerbehörde",
     "Wortart (Genus)": "Substantiv (f)"
   },
   {
@@ -26793,7 +26793,7 @@
     "Kapitelname": "Versicherung, Steuer & Soziales",
     "Niveau": "B2",
     "Bosnisch": "minimalac",
-    "Deutsch": "Mindestlohn (ugs.; Standard: minimalna plata)",
+    "Deutsch": "Mindestlohn (ugs.)",
     "Wortart (Genus)": "Substantiv (m)"
   },
   {
@@ -26901,7 +26901,7 @@
     "Kapitelname": "Bankgeschäfte & Finanzen",
     "Niveau": "B2",
     "Bosnisch": "internet bankarstvo",
-    "Deutsch": "Onlinebanking (auch: online bankarstvo)",
+    "Deutsch": "Onlinebanking",
     "Wortart (Genus)": "Substantiv (n)"
   },
   {
@@ -27126,7 +27126,7 @@
     "Kapitelname": "Bankgeschäfte & Finanzen",
     "Niveau": "B2",
     "Bosnisch": "žirant",
-    "Deutsch": "Bürge (ugs.; Standard: jemac)",
+    "Deutsch": "Bürge (ugs.)",
     "Wortart (Genus)": "Substantiv (m)"
   },
   {
@@ -27378,7 +27378,7 @@
     "Kapitelname": "Tierkunde, Artenschutz & Lebensräume",
     "Niveau": "B2",
     "Bosnisch": "pramenka",
-    "Deutsch": "Pramenka (traditionelle Schafrasse)",
+    "Deutsch": "traditionelles Landschaf des Balkans (Zackelschaf)",
     "Wortart (Genus)": "Substantiv (f)"
   },
   {
@@ -27804,7 +27804,7 @@
     "Kapitelname": "Familienformen, Behörden & Dokumente",
     "Niveau": "B2",
     "Bosnisch": "centar za socijalni rad",
-    "Deutsch": "Sozialamt (in BiH zugleich organ starateljstva)",
+    "Deutsch": "Sozialamt",
     "Wortart (Genus)": "Substantiv (m)"
   },
   {
@@ -27813,7 +27813,7 @@
     "Kapitelname": "Familienformen, Behörden & Dokumente",
     "Niveau": "B2",
     "Bosnisch": "organ starateljstva",
-    "Deutsch": "Vormundschaftsbehörde (= centar za socijalni rad)",
+    "Deutsch": "Vormundschaftsbehörde",
     "Wortart (Genus)": "Substantiv (m)"
   },
   {
@@ -27932,7 +27932,7 @@
     "Kapitelname": "Familienbräuche & Religion",
     "Niveau": "B2",
     "Bosnisch": "sunet",
-    "Deutsch": "Beschneidung (islam.; die Feier: sunećenje)",
+    "Deutsch": "Beschneidung (islam.)",
     "Wortart (Genus)": "Substantiv (m)"
   },
   {
@@ -27995,7 +27995,7 @@
     "Kapitelname": "Familienbräuche & Religion",
     "Niveau": "B2",
     "Bosnisch": "Bajram šerif mubarek olsun!",
-    "Deutsch": "Frohes Fest! (Bajram)",
+    "Deutsch": "Frohes Fest! (traditionelle islamische Grußformel)",
     "Wortart": "Phrase"
   },
   {
@@ -31082,7 +31082,7 @@
     "Kapitelname": "Bauvertrag & Abrechnung",
     "Niveau": "C1",
     "Bosnisch": "tehnički pregled",
-    "Deutsch": "technische Abnahme (ugs. auch: tehnički prijem)",
+    "Deutsch": "technische Abnahme",
     "Wortart (Genus)": "Substantiv (m)"
   },
   {
@@ -31365,7 +31365,7 @@
     "Kapitelname": "Tiere in Redewendungen & Kultur",
     "Niveau": "C1",
     "Bosnisch": "kurbansko janje",
-    "Deutsch": "Opferfest-Lamm (Kurban-Bajram)",
+    "Deutsch": "Opferfest-Lamm",
     "Wortart (Genus)": "Substantiv (n)"
   },
   {
@@ -31437,7 +31437,7 @@
     "Kapitelname": "Erbe, Nachlass & Erbrecht",
     "Niveau": "C1",
     "Bosnisch": "testament",
-    "Deutsch": "Testament (auch: oporuka)",
+    "Deutsch": "Testament",
     "Wortart (Genus)": "Substantiv (m)"
   },
   {
@@ -32825,7 +32825,7 @@
     "Kapitelname": "Sevdah & Kulturerbe",
     "Niveau": "C2",
     "Bosnisch": "sevdalinka",
-    "Deutsch": "Sevdah-Liebeslied",
+    "Deutsch": "traditionelles, wehmütiges bosnisches Liebeslied",
     "Wortart (Genus)": "Substantiv (f)"
   },
   {
@@ -32969,7 +32969,7 @@
     "Kapitelname": "Sevdah & Kulturerbe",
     "Niveau": "C2",
     "Bosnisch": "ćevabdžinica",
-    "Deutsch": "Ćevapi-Lokal",
+    "Deutsch": "Grilllokal für Hackfleischröllchen",
     "Wortart (Genus)": "Substantiv (f)"
   },
   {
@@ -33005,7 +33005,7 @@
     "Kapitelname": "Sevdah & Kulturerbe",
     "Niveau": "C2",
     "Bosnisch": "guslar",
-    "Deutsch": "Guslar (Epensänger)",
+    "Deutsch": "Epensänger",
     "Wortart (Genus)": "Substantiv (m)"
   },
   {
@@ -33396,7 +33396,7 @@
     "Kapitelname": "Archaismen & feierliche Sprache",
     "Niveau": "C2",
     "Bosnisch": "ban",
-    "Deutsch": "Ban (histor. Herrschertitel)",
+    "Deutsch": "historischer Herrschertitel (Statthalter)",
     "Wortart (Genus)": "Substantiv (m)"
   },
   {
@@ -33770,7 +33770,7 @@
     "Kapitelname": "Traditionelle Baukultur",
     "Niveau": "C2",
     "Bosnisch": "čardak",
-    "Deutsch": "große Stube im Obergeschoss (Haustyp: čardaklija)",
+    "Deutsch": "große Stube im Obergeschoss",
     "Wortart (Genus)": "Substantiv (m)"
   },
   {
@@ -34347,7 +34347,7 @@
     "Kapitelname": "Familie in Sprichwörtern & Redewendungen",
     "Niveau": "C2",
     "Bosnisch": "naslijediti očevinu",
-    "Deutsch": "das Familienerbe antreten (očevina = väterliches Erbe)",
+    "Deutsch": "das väterliche Erbe antreten",
     "Wortart": "Phrase"
   },
   {

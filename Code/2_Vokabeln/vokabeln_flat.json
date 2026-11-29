@@ -2345,6 +2345,15 @@
     "Wortart": "Adjektiv"
   },
   {
+    "kategorie": "Kapitel 8",
+    "Kapitel": 8,
+    "Kapitelname": "Verwandtschaft & Lebensphasen",
+    "Niveau": "A1",
+    "Bosnisch": "čovjek",
+    "Deutsch": "Mensch",
+    "Wortart (Genus)": "Substantiv (m)"
+  },
+  {
     "kategorie": "Kapitel 9",
     "Kapitel": 9,
     "Kapitelname": "Häufige Verben & Handlungen",
@@ -4792,6 +4801,24 @@
     "Wortart": "Verb",
     "aspekt": "nesvršeni",
     "par_id": "ap45"
+  },
+  {
+    "kategorie": "Kapitel 16",
+    "Kapitel": 16,
+    "Kapitelname": "Haus & Wohnen",
+    "Niveau": "A1",
+    "Bosnisch": "ulaz",
+    "Deutsch": "Eingang",
+    "Wortart (Genus)": "Substantiv (m)"
+  },
+  {
+    "kategorie": "Kapitel 16",
+    "Kapitel": 16,
+    "Kapitelname": "Haus & Wohnen",
+    "Niveau": "A1",
+    "Bosnisch": "izlaz",
+    "Deutsch": "Ausgang",
+    "Wortart (Genus)": "Substantiv (m)"
   },
   {
     "kategorie": "Kapitel 17",
@@ -9431,6 +9458,15 @@
     "aspekt": "nesvršeni"
   },
   {
+    "kategorie": "Kapitel 34",
+    "Kapitel": 34,
+    "Kapitelname": "Gefühle & Charakter",
+    "Niveau": "A2",
+    "Bosnisch": "šteta",
+    "Deutsch": "schade!; Schaden",
+    "Wortart (Genus)": "Substantiv (f)"
+  },
+  {
     "kategorie": "Kapitel 35",
     "Kapitel": 35,
     "Kapitelname": "Kommunikation & Medien",
@@ -13129,6 +13165,15 @@
     "Wortart": "Phrase"
   },
   {
+    "kategorie": "Kapitel 47",
+    "Kapitel": 47,
+    "Kapitelname": "Familienalltag & Zuhause",
+    "Niveau": "A2",
+    "Bosnisch": "madrac",
+    "Deutsch": "Matratze",
+    "Wortart (Genus)": "Substantiv (m)"
+  },
+  {
     "kategorie": "Kapitel 48",
     "Kapitel": 48,
     "Kapitelname": "Baby & Kleinkind",
@@ -15811,6 +15856,15 @@
     "Bosnisch": "komplikovan",
     "Deutsch": "kompliziert",
     "Wortart": "Adjektiv"
+  },
+  {
+    "kategorie": "Kapitel 59",
+    "Kapitel": 59,
+    "Kapitelname": "Meinung & Diskussion 1",
+    "Niveau": "B1",
+    "Bosnisch": "nevolja",
+    "Deutsch": "Not, Notlage; Ärger",
+    "Wortart (Genus)": "Substantiv (f)"
   },
   {
     "kategorie": "Kapitel 60",
@@ -36815,5 +36869,40 @@
     "aspekt": "svršeni",
     "nur_woerterbuch": true,
     "par_id": "ap156"
+  },
+  {
+    "Niveau": "A2",
+    "Bosnisch": "vrt",
+    "Deutsch": "Garten (auch: bašta)",
+    "Wortart (Genus)": "Substantiv (m)",
+    "nur_woerterbuch": true
+  },
+  {
+    "Niveau": "B1",
+    "Bosnisch": "susjedstvo",
+    "Deutsch": "Nachbarschaft (auch: komšiluk)",
+    "Wortart (Genus)": "Substantiv (n)",
+    "nur_woerterbuch": true
+  },
+  {
+    "Niveau": "A2",
+    "Bosnisch": "besplatno",
+    "Deutsch": "kostenlos, umsonst (Adverb)",
+    "Wortart": "Adverb",
+    "nur_woerterbuch": true
+  },
+  {
+    "Niveau": "B1",
+    "Bosnisch": "slijepa ulica",
+    "Deutsch": "Sackgasse",
+    "Wortart (Genus)": "Substantiv (f)",
+    "nur_woerterbuch": true
+  },
+  {
+    "Niveau": "A2",
+    "Bosnisch": "susjed",
+    "Deutsch": "Nachbar (auch: komšija)",
+    "Wortart (Genus)": "Substantiv (m)",
+    "nur_woerterbuch": true
   }
 ]

@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+
+  <!-- ======================================================
+       kultur-sevdah.html
+       Kultur-Beitrag: Was ist eigentlich Sevdah? | LinguaBosna
+       Rubrik: Musik & Tanz · Typ: Erklärstück
+       Erstellt aus TEMPLATE_Kultur_Beitrag.html – Regeln in
+       WORKFLOW_Kultur.md.
+
+       Besonderheit: Wort-Karten zum Umdrehen (Block 4). Anders als
+       beim Kahva-Spiel stehen die Texte hier direkt im HTML, nicht in
+       einem JSON-Block: So sind Bedeutung und Beispielsatz auch ohne
+       JavaScript lesbar (und für Google sichtbar). Ohne JavaScript
+       stehen Vorder- und Rückseite einfach untereinander; erst das
+       Skript am Dateiende macht daraus Karten zum Umdrehen.
+       Die Optik steht in Style_5_Kultur.css (Abschnitt
+       „Wort-Karten zum Umdrehen“).
+
+       NO-GO 8 (Liedtexte): Es wird KEIN Liedtext zitiert. „Emina“
+       steht nur als eigene, kurze Inhaltsangabe im Text.
+       NO-GO 10 (Einbettungen): keine YouTube-/Spotify-Einbettung,
+       nur normale Links in den Quellen.
+
+       UNESCO-Eintrag (Wusstest-du-Box in Abschnitt 2): Laut Auftrag
+       nur stehen lassen, wenn der kultur-pruefer ihn per Quelle
+       bestätigt – sonst die ganze Box löschen.
+
+       Wortformen nach vokabeln_flat.json (sevdah, sevdalinka, saz,
+       dert, merak, čežnja, sjeta, ašik, zavičaj, pjesma). harmonika,
+       violina, klarinet und gurbet stehen (noch) nicht im Bestand –
+       dort ist die Form frei, aber im ganzen Beitrag einheitlich.
+       ====================================================== -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ── SEO ─────────────────────────────────────────────────── -->
+  <title>LinguaBosna – Was ist eigentlich Sevdah?</title>
+  <meta name="description" content="Sevdah, sevdalinka, dert, merak: Was hinter dem bekanntesten Gefühl aus Bosnien und Herzegowina steckt und warum die Diaspora es besonders spürt.">
+  <link rel="canonical" href="https://linguabosna.com/Code/5_Kultur/kultur-sevdah.html">
+
+  <!-- ── Open Graph ─────────────────────────────────────────────── -->
+  <meta property="og:type"        content="article">
+  <meta property="og:title"       content="LinguaBosna – Was ist eigentlich Sevdah?">
+  <meta property="og:description" content="Sevdah, sevdalinka, dert, merak: Was hinter dem bekanntesten Gefühl aus Bosnien und Herzegowina steckt und warum die Diaspora es besonders spürt.">
+  <meta property="og:url"         content="https://linguabosna.com/Code/5_Kultur/kultur-sevdah.html">
+  <meta property="og:image"       content="https://linguabosna.com/Bilder/logo/Logo-Version2.png">
+  <meta property="og:site_name"   content="LinguaBosna">
+  <meta property="og:locale"      content="de_DE">
+
+  <!-- ── Twitter Card ───────────────────────────────────────────── -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="LinguaBosna – Was ist eigentlich Sevdah?">
+  <meta name="twitter:description" content="Sevdah, sevdalinka, dert, merak: Was hinter dem bekanntesten Gefühl aus Bosnien und Herzegowina steckt und warum die Diaspora es besonders spürt.">
+  <meta name="twitter:image"       content="https://linguabosna.com/Bilder/logo/Logo-Version2.png">
+
+  <link rel="stylesheet" href="/Code/Style.css">
+  <link rel="stylesheet" href="/Code/5_Kultur/Style_5_Kultur.css">
+  <script src="/Code/LB_main.js" defer></script>
+  <script src="/Code/5_Kultur/kultur.js" defer></script>
+
+  <!-- Google Fonts (Pflicht) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome (Pflicht) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- ── Favicon (LinguaBosna-Logo) ───────────────────────────── -->
+  <link rel="icon" type="image/png" href="/Bilder/favicon/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/Bilder/favicon/favicon.svg" />
+  <link rel="shortcut icon" href="/Bilder/favicon/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/Bilder/favicon/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="LinguaBosna" />
+  <link rel="manifest" href="/Bilder/favicon/site.webmanifest" />
+
+  <!-- ── Strukturierte Daten (schema.org / JSON-LD) ─────────────── -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Was ist eigentlich Sevdah?",
+        "description": "Sevdah, sevdalinka, dert, merak: Was hinter dem bekanntesten Gefühl aus Bosnien und Herzegowina steckt und warum die Diaspora es besonders spürt.",
+        "url": "https://linguabosna.com/Code/5_Kultur/kultur-sevdah.html",
+        "mainEntityOfPage": "https://linguabosna.com/Code/5_Kultur/kultur-sevdah.html",
+        "image": "https://linguabosna.com/Bilder/logo/Logo-Version2.png",
+        "inLanguage": "de",
+        "datePublished": "2026-12-08",
+        "dateModified": "2026-12-08",
+        "isAccessibleForFree": true,
+        "articleSection": "Kultur – Musik & Tanz",
+        "author":    { "@type": "Organization", "name": "LinguaBosna", "url": "https://linguabosna.com/" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "LinguaBosna",
+          "url": "https://linguabosna.com/",
+          "logo": { "@type": "ImageObject", "url": "https://linguabosna.com/Bilder/logo/Logo-Version2.png" }
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Kultur", "item": "https://linguabosna.com/Code/5_Kultur/kultur-uebersicht.html" },
+          { "@type": "ListItem", "position": 2, "name": "Was ist eigentlich Sevdah?" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+</head>
+<body class="kultur-beitrag">
+
+  <div id="header"></div>
+
+  <main>
+
+    <!-- =====================================================
+         BLOCK 1 — KOPF
+         ===================================================== -->
+    <nav class="breadcrumb" aria-label="Brotkrümel-Navigation">
+      <a href="/Code/5_Kultur/kultur-uebersicht.html">Kultur</a>
+      <span class="breadcrumb-sep" aria-hidden="true"><i class="fas fa-chevron-right"></i></span>
+      <span>Was ist eigentlich <span lang="bs">Sevdah</span>?</span>
+    </nav>
+
+    <span class="kultur-rubrik">Musik &amp; Tanz</span>
+    <h1>Was ist eigentlich <span lang="bs">Sevdah</span>?</h1>
+    <p class="kultur-unterzeile">Ein Gefühl, ein Liedstil und ein Wort, das sich kaum übersetzen lässt – das aber in jeder Familie sofort alle verstehen.</p>
+    <p class="kultur-meta"><i class="far fa-clock" aria-hidden="true"></i>4 Min. Lesezeit</p>
+
+    <!-- Kopfbild: eigene SVG-Illustration (keine Bildrechte nötig).
+         Ein Sommerabend: links eine weiße Hauswand mit Holzvordach und
+         einem Fenster (pendžer) mit Holzgitter, hinter dem warmes Licht
+         brennt, auf dem Fensterbrett ein Blumentopf. In der Mitte lehnt
+         ein saz (Langhalslaute), rechts steht eine harmonika, oben der
+         Mond und ein paar Sterne, dazwischen schweben Noten.
+         Der saz ist im eigenen Koordinatensystem gezeichnet (Körper um
+         0/0, Hals nach oben) und wird per transform gedreht und
+         verkleinert. Eine Note ist einmal als <g id="sevdahNota">
+         definiert und wird dreimal benutzt.
+         Rein dekorativ (aria-hidden), die Bildunterschrift sagt,
+         worum es geht. -->
+    <figure class="kultur-bild">
+      <svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="sevdahNacht" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#062a45"/>
+            <stop offset="1" stop-color="#1a5876"/>
+          </linearGradient>
+          <!-- Rahmen mit runden Ecken: alles wird darauf zugeschnitten -->
+          <clipPath id="sevdahRahmen">
+            <rect width="800" height="300" rx="14"/>
+          </clipPath>
+          <!-- Glasfläche des Fensters: das Holzgitter wird darauf zugeschnitten -->
+          <clipPath id="sevdahGlas">
+            <rect x="108" y="104" width="84" height="104"/>
+          </clipPath>
+          <!-- Eine Achtelnote: Notenkopf, Hals, Fähnchen -->
+          <g id="sevdahNota">
+            <ellipse cx="0" cy="0" rx="8" ry="5.5" transform="rotate(-20)"/>
+            <rect x="5.5" y="-30" width="2.6" height="29"/>
+            <path d="M8 -30 C 16 -26 20 -18 15 -9" fill="none" stroke="#F4C542" stroke-width="2.6" stroke-linecap="round"/>
+          </g>
+        </defs>
+
+        <g clip-path="url(#sevdahRahmen)">
+          <!-- Nachthimmel -->
+          <rect width="800" height="300" fill="url(#sevdahNacht)"/>
+
+          <!-- Mond mit leichtem Schein -->
+          <circle cx="690" cy="68" r="52" fill="#F4C542" fill-opacity="0.12"/>
+          <circle cx="690" cy="68" r="32" fill="#F4C542" fill-opacity="0.9"/>
+
+          <!-- Sterne -->
+          <g fill="#F4C542" fill-opacity="0.6">
+            <circle cx="300" cy="40" r="2.5"/>
+            <circle cx="372" cy="24" r="2"/>
+            <circle cx="452" cy="56" r="3"/>
+            <circle cx="508" cy="26" r="2"/>
+            <circle cx="606" cy="128" r="2.5"/>
+            <circle cx="770" cy="150" r="2"/>
+            <circle cx="770" cy="30" r="3"/>
+            <circle cx="612" cy="36" r="2"/>
+          </g>
+
+          <!-- Boden mit Kopfsteinpflaster (kaldrma) -->
+          <rect x="0" y="264" width="800" height="36" fill="#0b2f4a"/>
+          <g fill="#123d5e">
+            <ellipse cx="40" cy="280" rx="22" ry="7"/>
+            <ellipse cx="100" cy="290" rx="20" ry="6"/>
+            <ellipse cx="170" cy="279" rx="24" ry="7"/>
+            <ellipse cx="240" cy="291" rx="20" ry="6"/>
+            <ellipse cx="310" cy="280" rx="22" ry="7"/>
+            <ellipse cx="380" cy="292" rx="20" ry="6"/>
+            <ellipse cx="520" cy="281" rx="24" ry="7"/>
+            <ellipse cx="590" cy="292" rx="20" ry="6"/>
+            <ellipse cx="660" cy="280" rx="22" ry="7"/>
+            <ellipse cx="740" cy="290" rx="24" ry="7"/>
+          </g>
+
+          <!-- Hauswand mit Holzvordach -->
+          <rect x="40" y="52" width="220" height="212" fill="#efe3cf"/>
+          <path d="M24 56 L276 56 L256 36 L44 36 Z" fill="#5a3418"/>
+
+          <!-- Fenster (pendžer): Holzrahmen, warmes Licht, Holzgitter -->
+          <rect x="98" y="94" width="104" height="124" rx="4" fill="#5a3418"/>
+          <rect x="108" y="104" width="84" height="104" fill="#f7d27a"/>
+          <g clip-path="url(#sevdahGlas)" fill="none" stroke="#5a3418" stroke-width="3">
+            <path d="M4 208 L108 104 M20 208 L124 104 M36 208 L140 104 M52 208 L156 104 M68 208 L172 104 M84 208 L188 104 M100 208 L204 104 M116 208 L220 104 M132 208 L236 104 M148 208 L252 104 M164 208 L268 104 M180 208 L284 104"/>
+            <path d="M4 104 L108 208 M20 104 L124 208 M36 104 L140 208 M52 104 L156 208 M68 104 L172 208 M84 104 L188 208 M100 104 L204 208 M116 104 L220 208 M132 104 L236 208 M148 104 L252 208 M164 104 L268 208 M180 104 L284 208"/>
+          </g>
+
+          <!-- Fensterbrett mit Blumentopf -->
+          <rect x="90" y="216" width="120" height="9" rx="2" fill="#7a3f1a"/>
+          <path d="M132 196 L168 196 L163 216 L137 216 Z" fill="#b5562a"/>
+          <g fill="#2E5E2E">
+            <ellipse cx="139" cy="190" rx="11" ry="5" transform="rotate(-25 139 190)"/>
+            <ellipse cx="161" cy="190" rx="11" ry="5" transform="rotate(25 161 190)"/>
+          </g>
+          <g fill="#c0392b">
+            <circle cx="141" cy="180" r="7"/>
+            <circle cx="159" cy="178" r="7"/>
+            <circle cx="150" cy="168" r="7"/>
+          </g>
+          <g fill="#F4C542">
+            <circle cx="141" cy="180" r="2"/>
+            <circle cx="159" cy="178" r="2"/>
+            <circle cx="150" cy="168" r="2"/>
+          </g>
+
+          <!-- Noten -->
+          <use href="#sevdahNota" transform="translate(318 122)" fill="#F4C542" fill-opacity="0.8"/>
+          <use href="#sevdahNota" transform="translate(358 84) scale(0.8)" fill="#F4C542" fill-opacity="0.7"/>
+          <use href="#sevdahNota" transform="translate(300 182) scale(0.9)" fill="#F4C542" fill-opacity="0.6"/>
+
+          <!-- saz: im eigenen Koordinatensystem gezeichnet
+               (Körper um 0/0, Hals zeigt nach oben),
+               dann verschoben, um 32° gedreht und verkleinert -->
+          <g transform="translate(440 218) rotate(32) scale(0.74)">
+            <!-- bauchiger Körper und hellere Decke -->
+            <path d="M0 -62 C 42 -62 54 -12 50 22 C 46 58 24 74 0 74 C -24 74 -46 58 -50 22 C -54 -12 -42 -62 0 -62 Z" fill="#b86a32" stroke="#7a3f1a" stroke-width="3"/>
+            <path d="M0 -50 C 34 -50 44 -8 40 20 C 37 50 19 62 0 62 C -19 62 -37 50 -40 20 C -44 -8 -34 -50 0 -50 Z" fill="#d9955a"/>
+            <!-- kleine Schalllöcher als Rosette (Raute aus fünf Punkten)
+                 und Steg. Bewusst NICHT als zwei Paare nebeneinander –
+                 das sah mit dem Steg darunter aus wie ein Gesicht. -->
+            <g fill="#5a3418">
+              <circle cx="0" cy="-30" r="2.2"/>
+              <circle cx="-6" cy="-24" r="2.2"/>
+              <circle cx="6" cy="-24" r="2.2"/>
+              <circle cx="0" cy="-18" r="2.2"/>
+              <circle cx="0" cy="-24" r="1.6"/>
+            </g>
+            <rect x="-14" y="38" width="28" height="5" rx="1" fill="#5a3418"/>
+            <!-- langer Hals mit Bünden -->
+            <rect x="-7" y="-280" width="14" height="225" fill="#7a3f1a"/>
+            <g stroke="#F4C542" stroke-width="1.5" stroke-opacity="0.8">
+              <path d="M-7 -265 H7 M-7 -245 H7 M-7 -225 H7 M-7 -205 H7 M-7 -185 H7 M-7 -165 H7 M-7 -145 H7 M-7 -125 H7 M-7 -105 H7 M-7 -85 H7"/>
+            </g>
+            <!-- Wirbelkasten mit Stimmwirbeln -->
+            <rect x="-9" y="-310" width="18" height="32" rx="3" fill="#5a3418"/>
+            <g fill="#c97b3f">
+              <rect x="-17" y="-305" width="8" height="4" rx="1"/>
+              <rect x="-17" y="-293" width="8" height="4" rx="1"/>
+              <rect x="9" y="-305" width="8" height="4" rx="1"/>
+              <rect x="9" y="-293" width="8" height="4" rx="1"/>
+            </g>
+            <!-- Saiten (vier, passend zu den vier Wirbeln) -->
+            <g stroke="#ffffff" stroke-opacity="0.75" stroke-width="1">
+              <path d="M-4.5 40 V-300 M-1.5 40 V-300 M1.5 40 V-300 M4.5 40 V-300"/>
+            </g>
+          </g>
+
+          <!-- harmonika: links Tastenseite, Mitte Balg, rechts Bassknöpfe -->
+          <g transform="translate(690 214) rotate(-6)">
+            <rect x="-28" y="-44" width="56" height="88" fill="#262626"/>
+            <g stroke="#555555" stroke-width="2">
+              <path d="M-20 -44 V44 M-12 -44 V44 M-4 -44 V44 M4 -44 V44 M12 -44 V44 M20 -44 V44"/>
+            </g>
+            <rect x="-62" y="-48" width="34" height="96" rx="5" fill="#8b1e2d" stroke="#F4C542" stroke-width="2"/>
+            <rect x="-58" y="-42" width="13" height="84" fill="#fbf8f2"/>
+            <g fill="#222222">
+              <rect x="-52" y="-36" width="7" height="4"/>
+              <rect x="-52" y="-26" width="7" height="4"/>
+              <rect x="-52" y="-12" width="7" height="4"/>
+              <rect x="-52" y="-2" width="7" height="4"/>
+              <rect x="-52" y="8" width="7" height="4"/>
+              <rect x="-52" y="22" width="7" height="4"/>
+              <rect x="-52" y="32" width="7" height="4"/>
+            </g>
+            <rect x="28" y="-48" width="34" height="96" rx="5" fill="#8b1e2d" stroke="#F4C542" stroke-width="2"/>
+            <g fill="#fbf8f2">
+              <circle cx="40" cy="-30" r="3"/>
+              <circle cx="50" cy="-30" r="3"/>
+              <circle cx="40" cy="-14" r="3"/>
+              <circle cx="50" cy="-14" r="3"/>
+              <circle cx="40" cy="2" r="3"/>
+              <circle cx="50" cy="2" r="3"/>
+              <circle cx="40" cy="18" r="3"/>
+              <circle cx="50" cy="18" r="3"/>
+            </g>
+          </g>
+        </g>
+      </svg>
+      <figcaption>Ein Sommerabend: Licht hinter dem <span lang="bs">pendžer</span> (Fenster), ein <span lang="bs">saz</span> und eine <span lang="bs">harmonika</span> – fehlt nur noch eine Stimme. · Illustration: LinguaBosna</figcaption>
+    </figure>
+
+
+    <!-- =====================================================
+         BLOCK 2 — AUF EINEN BLICK
+         ===================================================== -->
+    <section class="kultur-blick" aria-labelledby="blick-titel">
+      <h2 id="blick-titel">Auf einen Blick</h2>
+      <ul>
+        <li><strong lang="bs">Sevdah</strong> ist Liebe, Sehnsucht und Melancholie in einem – ein Schmerz, den man fast ein bisschen genießt.</li>
+        <li>Die <strong lang="bs">sevdalinka</strong> ist das Lied dazu: ein langsames Liebeslied aus den Städten Bosniens und der Herzegowina, früher zum <strong lang="bs">saz</strong> und heute meist zur Harmonika gesungen.</li>
+        <li>In der Diaspora spüren viele den Sevdah besonders – als <strong lang="bs">čežnja</strong>, die Sehnsucht nach dem <strong lang="bs">zavičaj</strong> (Heimatort).</li>
+      </ul>
+    </section>
+
+
+    <!-- =====================================================
+         BLOCK 3 — ABSCHNITTE
+         ===================================================== -->
+    <section class="kultur-abschnitt">
+      <h2>Was bedeutet <span lang="bs">sevdah</span>?</h2>
+      <p>Frag fünf Leute aus Bosnien und Herzegowina, was <strong lang="bs">sevdah</strong> ist, und du bekommst fünf Antworten und mindestens einen Seufzer. Am ehesten ist es Liebessehnsucht mit Melancholie: Du vermisst jemanden, es tut weh, und trotzdem willst du das Gefühl nicht hergeben. Darum nennen viele den Sevdah einen „süßen Schmerz“. Wie bei der portugiesischen <i lang="pt">Saudade</i> oder dem Blues gibt es im Deutschen kein Wort, das alles trifft. Verwandt sind <strong lang="bs">čežnja</strong> (Sehnsucht), <strong lang="bs">sjeta</strong> (Wehmut) und <strong lang="bs">dert</strong> (Kummer). Und dann gibt es noch <strong lang="bs">merak</strong>: den Genuss, mit dem man sich bei einem guten Lied genau diesem Gefühl hingibt.</p>
+
+      <div class="kultur-wusstest">
+        <i class="fas fa-lightbulb" aria-hidden="true"></i>
+        <p><strong>Wusstest du?</strong> <span lang="bs">Sevdah</span> kam in osmanischer Zeit über das türkische <i lang="tr">sevda</i> (Liebe, Leidenschaft) ins Bosnische. Dahinter steckt das arabische <i lang="ar-Latn">sawdāʾ</i>, „die Schwarze“: gemeint ist die schwarze Galle, die man früher für die Schwermut verantwortlich hielt. Auch das Wort „Melancholie“ heißt auf Griechisch nichts anderes als „schwarze Galle“.</p>
+      </div>
+    </section>
+
+    <section class="kultur-abschnitt">
+      <h2>Was ist eine <span lang="bs">sevdalinka</span>?</h2>
+      <p>Die <strong lang="bs">sevdalinka</strong> ist das Lied zum Gefühl. Sie entstand in osmanischer Zeit in den Städten von Bosnien und Herzegowina und wird bis heute im ganzen Land gesungen, von Menschen aller Volksgruppen. Meistens geht es um Liebe, oft um eine unerfüllte: Ein <strong lang="bs">ašik</strong> (Verliebter) wartet am Hoftor, ein Mädchen schaut aus dem Fenster. Ein bekanntes Beispiel ist „Emina“, nach einem Gedicht von <span lang="bs">Aleksa Šantić</span> aus Mostar: Ein junger Mann kommt am Garten des alten Imams vorbei, wo die schöne Emina die Blumen gießt. Er grüßt sie, und sie tut, als hätte sie nichts gehört. Mehr passiert nicht – und trotzdem singen alle mit.</p>
+
+      <!-- UNESCO-Eintrag: vom kultur-pruefer am 08.12.2026 per Quelle
+           bestätigt (Repräsentative Liste, eingetragen am 04.12.2024,
+           Entscheidung 19.COM 7.B.24). -->
+      <div class="kultur-wusstest">
+        <i class="fas fa-lightbulb" aria-hidden="true"></i>
+        <p><strong>Wusstest du?</strong> Seit Dezember 2024 steht die <span lang="bs">sevdalinka</span> auf der Repräsentativen UNESCO-Liste des immateriellen Kulturerbes der Menschheit – als „traditionelles städtisches Volkslied“ aus Bosnien und Herzegowina.</p>
+      </div>
+    </section>
+
+    <section class="kultur-abschnitt">
+      <h2>Welche Instrumente gehören dazu?</h2>
+      <p>Eine <strong lang="bs">sevdalinka</strong> braucht eigentlich nur eine Stimme, langsam und mit vielen kleinen Verzierungen. Das klassische Begleitinstrument ist der <strong lang="bs">saz</strong>, eine Langhalslaute mit bauchigem Körper. Später kamen Geige und Klarinette dazu, und im 20. Jahrhundert übernahm die <strong lang="bs">harmonika</strong> (Akkordeon) die Hauptrolle. Nicht verwechseln solltest du den <span lang="bs">saz</span> mit der <strong lang="bs">šargija</strong>: Sie sieht ähnlich aus, ist aber eher in der Musik der Dörfer zu Hause.</p>
+
+      <p class="kultur-unterueberschrift">Die Instrumente auf Bosnisch</p>
+      <dl class="kultur-begriffe">
+        <dt lang="bs">saz</dt><dd>Langhalslaute, das klassische Sevdah-Instrument</dd>
+        <dt lang="bs">harmonika</dt><dd>Akkordeon – heute in fast jeder Sevdah-Gruppe dabei</dd>
+        <dt lang="bs">violina</dt><dd>Geige</dd>
+        <dt lang="bs">klarinet</dt><dd>Klarinette</dd>
+        <dt lang="bs">gitara</dt><dd>Gitarre</dd>
+      </dl>
+
+      <div class="kultur-wusstest">
+        <i class="fas fa-lightbulb" aria-hidden="true"></i>
+        <p><strong>Wusstest du?</strong> Instrumente spielten früher vor allem Männer. Frauen sangen trotzdem – und nahmen, was im Haus war. Besonders schön ist das <strong lang="bs">tepsijanje</strong>: Dabei lässt man eine kupferne <span lang="bs">tepsija</span> aufrecht auf der <span lang="bs">sofra</span> (dem niedrigen Esstisch) kreisen, und das Blech summt zum Gesang mit. Sonst bäckt in der <span lang="bs">tepsija</span> die Pita.</p>
+      </div>
+
+      <aside class="kultur-tetka" aria-label="Tetka Fata meint">
+        <div class="kultur-tetka-bild" aria-hidden="true"><i class="fas fa-mug-hot"></i></div>
+        <div class="kultur-tetka-blase">
+          <span class="kultur-tetka-name">Tetka Fata meint</span>
+          <p>Sobald die <span lang="bs">harmonika</span> anfängt, kommen mir die Tränen – frag mich nicht, warum. <span lang="bs">To ti je sevdah, dušo.</span> (Das ist Sevdah, Schatz.)</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="kultur-abschnitt">
+      <h2>Warum spürt man <span lang="bs">Sevdah</span> in der Diaspora besonders?</h2>
+      <p>Weil Sehnsucht Abstand braucht. Wer in Stuttgart, Wien oder Zürich lebt, hat seinen <strong lang="bs">zavičaj</strong> (Heimatort) nicht vor der Tür, sondern im Herzen – und manchmal im Autoradio. Für die Fremde gibt es sogar ein eigenes Wort: <strong lang="bs">gurbet</strong>. Viele kennen es so: Auf der Sommerfahrt Richtung Bosnien läuft Sevdah im Auto, und auf Hochzeiten wird es spät am Abend plötzlich ruhiger, wenn die erste <span lang="bs">sevdalinka</span> beginnt – und dann singen auch die mit, die sonst kaum Bosnisch sprechen. Die Lieder erzählen von Gärten, Flüssen und Städten, die man vermisst. Sevdah gibt dieser <strong lang="bs">čežnja</strong> einen Namen – und eine Melodie.</p>
+
+      <aside class="kultur-tetka" aria-label="Tetka Fata meint">
+        <div class="kultur-tetka-bild" aria-hidden="true"><i class="fas fa-mug-hot"></i></div>
+        <div class="kultur-tetka-blase">
+          <span class="kultur-tetka-name">Tetka Fata meint</span>
+          <p>Seit dreißig Jahren wohne ich jetzt hier, <span lang="bs">dušo</span>. Aber bei der ersten <span lang="bs">sevdalinka</span> sitze ich wieder bei meiner <span lang="bs">nana</span> (Oma) in der <span lang="bs">avlija</span> (im Hof), mit einer Kahva in der Hand.</p>
+        </div>
+      </aside>
+    </section>
+
+
+    <!-- =====================================================
+         BLOCK 4 — INTERAKTIV: WORT-KARTEN ZUM UMDREHEN
+         Sechs Karten, je ein <button aria-pressed> mit Vorderseite
+         (das bosnische Wort) und Rückseite (Bedeutung, Beispielsatz,
+         Übersetzung). Tastatur: Tab zur Karte, Enter/Leertaste dreht.
+         Die Liste trägt zusätzlich die Klasse „kultur-wahl“: So klickt
+         test_kultur_beitrag.py die Karten im Mobiltest automatisch um
+         (das Skript sucht Buttons in .kultur-wahl).
+         Ohne JavaScript: Vorder- und Rückseite untereinander, alles
+         lesbar; der Tetka-Fata-Kasten bleibt versteckt.
+         Beispielsätze: Wortformen nach vokabeln_flat.json.
+         ===================================================== -->
+    <section class="kultur-interaktiv" aria-labelledby="interaktiv-titel">
+      <h2 id="interaktiv-titel"><i class="fas fa-clone" aria-hidden="true"></i> Sechs Wörter fürs Herz</h2>
+      <p class="kultur-interaktiv-hinweis">Tippe eine Karte an (oder wähle sie mit der Tab-Taste und drück Enter): Auf der Rückseite stehen die Bedeutung und ein Beispielsatz.</p>
+
+      <ul class="kultur-wahl kultur-wortkarten" id="sevdahKarten">
+        <li>
+          <button type="button" class="kultur-wortkarte">
+            <span class="kultur-wortkarte-innen">
+              <span class="kultur-wortkarte-vorn">
+                <span class="kultur-wortkarte-wort" lang="bs">sevdah</span>
+                <span class="kultur-wortkarte-tipp"><i class="fas fa-rotate" aria-hidden="true"></i>Umdrehen</span>
+              </span>
+              <span class="kultur-wortkarte-hinten">
+                <span class="kultur-wortkarte-titel" lang="bs">sevdah</span>
+                <span class="kultur-wortkarte-bedeutung">Liebessehnsucht mit Melancholie – ein Schmerz, den man fast genießt. So heißt auch die Musik selbst.</span>
+                <span class="kultur-wortkarte-satz" lang="bs">Kad čujem sevdalinku, uhvati me sevdah.</span>
+                <span class="kultur-wortkarte-de">Wenn ich eine Sevdalinka höre, packt mich der Sevdah.</span>
+              </span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="kultur-wortkarte">
+            <span class="kultur-wortkarte-innen">
+              <span class="kultur-wortkarte-vorn">
+                <span class="kultur-wortkarte-wort" lang="bs">dert</span>
+                <span class="kultur-wortkarte-tipp"><i class="fas fa-rotate" aria-hidden="true"></i>Umdrehen</span>
+              </span>
+              <span class="kultur-wortkarte-hinten">
+                <span class="kultur-wortkarte-titel" lang="bs">dert</span>
+                <span class="kultur-wortkarte-bedeutung">Kummer, alles, was einem auf der Seele liegt. Ein orientalisches Wort – neutraler sagt man <span lang="bs">briga</span> (Sorge) oder <span lang="bs">tuga</span> (Trauer).</span>
+                <span class="kultur-wortkarte-satz" lang="bs">Svako ima svoj dert.</span>
+                <span class="kultur-wortkarte-de">Jeder hat seinen Kummer.</span>
+              </span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="kultur-wortkarte">
+            <span class="kultur-wortkarte-innen">
+              <span class="kultur-wortkarte-vorn">
+                <span class="kultur-wortkarte-wort" lang="bs">merak</span>
+                <span class="kultur-wortkarte-tipp"><i class="fas fa-rotate" aria-hidden="true"></i>Umdrehen</span>
+              </span>
+              <span class="kultur-wortkarte-hinten">
+                <span class="kultur-wortkarte-titel" lang="bs">merak</span>
+                <span class="kultur-wortkarte-bedeutung">Genuss, Wonne, die Freude an etwas Schönem – zum Beispiel an einem guten Lied.</span>
+                <span class="kultur-wortkarte-satz" lang="bs">Ovu pjesmu slušam s merakom.</span>
+                <span class="kultur-wortkarte-de">Dieses Lied höre ich mit Genuss.</span>
+              </span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="kultur-wortkarte">
+            <span class="kultur-wortkarte-innen">
+              <span class="kultur-wortkarte-vorn">
+                <span class="kultur-wortkarte-wort" lang="bs">čežnja</span>
+                <span class="kultur-wortkarte-tipp"><i class="fas fa-rotate" aria-hidden="true"></i>Umdrehen</span>
+              </span>
+              <span class="kultur-wortkarte-hinten">
+                <span class="kultur-wortkarte-titel" lang="bs">čežnja</span>
+                <span class="kultur-wortkarte-bedeutung">Sehnsucht – nach einem Menschen, einem Ort oder einer Zeit. Das Verb dazu: <span lang="bs">čeznuti</span> (sich sehnen).</span>
+                <span class="kultur-wortkarte-satz" lang="bs">U toj pjesmi ima puno čežnje.</span>
+                <span class="kultur-wortkarte-de">In diesem Lied steckt viel Sehnsucht.</span>
+              </span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="kultur-wortkarte">
+            <span class="kultur-wortkarte-innen">
+              <span class="kultur-wortkarte-vorn">
+                <span class="kultur-wortkarte-wort" lang="bs">ašik</span>
+                <span class="kultur-wortkarte-tipp"><i class="fas fa-rotate" aria-hidden="true"></i>Umdrehen</span>
+              </span>
+              <span class="kultur-wortkarte-hinten">
+                <span class="kultur-wortkarte-titel" lang="bs">ašik</span>
+                <span class="kultur-wortkarte-bedeutung">Der Verliebte, der um ein Mädchen wirbt – die Hauptfigur vieler Sevdah-Lieder. Das Werben selbst heißt <span lang="bs">ašikovanje</span>.</span>
+                <span class="kultur-wortkarte-satz" lang="bs">Ašik čeka djevojku pred kapijom.</span>
+                <span class="kultur-wortkarte-de">Der Verliebte wartet vor dem Hoftor auf das Mädchen.</span>
+              </span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="kultur-wortkarte">
+            <span class="kultur-wortkarte-innen">
+              <span class="kultur-wortkarte-vorn">
+                <span class="kultur-wortkarte-wort" lang="bs">zavičaj</span>
+                <span class="kultur-wortkarte-tipp"><i class="fas fa-rotate" aria-hidden="true"></i>Umdrehen</span>
+              </span>
+              <span class="kultur-wortkarte-hinten">
+                <span class="kultur-wortkarte-titel" lang="bs">zavičaj</span>
+                <span class="kultur-wortkarte-bedeutung">Die engere Heimat: der Ort, aus dem du oder deine Familie stammt. Das ganze Heimatland heißt <span lang="bs">domovina</span>.</span>
+                <span class="kultur-wortkarte-satz" lang="bs">Nedostaje mi zavičaj.</span>
+                <span class="kultur-wortkarte-de">Mir fehlt meine Heimat.</span>
+              </span>
+            </span>
+          </button>
+        </li>
+      </ul>
+
+      <!-- Tetka Fata kommentiert. Ohne JavaScript versteckt (class="hidden"),
+           das Skript blendet den Kasten ein. Der zweite Satz erscheint,
+           sobald alle sechs Karten einmal umgedreht wurden.
+           aria-live: Screenreader lesen den Schlusssatz vor. -->
+      <div class="kultur-ergebnis hidden" id="sevdahFata" aria-live="polite">
+        <p class="kultur-ergebnis-fata" id="sevdahStart"><i class="fas fa-mug-hot" aria-hidden="true"></i>Tetka Fata: Na, welches Wort kennst du schon? Dreh die Karten um!</p>
+        <p class="kultur-ergebnis-fata hidden" id="sevdahFertig"><i class="fas fa-mug-hot" aria-hidden="true"></i>Tetka Fata: <span lang="bs">Svaka čast!</span> (Hut ab!) Alle sechs Wörter kennst du jetzt – fehlt nur noch die <span lang="bs">harmonika</span>.</p>
+      </div>
+
+      <!-- Nur für Screenreader: liest die Rückseite vor, sobald eine
+           Karte umgedreht wird (sichtbar ist dieser Text nie). -->
+      <p class="lb-sr-only" id="sevdahAnsage" aria-live="polite"></p>
+    </section>
+
+
+    <!-- =====================================================
+         BLOCK 5 — WÖRTER AUS DIESEM BEITRAG
+         Wortformen aus vokabeln_flat.json: Kapitel „Sevdah &
+         Kulturerbe“ (sevdalinka, saz, ašik, zavičaj), „Umgangssprache
+         & Bosnizismen 1“ (sevdah), „Umgangssprache & Bosnizismen 2“
+         (dert, merak), „Gefühle & Beziehungen“ (čežnja),
+         „Emotion & Haltung (nuanciert)“ (sjeta) und „Kultur &
+         Gesellschaft“ (pjesma). harmonika und gurbet stehen (noch)
+         nicht im Bestand und fehlen deshalb hier.
+         ===================================================== -->
+    <section class="kultur-woerter" aria-labelledby="woerter-titel">
+      <h2 id="woerter-titel">Wörter aus diesem Beitrag</h2>
+      <ul>
+        <li><a href="/Code/2_Vokabeln/LB_2-2_Woerterbuch.html?q=sevdah"><span class="wort" lang="bs">sevdah</span><span class="bedeutung">Sehnsuchtsmelancholie</span></a></li>
+        <li><a href="/Code/2_Vokabeln/LB_2-2_Woerterbuch.html?q=sevdalinka"><span class="wort" lang="bs">sevdalinka</span><span class="bedeutung">wehmütiges bosnisches Liebeslied</span></a></li>
+        <li><a href="/Code/2_Vokabeln/LB_2-2_Woerterbuch.html?q=pjesma"><span class="wort" lang="bs">pjesma</span><span class="bedeutung">Lied</span></a></li>
+        <li><a href="/Code/2_Vokabeln/LB_2-2_Woerterbuch.html?q=saz"><span class="wort" lang="bs">saz</span><span class="bedeutung">Langhalslaute (Saiteninstrument)</span></a></li>
+        <li><a href="/Code/2_Vokabeln/LB_2-2_Woerterbuch.html?q=čežnja"><span class="wort" lang="bs">čežnja</span><span class="bedeutung">Sehnsucht</span></a></li>
+        <li><a href="/Code/2_Vokabeln/LB_2-2_Woerterbuch.html?q=sjeta"><span class="wort" lang="bs">sjeta</span><span class="bedeutung">Wehmut</span></a></li>
+        <li><a href="/Code/2_Vokabeln/LB_2-2_Woerterbuch.html?q=dert"><span class="wort" lang="bs">dert</span><span class="bedeutung">Kummer</span></a></li>
+        <li><a href="/Code/2_Vokabeln/LB_2-2_Woerterbuch.html?q=merak"><span class="wort" lang="bs">merak</span><span class="bedeutung">Genuss, Wonne</span></a></li>
+        <li><a href="/Code/2_Vokabeln/LB_2-2_Woerterbuch.html?q=ašik"><span class="wort" lang="bs">ašik</span><span class="bedeutung">Verliebter</span></a></li>
+        <li><a href="/Code/2_Vokabeln/LB_2-2_Woerterbuch.html?q=zavičaj"><span class="wort" lang="bs">zavičaj</span><span class="bedeutung">Heimatort</span></a></li>
+      </ul>
+      <p class="kultur-woerter-hinweis">Noch mehr Wörter rund um Musik und Heimat findest du im <a href="/Code/2_Vokabeln/LB_2-2_Woerterbuch.html?q=sevdah">Wörterbuch</a> und zum Üben im Kapitel „Sevdah &amp; Kulturerbe“ des <a href="/Code/2_Vokabeln/LB_2_Vokabeln.html">Vokabeltrainers</a>.</p>
+    </section>
+
+
+    <!-- =====================================================
+         BLOCK 6 — MINI-QUIZ (HTML nicht verändern)
+         ===================================================== -->
+    <section class="kultur-quiz" aria-labelledby="quiz-titel">
+      <h2 id="quiz-titel">Hast du aufgepasst?</h2>
+
+      <div class="quiz-container" id="quizContainer">
+        <div class="quiz-progress">
+          <span id="quizProgress">Frage 1</span>
+          <div class="quiz-bar"><div class="quiz-bar-fill" id="quizBarFill"></div></div>
+        </div>
+        <div class="quiz-question" id="quizQuestion" aria-live="polite"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback hidden" id="quizFeedback" aria-live="polite"></div>
+        <button type="button" class="quiz-next-btn hidden" id="quizNextBtn">Nächste Frage →</button>
+      </div>
+
+      <div class="quiz-result hidden" id="quizResult">
+        <i class="fas fa-trophy" aria-hidden="true"></i>
+        <p class="result-score" id="resultScore"></p>
+        <p class="result-text" id="resultText"></p>
+        <button type="button" class="quiz-retry-btn" id="quizRetryBtn">Quiz wiederholen</button>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         BLOCK 7 — WEITER GEHT'S
+         ===================================================== -->
+    <section class="kultur-weiter" aria-labelledby="weiter-titel">
+      <h2 id="weiter-titel">Weiter geht's</h2>
+      <div class="kultur-weiter-grid">
+        <a href="/Code/3_Grammatik/Grammatik_B1/grammatik-dativ.html">
+          <i class="fas fa-hand-holding-heart" aria-hidden="true"></i>
+          <span><strong>Dativ</strong><span lang="bs">Nedostaje mi zavičaj</span>: Warum auf Bosnisch die Heimat <em>mir</em> fehlt.</span>
+        </a>
+        <a href="/Code/3_Grammatik/Grammatik_B1/grammatik-instrumental.html">
+          <i class="fas fa-link" aria-hidden="true"></i>
+          <span><strong>Instrumental</strong><span lang="bs">s merakom</span> – mit Genuss: der Fall für „mit“.</span>
+        </a>
+        <a href="/Code/5_Kultur/kultur-bosanska-kahva.html">
+          <i class="fas fa-mug-hot" aria-hidden="true"></i>
+          <span><strong><span lang="bs">Bosanska kahva</span></strong>Was neben der <span lang="bs">sevdalinka</span> nie fehlen darf.</span>
+        </a>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         BLOCK 8 — QUELLEN & BILDNACHWEIS
+         ===================================================== -->
+    <section class="kultur-quellen" aria-labelledby="quellen-titel">
+      <h2 id="quellen-titel">Quellen &amp; Bildnachweis</h2>
+      <ul>
+        <li>Zur Eintragung als Kulturerbe, zu Herkunft und Themen der <span lang="bs">sevdalinka</span>: UNESCO, <a href="https://ich.unesco.org/en/RL/sevdalinka-traditional-urban-folk-song-01872">„Sevdalinka, traditional urban folk song“</a> (Repräsentative Liste des immateriellen Kulturerbes der Menschheit, eingetragen 2024, Entscheidung 19.COM 7.B.24), abgerufen am 08.12.2026</li>
+        <li>Zu den Instrumenten: Föderales Ministerium für Kultur und Sport (Bosnien und Herzegowina), <a href="https://fmks.gov.ba/en/sevdalinka-traditional-urban-folk-song/">„Sevdalinka – traditional urban folk song“</a>, abgerufen am 08.12.2026; Talam/Paćuka, <a href="https://journals.uni-lj.si/MuzikoloskiZbornik/article/view/7942">„Echoes of Forgotten Time: Professional Folk Musical Ensembles in Cafes of Bosnia and Herzegovina (1878–1918)“</a>, <i>Muzikološki zbornik</i> 54/1 (2018); zum <span lang="bs">tepsijanje</span>: RILM/Bibliolore, <a href="https://bibliolore.org/2020/11/26/tepsijanje-singing-by-the-pan/">„Tepsijanje – singing by the pan“</a> (26.11.2020), abgerufen am 08.12.2026</li>
+        <li>Zur Herkunft der Wörter <span lang="bs">sevdah</span>, <span lang="bs">dert</span>, <span lang="bs">merak</span>, <span lang="bs">ašik</span> und <span lang="bs">gurbet</span>: Abdulah Škaljić, <i lang="bs">Turcizmi u srpskohrvatskom jeziku</i>, Sarajevo: Svjetlost, 1965; zu „Emina“: <span lang="bs">Aleksa Šantić</span>, <i lang="bs">Emina</i> (Gedicht, erschienen 1902 in der Zeitschrift <i lang="bs">Kolo</i>)</li>
+        <li>Illustration (<span lang="bs">saz</span>, <span lang="bs">harmonika</span> und <span lang="bs">pendžer</span> an einem Sommerabend): LinguaBosna</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <div id="footer"></div>
+
+
+  <!-- ======================================================
+       QUIZ-DATEN (JSON) — Logik in /Code/5_Kultur/kultur.js
+       ====================================================== -->
+  <script type="application/json" id="kulturQuizDaten">
+  {
+    "fragen": [
+      {
+        "frage": "Was beschreibt {sevdah} am besten?",
+        "optionen": ["Ausgelassene Partystimmung", "Liebessehnsucht mit Melancholie", "Ärger nach einem Streit"],
+        "richtig": 1,
+        "erklaerung": "{Sevdah} ist Liebe, Sehnsucht und Wehmut in einem – ein Schmerz, den man fast ein bisschen genießt."
+      },
+      {
+        "frage": "Woher stammt das Wort {sevdah} ursprünglich?",
+        "optionen": ["Aus dem Arabischen, über das Türkische", "Aus dem Lateinischen", "Aus dem Ungarischen"],
+        "richtig": 0,
+        "erklaerung": "Türkisch „sevda“ (Liebe, Leidenschaft) geht auf arabisch „sawdāʾ“ zurück: die schwarze Galle, die man früher für Schwermut verantwortlich hielt."
+      },
+      {
+        "frage": "Welches Instrument gilt als klassische Begleitung der {sevdalinka}?",
+        "optionen": ["Der Dudelsack", "Die Panflöte", "Der {saz}"],
+        "richtig": 2,
+        "erklaerung": "Der {saz} ist eine Langhalslaute. Im 20. Jahrhundert übernahm die {harmonika} (Akkordeon) die Hauptrolle."
+      },
+      {
+        "frage": "Was heißt {čežnja}?",
+        "optionen": ["Kummer", "Sehnsucht", "Genuss"],
+        "richtig": 1,
+        "erklaerung": "{Čežnja} ist die Sehnsucht. Kummer heißt {dert}, Genuss {merak}."
+      },
+      {
+        "frage": "Wie heißt die Fremde, in der man fern der Heimat lebt?",
+        "optionen": ["{gurbet}", "{zavičaj}", "{merak}"],
+        "richtig": 0,
+        "erklaerung": "{Gurbet} ist die Fremde. Der {zavičaj} ist das Gegenteil: der Heimatort, nach dem man sich dort sehnt."
+      },
+      {
+        "frage": "Worum geht es in den meisten Sevdah-Liedern?",
+        "optionen": ["Um Heldentaten aus alten Zeiten", "Um die Arbeit auf dem Feld", "Um Liebe – oft um eine unerfüllte"],
+        "richtig": 2,
+        "erklaerung": "Meistens geht es um Liebe, oft um eine, die sich nicht erfüllt: ein {ašik} am Hoftor, ein Mädchen am Fenster."
+      }
+    ],
+    "ergebnis": {
+      "top":  "{Svaka čast!} (Hut ab!) Du hast Sevdah im Herzen – Tetka Fata wischt sich schon eine Träne weg. 🎉",
+      "gut":  "Gut gemacht! Schau dir die Wort-Karten noch einmal an – dann sitzen auch {dert}, {merak} und {čežnja}.",
+      "rest": "Kein Problem – lies den Beitrag in Ruhe nochmal, dreh die Wort-Karten um und versuch es erneut!"
+    }
+  }
+  </script>
+
+
+  <!-- ======================================================
+       WORT-KARTEN ZUM UMDREHEN (Block 4)
+
+       Ablauf:
+         1. Jede Karte bekommt aria-pressed="false" (= Vorderseite
+            oben). Erst danach setzt das Skript die Klasse
+            „kultur-wortkarten-aktiv“ an der Liste – ab dann liegen
+            Vorder- und Rückseite im CSS übereinander und die Karte
+            dreht sich. Ohne JavaScript bleibt alles untereinander
+            lesbar.
+         2. Klick (oder Enter/Leertaste, das kann ein <button> von
+            selbst): aria-pressed umschalten. Das Drehen selbst macht
+            das CSS (Style_5_Kultur.css, „Wort-Karten zum Umdrehen“),
+            auch die Rücksicht auf „Bewegung reduzieren“.
+         3. Beim Umdrehen auf die Rückseite wird deren Text in einen
+            unsichtbaren aria-live-Bereich kopiert – so hören
+            Screenreader-Nutzer Bedeutung und Beispielsatz sofort.
+         4. Sind alle sechs Karten einmal umgedreht worden, erscheint
+            Tetka Fatas Schlusssatz.
+       Texte werden nur kopiert (cloneNode), nie per innerHTML gesetzt.
+       ====================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      var liste = document.getElementById('sevdahKarten');
+      if (!liste) return;
+
+      var karten   = Array.prototype.slice.call(liste.querySelectorAll('.kultur-wortkarte'));
+      var fataBox  = document.getElementById('sevdahFata');
+      var startEl  = document.getElementById('sevdahStart');
+      var fertigEl = document.getElementById('sevdahFertig');
+      var ansageEl = document.getElementById('sevdahAnsage');
+
+      var gesehen = 0;   // wie viele Karten schon mindestens einmal umgedreht wurden
+
+      karten.forEach(function (karte) {
+        karte.setAttribute('aria-pressed', 'false');
+
+        karte.addEventListener('click', function () {
+          var aufRueckseite = karte.getAttribute('aria-pressed') !== 'true';
+          karte.setAttribute('aria-pressed', aufRueckseite ? 'true' : 'false');
+          if (!aufRueckseite) return;   // zurück auf die Vorderseite: nichts weiter
+
+          // Rückseite für Screenreader vorlesen (Kopie, ohne Kartenklassen)
+          var kopie = karte.querySelector('.kultur-wortkarte-hinten').cloneNode(true);
+          kopie.removeAttribute('class');
+          ansageEl.textContent = '';
+          ansageEl.appendChild(kopie);
+
+          // Erstes Umdrehen dieser Karte zählen
+          if (!karte.hasAttribute('data-gesehen')) {
+            karte.setAttribute('data-gesehen', '');
+            gesehen++;
+            if (gesehen === karten.length) {
+              startEl.classList.add('hidden');
+              fertigEl.classList.remove('hidden');
+            }
+          }
+        });
+      });
+
+      // Ab jetzt: Karten zum Umdrehen (CSS) und Tetka Fata sichtbar
+      liste.classList.add('kultur-wortkarten-aktiv');
+      fataBox.classList.remove('hidden');
+    })();
+  </script>
+
+</body>
+</html>

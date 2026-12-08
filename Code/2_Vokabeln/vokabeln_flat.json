@@ -32888,7 +32888,7 @@
     "Kapitelname": "Sevdah & Kulturerbe",
     "Niveau": "C2",
     "Bosnisch": "saz",
-    "Deutsch": "traditionelles Saiteninstrument",
+    "Deutsch": "Langhalslaute (städtische Tradition)",
     "Wortart (Genus)": "Substantiv (m)"
   },
   {
@@ -32897,7 +32897,7 @@
     "Kapitelname": "Sevdah & Kulturerbe",
     "Niveau": "C2",
     "Bosnisch": "šargija",
-    "Deutsch": "Langhalslaute",
+    "Deutsch": "Langhalslaute (ländliche Tradition)",
     "Wortart (Genus)": "Substantiv (f)"
   },
   {
@@ -32906,7 +32906,7 @@
     "Kapitelname": "Sevdah & Kulturerbe",
     "Niveau": "C2",
     "Bosnisch": "ašik",
-    "Deutsch": "Verliebter / Liebeswerben",
+    "Deutsch": "Verliebter",
     "Wortart (Genus)": "Substantiv (m)"
   },
   {
@@ -36903,6 +36903,20 @@
     "Bosnisch": "susjed",
     "Deutsch": "Nachbar (auch: komšija)",
     "Wortart (Genus)": "Substantiv (m)",
+    "nur_woerterbuch": true
+  },
+  {
+    "Niveau": "B2",
+    "Bosnisch": "gurbet",
+    "Deutsch": "die Fremde, Leben fern der Heimat (orient.; Standard: tuđina)",
+    "Wortart (Genus)": "Substantiv (m)",
+    "nur_woerterbuch": true
+  },
+  {
+    "Niveau": "B2",
+    "Bosnisch": "tuđina",
+    "Deutsch": "die Fremde, fremdes Land (auch: gurbet)",
+    "Wortart (Genus)": "Substantiv (f)",
     "nur_woerterbuch": true
   }
 ]

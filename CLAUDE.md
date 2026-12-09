@@ -460,7 +460,7 @@ steckt in `/Code/LB_fortschritt.js`; das Modul wird von `LB_main.js` per
 auf jeder Seite. Es hängt sich öffentlich an `window.LBFortschritt`.
 
 - **Speicher-Key:** `linguabosna.fortschritt`, ein einziges JSON-Objekt mit
-  `version` (aktuell `3`), `vokabeln` (Kapitelnummer → `{name, zuletzt,
+  `version` (aktuell `4`), `vokabeln` (Kapitelnummer → `{name, zuletzt,
   durchgaenge}`), `grammatik` (Dateiname → `{gelesen, zuletzt, quiz:
   {punkte, max, am}}`) und `wiederholung` (siehe unten). Beim Vokabeleintrag steht der Kapitelname als
   Gegenprobe mit dabei: stimmt er nicht mehr mit der Karte überein (z. B. nach
@@ -475,6 +475,16 @@ auf jeder Seite. Es hängt sich öffentlich an `window.LBFortschritt`.
   neue Objekte auf, statt Schlüssel umzubenennen, sonst würden sich Ketten wie
   40 → 49 → 58 überlagern. Verloren geht nur, was vor dem Umzug auf der Live-Seite
   schon neu überschrieben oder vom Trainer aufgeräumt wurde.
+  **Schema-Version 4 (Dezember 2026) = Karten-Umzug:** Wird **eine einzelne Vokabel** in ein
+  anderes Kapitel verschoben (z. B. weil ein Kapitel mit 35 Einträgen voll ist), ändert sich
+  ihr Karteikasten-Schlüssel (`57|vjerovati` → `59|vjerovati`) – der Trainer würde den alten
+  Eintrag als verwaist löschen, der Lernstand der Karte ginge verloren. Deshalb zieht
+  `migrieren()` Stände der Version < 4 einmalig über `KARTEN_UMZUG_V4` um (Box und Datum
+  bleiben). **Bei jeder künftigen Einzelverschiebung** eine neue Tabelle `KARTEN_UMZUG_V5 …`
+  samt `SCHEMA_VERSION` + 1 ergänzen; die alte Tabelle nie ändern. Die Nummern in der Tabelle
+  gelten in der Nummerierung *nach* dem Version-3-Umzug. Reine Textänderungen im Deutsch-Feld
+  oder neue Einträge ohne Kapitelwechsel brauchen das nicht – der Schlüssel besteht nur aus
+  Kapitel und bosnischer Form.
 - **Was zählt als „geübt"/„gelesen":** Im Vokabeltrainer nur eine
   *vollständig* durchgearbeitete Lerneinheit (Teil 1 oder Teil 2 eines
   Kapitels) – die Wiederholung „nur falscher Karten" zählt nicht mit. Auf

@@ -15121,8 +15121,17 @@
     "Kapitel": 57,
     "Kapitelname": "Persönlichkeit & Charakter",
     "Niveau": "B1",
-    "Bosnisch": "samouvjeren",
+    "Bosnisch": "samopouzdan",
     "Deutsch": "selbstbewusst",
+    "Wortart": "Adjektiv"
+  },
+  {
+    "kategorie": "Kapitel 57",
+    "Kapitel": 57,
+    "Kapitelname": "Persönlichkeit & Charakter",
+    "Niveau": "B1",
+    "Bosnisch": "samouvjeren",
+    "Deutsch": "von sich überzeugt",
     "Wortart": "Adjektiv"
   },
   {
@@ -15250,16 +15259,6 @@
     "Niveau": "B1",
     "Bosnisch": "djelovati",
     "Deutsch": "wirken",
-    "Wortart": "Verb",
-    "aspekt": "nesvršeni"
-  },
-  {
-    "kategorie": "Kapitel 57",
-    "Kapitel": 57,
-    "Kapitelname": "Persönlichkeit & Charakter",
-    "Niveau": "B1",
-    "Bosnisch": "vjerovati",
-    "Deutsch": "vertrauen / glauben",
     "Wortart": "Verb",
     "aspekt": "nesvršeni"
   },
@@ -15865,6 +15864,16 @@
     "Bosnisch": "nevolja",
     "Deutsch": "Not, Notlage; Ärger",
     "Wortart (Genus)": "Substantiv (f)"
+  },
+  {
+    "kategorie": "Kapitel 59",
+    "Kapitel": 59,
+    "Kapitelname": "Meinung & Diskussion 1",
+    "Niveau": "B1",
+    "Bosnisch": "vjerovati",
+    "Deutsch": "vertrauen / glauben",
+    "Wortart": "Verb",
+    "aspekt": "nesvršeni"
   },
   {
     "kategorie": "Kapitel 60",

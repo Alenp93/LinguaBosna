@@ -20,7 +20,7 @@
    Key: "linguabosna.fortschritt"
 
    {
-     "version": 3,
+     "version": 4,
      "vokabeln": {
        "12": {                        // Schlüssel = Kapitelnummer
          "name": "Zahlen & Mengen",   // Gegenprobe, s. u.
@@ -63,6 +63,19 @@
    Gegenprobe erhalten und passt nach dem Umzug wieder zur Nummer.)
    Für künftige Umnummerierungen gilt: entweder eine neue Tabelle samt
    Version 4 ergänzen oder den stillen Reset bewusst in Kauf nehmen.
+
+   Karten-Umzug (Schema-Version 4, Dezember 2026)
+   Wird EINE Vokabel in ein anderes Kapitel verschoben, ändert sich ihr
+   Karteikasten-Schlüssel ("57|vjerovati" → "59|vjerovati"). Ohne Umzug
+   fände der Trainer den alten Schlüssel nicht mehr auf und würfe die
+   Karte über kartenAufraeumen() weg — der Lernstand dieser Karte wäre
+   verloren. Deshalb zieht migrieren() Stände der Version < 4 einmalig
+   mit der Tabelle KARTEN_UMZUG_V4 um (alter Schlüssel → neuer Schlüssel,
+   Box und Datum bleiben unverändert). Das Kapitel-"geübt" ist davon
+   nicht betroffen, es zählt je Kapitel und nicht je Karte.
+   Für weitere Einzelumzüge: neue Tabelle (KARTEN_UMZUG_V5 …) samt
+   SCHEMA_VERSION + 1 ergänzen — die alte Tabelle nie ändern, sonst
+   greift sie bei Ständen, die sie schon durchlaufen haben, nicht mehr.
 
    Warum "max" beim Quiz und nicht fest 10?
    Die meisten Grammatikseiten haben 10 Fragen, grammatik-alphabet.html
@@ -123,7 +136,7 @@
 
   // ── Konstanten ────────────────────────────────────────────
   var SPEICHER_KEY   = 'linguabosna.fortschritt';
-  var SCHEMA_VERSION = 3;
+  var SCHEMA_VERSION = 4;
 
   // Alte Kapitelnummer → neue Kapitelnummer (Umnummerierung November 2026,
   // nach Niveau sortiert: A1 1–22, A2 23–48, B1 49–84, B2 85–106,
@@ -143,6 +156,17 @@
     112: 46, 113: 47, 114: 48, 115: 79, 116: 80, 117: 81, 118: 82, 119: 83,
     120: 84, 121: 102, 122: 103, 123: 104, 124: 105, 125: 106, 126: 118, 127: 119,
     128: 120
+  };
+
+  // Einzelne Karten, die in ein anderes Kapitel gezogen sind
+  // (Dezember 2026): alter Karteikasten-Schlüssel → neuer Schlüssel.
+  // Die Nummern gelten im Stand NACH dem Kapitelnummern-Umzug (Version 3),
+  // also in der heutigen Nummerierung.
+  //   vjerovati: "Persönlichkeit & Charakter" (57) → "Meinung & Diskussion 1" (59),
+  //   damit in Kapitel 57 Platz für samopouzdan wurde (Kapitelgrenze: 35).
+  // Wird ausschließlich von migrieren() für Stände der Version < 4 benutzt.
+  var KARTEN_UMZUG_V4 = {
+    '57|vjerovati': '59|vjerovati'
   };
 
   // Ab diesem Anteil richtiger Antworten gilt ein Grammatik-Quiz
@@ -255,11 +279,31 @@
     daten.wiederholung = karten;
   }
 
+  // Version 3 → 4: einzelne Karten in andere Kapitel verschoben, ihre
+  // Karteikasten-Schlüssel mitnehmen (Tabelle KARTEN_UMZUG_V4). Box und
+  // Datum bleiben, nur der Schlüssel ändert sich. Läuft gefahrlos mehrfach:
+  // ein schon umgezogener Stand enthält den alten Schlüssel nicht mehr.
+  function kartenUmziehen(daten) {
+    Object.keys(KARTEN_UMZUG_V4).forEach(function (alt) {
+      if (!Object.prototype.hasOwnProperty.call(daten.wiederholung, alt)) return;
+      var neu = KARTEN_UMZUG_V4[alt];
+      // Läge unter dem neuen Schlüssel schon etwas (sollte nicht vorkommen),
+      // bleibt dieser Stand erhalten und nur der alte Schlüssel verschwindet.
+      if (!Object.prototype.hasOwnProperty.call(daten.wiederholung, neu)) {
+        daten.wiederholung[neu] = daten.wiederholung[alt];
+      }
+      delete daten.wiederholung[alt];
+    });
+  }
+
   // Alten Stand auf das aktuelle Schema bringen.
   // Version 1 → 2: Es kam nur das Unterobjekt "wiederholung" dazu —
   //   nichts muss umgerechnet werden, es genügt, die Unterobjekte
   //   notfalls anzulegen (das deckt Version 1 mit ab).
   // Version 2 → 3: Kapitelnummern-Umzug, siehe kapitelnummernUmziehen().
+  // Version 3 → 4: Karten-Umzug, siehe kartenUmziehen(). Die Reihenfolge
+  //   zählt: Stände < 3 bekommen ZUERST die neuen Kapitelnummern, DANN greift
+  //   die Umzugstabelle (sie ist in der neuen Nummerierung geschrieben).
   function migrieren(daten) {
     var vorher = Number(daten.version) || 1;   // fehlend/kaputt = ganz alt
 
@@ -270,6 +314,9 @@
     // Nur Stände VOR Version 3 tragen noch die alten Kapitelnummern.
     // Version-3-Stände nie anfassen, sonst würde doppelt umgezogen.
     if (vorher < 3) kapitelnummernUmziehen(daten);
+
+    // Einzelne verschobene Karten (Version < 4) mitnehmen.
+    if (vorher < 4) kartenUmziehen(daten);
 
     daten.version = SCHEMA_VERSION;
     return daten;

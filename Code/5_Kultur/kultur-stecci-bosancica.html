@@ -18,6 +18,14 @@
        waagrecht, darunter Handy-Ansicht senkrecht. Die Optik steht in
        Style_5_Kultur.css (Abschnitt „Zeitstrahl“).
 
+       Zweites interaktives Element (Block 4b, seit 12.12.2026):
+       „Dein Name in bosančica“ – ein Umschreiber Latein → bosančica.
+       Die Zeichen sind eigene SVG-Zeichnungen nach einer Commons-
+       Tabelle (CC BY-SA 4.0, Nachweis in Block 8), keine fremde
+       Schriftart. Die Zuordnung ist vereinfacht; das steht offen im
+       Hinweis unter dem Umschreiber. Optik: Style_5_Kultur.css,
+       Abschnitt „Bosančica-Umschreiber“.
+
        Kopfbild: eigene, schematische SVG-Illustration. Bewusst KEIN
        KI-Bild (Stećci sind reale Objekte, siehe Bildregeln) und KEIN
        bestimmter Stećak – Formen und Motive sind typisch, aber frei
@@ -98,7 +106,7 @@
         "image": "https://linguabosna.com/Bilder/logo/Logo-Version2.png",
         "inLanguage": "de",
         "datePublished": "2026-12-11",
-        "dateModified": "2026-12-11",
+        "dateModified": "2026-12-12",
         "isAccessibleForFree": true,
         "articleSection": "Kultur – Geschichte & Schrift",
         "author":    { "@type": "Organization", "name": "LinguaBosna", "url": "https://linguabosna.com/" },
@@ -442,6 +450,142 @@
 
 
     <!-- =====================================================
+         BLOCK 4b — INTERAKTIV: DEIN NAME IN BOSANČICA
+         Eingabefeld → Zeichen für Zeichen in bosančica.
+         - Die 28 Zeichen sind EIGENE Strichzeichnungen (<symbol> unten),
+           nachgezeichnet nach der Tabelle „Bosnian Cyrillic alphabet“
+           von Hellerick (Wikimedia Commons, CC BY-SA 4.0). Deshalb
+           stehen auch diese Zeichnungen unter CC BY-SA 4.0 (Nachweis
+           direkt am Block und in Block 8). Gegengeprüft mit der Tafel
+           auf omniglot.com: c (Ч-Form) und č (V-Form) stimmen überein;
+           bei ć und dž weichen die beiden Tafeln voneinander ab – wir
+           folgen der Commons-Tabelle. Bewusst KEINE fremde Schriftart:
+           Die des Konverters auf e-bosanski.ba (Institut za jezik) steht
+           ohne freie Lizenz da, eine frei lizenzierte bosančica-Schrift
+           ist uns nicht bekannt.
+         - Zuordnung (vereinfacht, im Hinweis darunter offen gesagt):
+           lj/nj = đerv + l/n, je/ju eigene Zeichen, sonst j = i,
+           dž = d + ž. q, w, x, y, Ziffern usw. bleiben grau stehen.
+           Bekannte Grenze (bewusst nicht im Seitentext): An Wortfugen
+           wird n+j bzw. d+ž fälschlich als nj bzw. dž gelesen
+           (injekcija, Benjamin, nadživjeti) – wie beim lateinischen
+           Alphabet selbst. Eingaben ohne Häkchen (Dzenan, Djulsa)
+           werden nicht erraten: dj ist im Ijekavischen oft d + j
+           (djeca, gdje), deshalb der Tipp im Hinweistext.
+         - Ohne JavaScript ist der Umschreiber versteckt; die
+           Zeichentafel (<details>) bleibt vollständig lesbar.
+         - Die Beispiel-Knöpfe tragen „kultur-wahl“: test_kultur_beitrag.py
+           klickt sie im Mobiltest an und prüft so die Ausgabe auf Überlauf.
+         - Strichstärke und Farbe der Zeichen: Style_5_Kultur.css,
+           Abschnitt „Bosančica-Umschreiber“ (Klassen bz-…).
+         ===================================================== -->
+    <section class="kultur-interaktiv" aria-labelledby="bosancica-titel">
+      <h2 id="bosancica-titel"><i class="fas fa-pen-nib" aria-hidden="true"></i> <span>Dein Name in <span lang="bs">bosančica</span></span></h2>
+      <p class="kultur-interaktiv-hinweis">Tipp deinen Namen oder ein bosnisches Wort ein, am besten mit <span lang="bs">č, ć, đ, š</span> und <span lang="bs">ž</span> – darunter erscheint es in <span lang="bs">bosančica</span>, Zeichen für Zeichen. Oder probier eines der Beispiele.</p>
+
+      <!-- Die Zeichen als Vorlagen. Zeichenfläche je Zeichen 40 × 64:
+           Grundlinie bei 50, große Zeichen ab 14, kleine ab 26,
+           Unterlängen (z, r) bis 60. Nur Striche, keine Flächen. -->
+      <svg class="bz-symbole" aria-hidden="true" focusable="false">
+        <defs>
+          <symbol id="bz-a"  viewBox="0 0 40 64"><path d="M12 12C18 20 26 36 31 50M22 29C12 31 8 42 12 47C16 52 24 47 27 39"/></symbol>
+          <symbol id="bz-b"  viewBox="0 0 40 64"><path d="M29 13C20 11 14 16 13 28V40C13 48 18 51 22 51C28 51 31 47 31 42C31 36 27 33 22 33C18 33 14 35 13 38"/></symbol>
+          <symbol id="bz-v"  viewBox="0 0 40 64"><path d="M8 15H32M14 15V49M26 15V49M8 49H32"/></symbol>
+          <symbol id="bz-g"  viewBox="0 0 40 64"><path d="M15 14V40C15 46 13 50 9 53M15 14C21 12 27 13 29 16C30 19 29 22 27 24"/></symbol>
+          <symbol id="bz-d"  viewBox="0 0 40 64"><path d="M10 50V32C10 20 15 14 20 14C25 14 30 20 30 32V50M6 50H34"/></symbol>
+          <symbol id="bz-e"  viewBox="0 0 40 64"><path d="M28 29C25 25 18 25 16 32V42C17 50 25 51 28 47M16 37H25"/></symbol>
+          <symbol id="bz-zh" viewBox="0 0 40 64"><path d="M20 13V50M9 15C16 22 16 41 9 48M31 15C24 22 24 41 31 48"/></symbol>
+          <symbol id="bz-z"  viewBox="0 0 40 64"><path d="M10 15H29L19 28C27 27 31 33 31 40C31 51 22 58 11 56"/></symbol>
+          <symbol id="bz-i"  viewBox="0 0 40 64"><path d="M13 26V50M27 26V50M13 38H27"/></symbol>
+          <symbol id="bz-k"  viewBox="0 0 40 64"><path d="M13 26V50M28 27L20 38L28 50"/></symbol>
+          <symbol id="bz-l"  viewBox="0 0 40 64"><path d="M10 50L20 26L30 50"/></symbol>
+          <symbol id="bz-m"  viewBox="0 0 40 64"><path d="M8 50C8 36 10 28 14 28C18 28 20 36 20 42C20 36 22 28 26 28C30 28 32 36 32 50"/></symbol>
+          <symbol id="bz-n"  viewBox="0 0 40 64"><path d="M10 50V26L30 50V26"/></symbol>
+          <symbol id="bz-o"  viewBox="0 0 40 64"><path d="M20 26C27 26 30 32 30 38C30 45 27 50 20 50C13 50 10 45 10 38C10 32 13 26 20 26Z"/></symbol>
+          <symbol id="bz-p"  viewBox="0 0 40 64"><path d="M7 15H33M13 15V50M27 15V50"/></symbol>
+          <symbol id="bz-r"  viewBox="0 0 40 64"><path d="M13 13V60M13 15C24 12 30 17 30 24C30 31 23 35 13 33"/></symbol>
+          <symbol id="bz-s"  viewBox="0 0 40 64"><path d="M30 18C25 13 13 14 12 32C12 46 22 51 30 47"/></symbol>
+          <symbol id="bz-t"  viewBox="0 0 40 64"><path d="M6 16H34M10 16V50M20 16V50M30 16V50"/></symbol>
+          <symbol id="bz-u"  viewBox="0 0 40 64"><path d="M8 14L20 36M32 14L20 36C14 44 16 51 20 51C24 51 26 44 20 36"/></symbol>
+          <symbol id="bz-f"  viewBox="0 0 40 64"><path d="M20 10V56M20 23C27 23 30 27 30 32C30 37 27 41 20 41C13 41 10 37 10 32C10 27 13 23 20 23Z"/></symbol>
+          <symbol id="bz-h"  viewBox="0 0 40 64"><path d="M11 26L29 50M29 26L11 50"/></symbol>
+          <symbol id="bz-c"  viewBox="0 0 40 64"><path d="M12 26V40H28M28 26V50"/></symbol>
+          <symbol id="bz-ch" viewBox="0 0 40 64"><path d="M9 18L20 50L31 18"/></symbol>
+          <symbol id="bz-sh" viewBox="0 0 40 64"><path d="M9 18V50H31V18M20 18V50"/></symbol>
+          <symbol id="bz-cj" viewBox="0 0 40 64"><path d="M20 6V24M14 12H26M20 24L10 50M20 24L30 50"/></symbol>
+          <symbol id="bz-dj" viewBox="0 0 40 64"><path d="M20 5V17M15 10H25M8 50C8 28 14 17 20 17C26 17 32 28 32 50"/></symbol>
+          <symbol id="bz-je" viewBox="0 0 40 64"><path d="M21 32C26 32 30 36 30 41C30 47 26 50 21 50C16 50 12 47 12 41C12 36 16 32 21 32ZM12 41C12 30 13 21 17 13M11 25L27 14"/></symbol>
+          <symbol id="bz-ju" viewBox="0 0 40 64"><path d="M8 14V50M8 32H14M24 15C30 15 34 22 34 32C34 42 30 49 24 49C18 49 14 42 14 32C14 22 18 15 24 15Z"/></symbol>
+        </defs>
+      </svg>
+
+      <!-- Der Umschreiber selbst – ohne JavaScript versteckt (class="hidden") -->
+      <div class="bz-umschreiber hidden" id="bzUmschreiber">
+        <label class="bz-label" for="bzEingabe">Dein Name oder ein Wort</label>
+        <input class="bz-eingabe" type="text" id="bzEingabe" lang="bs" maxlength="24"
+               value="Kulin ban" autocomplete="off" autocapitalize="off" spellcheck="false">
+
+        <div class="kultur-wahl bz-beispiele" role="group" aria-label="Beispiele">
+          <button type="button" class="kultur-wahl-btn" lang="bs" aria-pressed="true">Kulin ban</button>
+          <button type="button" class="kultur-wahl-btn" lang="bs" aria-pressed="false">Radoje</button>
+          <button type="button" class="kultur-wahl-btn" lang="bs" aria-pressed="false">stećak</button>
+          <button type="button" class="kultur-wahl-btn" lang="bs" aria-pressed="false">Ljubuški</button>
+        </div>
+
+        <!-- Ausgabe: für Screenreader versteckt (Zeichen ohne Lautwert),
+             stattdessen eine kurze Ansage in #bzAnsage -->
+        <div class="bz-ausgabe" id="bzAusgabe" aria-hidden="true"></div>
+        <p class="lb-sr-only" id="bzAnsage" aria-live="polite"></p>
+        <p class="bz-fremd hidden" id="bzFremd">Grau bleibt, was es im bosnischen Alphabet nicht gibt – zum Beispiel q, w, x, y oder Ziffern.</p>
+      </div>
+
+      <p class="bz-hinweis">So einheitlich wie heute war es damals nicht: Eine verbindliche Rechtschreibung hatte die <span lang="bs">bosančica</span> nie, und die Formen schwankten je nach Zeit, Ort und Schreiber. Der Umschreiber zeigt eine Auswahl typischer Formen – in der <span lang="bs">Povelja</span> von 1189 sehen manche Buchstaben anders aus. Vor <span lang="bs">lj</span> und <span lang="bs">nj</span> setzt er, wie es oft üblich war, das Zeichen <span lang="bs">đerv</span> (das Zeichen für <span lang="bs">đ</span>). Für <span lang="bs">je</span> und <span lang="bs">ju</span> nimmt er die eigenen Zeichen, die es dafür gab. Ein einzelnes <span lang="bs">j</span> schrieb man oft mit einem i-Zeichen – so auch hier. Für <span lang="bs">dž</span>, das vor allem in Wörtern aus dem Türkischen vorkommt, hat die Vorlage kein eigenes Zeichen; hier stehen <span lang="bs">d</span> und <span lang="bs">ž</span> hintereinander.</p>
+
+      <!-- Zeichentafel: statisch im HTML, also auch ohne JavaScript lesbar -->
+      <details class="kultur-aufklapp bz-alphabet">
+        <summary>Alle Zeichen auf einen Blick <span class="anzahl">30 Buchstaben + <span lang="bs">je, ju</span></span></summary>
+        <ul class="bz-raster">
+          <li><svg class="bz-glyph" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><use href="#bz-a"/></svg><span lang="bs">a</span></li>
+          <li><svg class="bz-glyph" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><use href="#bz-b"/></svg><span lang="bs">b</span></li>
+          <li><svg class="bz-glyph" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><use href="#bz-c"/></svg><span lang="bs">c</span></li>
+          <li><svg class="bz-glyph" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><use href="#bz-ch"/></svg><span lang="bs">č</span></li>
+          <li><svg class="bz-glyph" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><use href="#bz-cj"/></svg><span lang="bs">ć</span></li>
+          <li><svg class="bz-glyph" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><use href="#bz-d"/></svg><span lang="bs">d</span></li>
+          <li><span class="bz-zeichen-bild"><svg class="bz-glyph" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><use href="#bz-d"/></svg><svg class="bz-glyph" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><use href="#bz-zh"/></svg></span><span lang="bs">dž</span></li>
+          <li><svg class="bz-glyph" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><use href="#bz-dj"/></svg><span lang="bs">đ</span></li>
+          <li><svg class="bz-glyph" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><use href="#bz-e"/></svg><span lang="bs">e</span></li>
+          <li><svg class="bz-glyph" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><use href="#bz-f"/></svg><span lang="bs">f</span></li>
+          <li><svg class="bz-glyph" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><use href="#bz-g"/></svg><span lang="bs">g</span></li>
+          <li><svg class="bz-glyph" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><use href="#bz-h"/></svg><span lang="bs">h</span></li>
+          <li><svg class="bz-glyph" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><use href="#bz-i"/></svg><span lang="bs">i</span></li>
+          <li><svg class="bz-glyph" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><use href="#bz-i"/></svg><span lang="bs">j</span></li>
+          <li><svg class="bz-glyph" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><use href="#bz-k"/></svg><span lang="bs">k</span></li>
+          <li><svg class="bz-glyph" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><use href="#bz-l"/></svg><span lang="bs">l</span></li>
+          <li><span class="bz-zeichen-bild"><svg class="bz-glyph" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><use href="#bz-dj"/></svg><svg class="bz-glyph" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><use href="#bz-l"/></svg></span><span lang="bs">lj</span></li>
+          <li><svg class="bz-glyph" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><use href="#bz-m"/></svg><span lang="bs">m</span></li>
+          <li><svg class="bz-glyph" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><use href="#bz-n"/></svg><span lang="bs">n</span></li>
+          <li><span class="bz-zeichen-bild"><svg class="bz-glyph" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><use href="#bz-dj"/></svg><svg class="bz-glyph" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><use href="#bz-n"/></svg></span><span lang="bs">nj</span></li>
+          <li><svg class="bz-glyph" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><use href="#bz-o"/></svg><span lang="bs">o</span></li>
+          <li><svg class="bz-glyph" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><use href="#bz-p"/></svg><span lang="bs">p</span></li>
+          <li><svg class="bz-glyph" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><use href="#bz-r"/></svg><span lang="bs">r</span></li>
+          <li><svg class="bz-glyph" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><use href="#bz-s"/></svg><span lang="bs">s</span></li>
+          <li><svg class="bz-glyph" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><use href="#bz-sh"/></svg><span lang="bs">š</span></li>
+          <li><svg class="bz-glyph" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><use href="#bz-t"/></svg><span lang="bs">t</span></li>
+          <li><svg class="bz-glyph" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><use href="#bz-u"/></svg><span lang="bs">u</span></li>
+          <li><svg class="bz-glyph" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><use href="#bz-v"/></svg><span lang="bs">v</span></li>
+          <li><svg class="bz-glyph" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><use href="#bz-z"/></svg><span lang="bs">z</span></li>
+          <li><svg class="bz-glyph" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><use href="#bz-zh"/></svg><span lang="bs">ž</span></li>
+          <li><svg class="bz-glyph" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><use href="#bz-je"/></svg><span lang="bs">je</span></li>
+          <li><svg class="bz-glyph" viewBox="0 0 40 64" aria-hidden="true" focusable="false"><use href="#bz-ju"/></svg><span lang="bs">ju</span></li>
+        </ul>
+      </details>
+
+      <!-- Nachweis direkt am Element (Hausregel Bildnachweis, WORKFLOW_Kultur.md Abschnitt 6) -->
+      <p class="bz-nachweis">Zeichen: LinguaBosna, nachgezeichnet nach <a href="https://commons.wikimedia.org/wiki/File:Bosnian_Cyrillic_alphabet.svg">Hellerick (Wikimedia Commons)</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a></p>
+    </section>
+
+
+    <!-- =====================================================
          BLOCK 5 — WÖRTER AUS DIESEM BEITRAG
          Wortformen aus vokabeln_flat.json: Kapitel „Traditionelle
          Baukultur“ (stećak, klesar), „Tod, Trauer & Bestattung“
@@ -525,8 +669,8 @@
       <ul>
         <li>Zum Welterbe-Eintrag (2016, 28 Stätten, rund 4.000 Steine, insgesamt rund 70.000 <span lang="bs">stećci</span>): UNESCO-Welterbezentrum, <a href="https://whc.unesco.org/en/list/1504">„Stećci Medieval Tombstone Graveyards“</a> (Nr. 1504) und <a href="https://whc.unesco.org/en/decisions/6802">Beschluss des Welterbekomitees</a> (40. Sitzung, 2016), abgerufen am 11.12.2026</li>
         <li>Zu Formen, Motiven und Inschriften: Šefik Bešlagić, <i lang="bs">Stećci – kultura i umjetnost</i>, Sarajevo: Veselin Masleša, 1982; Marian Wenzel, <i lang="bs">Ukrasni motivi na stećcima</i>, Sarajevo: Veselin Masleša, 1965</li>
-        <li>Zur <span lang="bs">bosančica</span>: Edina Vražalica, <a href="https://izj.unsa.ba/wp-content/uploads/2019/02/01_Edina_Vrazalica_Bosancica_u_cirilicnoj_paleografiji.pdf">„Bosančica u ćiriličnoj paleografiji i njen status u filološkoj nauci“</a>, <i lang="bs">Književni jezik</i> 29 (2018), S. 7–27 (Institut za jezik, Sarajevo); zur <span lang="bs">Povelja Kulina bana</span>: Radio Slobodna Evropa, <a href="https://www.slobodnaevropa.org/a/bih-povelja-kulina-bana/30135356.html">„Od Povelje Kulina bana 830 godina“</a> (2019), beide abgerufen am 11.12.2026</li>
-        <li>Illustration (fünf <span lang="bs">stećak</span>-Formen auf einer Bergwiese, schematisch): LinguaBosna</li>
+        <li>Zur <span lang="bs">bosančica</span>: Edina Vražalica, <a lang="bs" href="https://www.ceeol.com/search/article-detail?id=764560">„Bosančica u ćiriličnoj paleografiji i njen status u filološkoj nauci“</a>, <i lang="bs">Književni jezik</i> 29 (2018), S. 7–27 (<span lang="bs">Institut za jezik</span>, Sarajevo); zur Schreibweise von <span lang="bs">ć</span>, <span lang="bs">đ</span>, <span lang="bs">lj</span> und <span lang="bs">nj</span> mit <span lang="bs">đerv</span>: Mirko Bobaš, <a lang="hr" href="https://hrcak.srce.hr/157412">„Uporaba slova đerv ĵ u Matici krštenih iz Kraljeve Sutjeske 1641–1727“</a>, <i lang="hr">Filologija</i> 33 (1999), S. 1–14; zur <span lang="bs">Povelja Kulina bana</span>: <span lang="bs">Radio Slobodna Evropa</span>, <a lang="bs" href="https://www.slobodnaevropa.org/a/bih-povelja-kulina-bana/30135356.html">„Od Povelje Kulina bana 830 godina“</a> (2019), alle abgerufen am 12.12.2026</li>
+        <li>Illustration (fünf <span lang="bs">stećak</span>-Formen auf einer Bergwiese, schematisch): LinguaBosna. Zeichen im Umschreiber: von LinguaBosna nachgezeichnet nach der Tabelle <a href="https://commons.wikimedia.org/wiki/File:Bosnian_Cyrillic_alphabet.svg">„Bosnian Cyrillic alphabet“</a> von Hellerick, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a>; die Zeichnungen stehen unter derselben Lizenz</li>
       </ul>
     </section>
 
@@ -666,6 +810,187 @@
       // Ab jetzt: Zeitstrahl zum Antippen (CSS) und Tetka Fata sichtbar
       strahl.classList.add('kultur-zeitstrahl-aktiv');
       fataBox.classList.remove('hidden');
+    })();
+  </script>
+
+
+  <!-- ======================================================
+       BOSANČICA-UMSCHREIBER (Block 4b)
+
+       Ablauf:
+         1. Der eingetippte Text wird zerlegt: zuerst nach den
+            Zweier-Lauten lj, nj, dž, je, ju gesucht, sonst Buchstabe
+            für Buchstabe („Ljubuški“ → lj · u · b · u · š · k · i).
+         2. Jeder Laut wird zu einem oder zwei Zeichen (<use> auf die
+            <symbol>-Zeichnungen in Block 4b), darunter klein der
+            lateinische Buchstabe. Leerzeichen werden zur Lücke, alles
+            Unbekannte (q, w, x, y, Ziffern …) bleibt grau stehen.
+         3. Screenreader hören statt der Zeichen eine kurze Ansage
+            („„Kulin ban“ in bosančica: 8 Zeichen.“) – mit kurzer
+            Verzögerung, damit nicht jeder Tastendruck angesagt wird.
+       Sicherheit: Die Eingabe landet nie als HTML auf der Seite, nur
+       über textContent und createElement – kein Einschleusen von Code.
+       ====================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      var box = document.getElementById('bzUmschreiber');
+      if (!box) return;
+
+      var eingabe   = document.getElementById('bzEingabe');
+      var ausgabe   = document.getElementById('bzAusgabe');
+      var ansage    = document.getElementById('bzAnsage');
+      var fremdEl   = document.getElementById('bzFremd');
+      var beispiele = Array.prototype.slice.call(box.querySelectorAll('.bz-beispiele button'));
+      var SVG_NS    = 'http://www.w3.org/2000/svg';
+      var MAX       = 24;     // wie maxlength am Eingabefeld
+      var ansageTimer;
+
+      // Lateinischer Laut → Zeichen (IDs der <symbol> ohne „bz-“).
+      // Zwei Einträge = zwei Zeichen hintereinander.
+      var ZEICHEN = {
+        'a': ['a'],  'b': ['b'],  'c': ['c'],  'č': ['ch'], 'ć': ['cj'],
+        'd': ['d'],  'dž': ['d', 'zh'],         'đ': ['dj'], 'e': ['e'],
+        'f': ['f'],  'g': ['g'],  'h': ['h'],  'i': ['i'],
+        'j': ['i'],                       // einzelnes j: Zeichen für i (vereinfacht)
+        'k': ['k'],  'l': ['l'],  'lj': ['dj', 'l'],         // đerv + l
+        'm': ['m'],  'n': ['n'],  'nj': ['dj', 'n'],         // đerv + n
+        'o': ['o'],  'p': ['p'],  'r': ['r'],  's': ['s'],  'š': ['sh'],
+        't': ['t'],  'u': ['u'],  'v': ['v'],  'z': ['z'],  'ž': ['zh'],
+        'je': ['je'], 'ju': ['ju'],
+        // seltene Einzelzeichen für dž, lj, nj aus alten Tastaturbelegungen
+        'ǆ': ['d', 'zh'], 'ǉ': ['dj', 'l'], 'ǌ': ['dj', 'n']
+      };
+      // Zweier-Laute: werden VOR den Einzelbuchstaben geprüft
+      var PAARE = ['lj', 'nj', 'dž', 'je', 'ju'];
+
+      // Text → Liste von Teilen: {latein, ids} | {luecke} | {fremd}
+      function zerlege(text) {
+        // Kleinschreibung + NFC: „LJ“, „Dž“, ein getrenntes Häkchen … → „lj“, „dž“
+        var z = Array.from(text.toLowerCase().normalize('NFC'));
+        var teile = [];
+        for (var i = 0; i < z.length; ) {
+          var paar = z[i] + (z[i + 1] || '');
+          if (PAARE.indexOf(paar) !== -1) {
+            teile.push({ latein: paar, ids: ZEICHEN[paar] });
+            i += 2;
+            continue;
+          }
+          var b = z[i];
+          if (ZEICHEN[b]) {
+            teile.push({ latein: b, ids: ZEICHEN[b] });
+          } else if (/\s/.test(b)) {
+            // mehrere Leerzeichen hintereinander = eine Lücke
+            if (teile.length && !teile[teile.length - 1].luecke) teile.push({ luecke: true });
+          } else {
+            teile.push({ fremd: b });
+          }
+          i++;
+        }
+        return teile;
+      }
+
+      // Ein Zeichen als kleines <svg> mit <use> auf die Vorlage
+      function zeichen(id) {
+        var svg = document.createElementNS(SVG_NS, 'svg');
+        svg.setAttribute('class', 'bz-glyph');
+        svg.setAttribute('viewBox', '0 0 40 64');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.setAttribute('focusable', 'false');
+        var use = document.createElementNS(SVG_NS, 'use');
+        use.setAttribute('href', '#bz-' + id);
+        svg.appendChild(use);
+        return svg;
+      }
+
+      // mitAnsage: false nur beim Laden – dann soll der Screenreader
+      // nicht ungefragt „Kulin ban“ vorlesen
+      function zeichne(mitAnsage) {
+        var wort  = eingabe.value.slice(0, MAX);
+        var teile = zerlege(wort);
+        var anzahl = 0;
+        var fremd  = false;
+
+        ausgabe.textContent = '';
+        teile.forEach(function (teil) {
+          if (teil.luecke) {
+            var luecke = document.createElement('span');
+            luecke.className = 'bz-luecke';
+            ausgabe.appendChild(luecke);
+            return;
+          }
+          var zelle  = document.createElement('span');
+          var bild   = document.createElement('span');
+          var latein = document.createElement('span');
+          zelle.className  = 'bz-zeichen';
+          bild.className   = 'bz-zeichen-bild';
+          latein.className = 'bz-latein';
+          latein.lang = 'bs';
+
+          if (teil.fremd) {
+            bild.className += ' bz-fremdzeichen';
+            bild.textContent = teil.fremd;
+            latein.textContent = ' ';      // leere Zeile, damit alles auf einer Höhe bleibt
+            fremd = true;
+          } else {
+            teil.ids.forEach(function (id) { bild.appendChild(zeichen(id)); });
+            latein.textContent = teil.latein;
+          }
+          zelle.appendChild(bild);
+          zelle.appendChild(latein);
+          ausgabe.appendChild(zelle);
+          anzahl += teil.fremd ? 1 : teil.ids.length;   // gezählt wird, was gezeichnet ist (lj = 2 Zeichen)
+        });
+
+        if (!anzahl) {
+          var leer = document.createElement('span');
+          leer.className = 'bz-leer';
+          leer.textContent = 'Hier erscheint dein Wort in bosančica.';
+          ausgabe.appendChild(leer);
+        }
+        fremdEl.classList.toggle('hidden', !fremd);
+
+        // Ansage für Screenreader, erst wenn das Tippen kurz ruht
+        clearTimeout(ansageTimer);
+        if (!mitAnsage) return;
+        ansageTimer = setTimeout(function () {
+          var w = wort.trim();
+          ansage.textContent = '';
+          if (!w) return;
+          // Bosnische Teile mit lang="bs", damit der Screenreader sie
+          // bosnisch ausspricht: „<Wort>“ in <bosančica>: n Zeichen.
+          function bosnisch(text) {
+            var s = document.createElement('span');
+            s.lang = 'bs';
+            s.textContent = text;
+            return s;
+          }
+          ansage.appendChild(document.createTextNode('„'));
+          ansage.appendChild(bosnisch(w));
+          ansage.appendChild(document.createTextNode('“ in '));
+          ansage.appendChild(bosnisch('bosančica'));
+          ansage.appendChild(document.createTextNode(': ' + anzahl + ' Zeichen.'));
+        }, 700);
+      }
+
+      // Tippen: Beispiele abwählen, neu zeichnen
+      eingabe.addEventListener('input', function () {
+        beispiele.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+        zeichne(true);
+      });
+
+      // Beispiel antippen: ins Feld übernehmen und zeichnen
+      beispiele.forEach(function (knopf) {
+        knopf.addEventListener('click', function () {
+          beispiele.forEach(function (b) { b.setAttribute('aria-pressed', b === knopf ? 'true' : 'false'); });
+          eingabe.value = knopf.textContent;
+          zeichne(true);
+        });
+      });
+
+      zeichne(false);                     // Startwert „Kulin ban“ gleich anzeigen
+      box.classList.remove('hidden');     // erst jetzt sichtbar (ohne JS bleibt er versteckt)
     })();
   </script>
 

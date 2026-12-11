@@ -967,6 +967,200 @@ a.kultur-card:hover {
   }
 }
 
+/* Zeitstrahl mit antippbaren Stationen (z. B. Stećci-Beitrag).
+   Aufbau im HTML:
+     <ol class="kultur-wahl kultur-zeitstrahl">
+       <li class="kultur-zeitpunkt">
+         <button class="kultur-zeitpunkt-btn" aria-expanded aria-controls="…">
+           <span class="kultur-zeitpunkt-jahr">1189</span>
+           <span class="kultur-zeitpunkt-titel">…</span>
+         </button>
+         <div class="kultur-zeitpunkt-text" id="…"> Erklärung </div>
+   GRUNDFORM (Handy und ohne JavaScript): senkrecht. Links läuft eine
+   graue Linie, jede Station hat einen Punkt darauf, der Text steht
+   direkt unter seiner Station. Ohne JavaScript sind alle Texte offen.
+   AB 769 px (nur mit JavaScript, Klasse .kultur-zeitstrahl-aktiv):
+   waagrecht, siehe Media Query weiter unten.
+   aria-expanded="true" = diese Station ist offen. */
+.kultur-wahl.kultur-zeitstrahl {
+  display: block;                     /* überschreibt das Flex von .kultur-wahl */
+  position: relative;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+}
+
+/* Die senkrechte Linie (Mitte bei x = 14 px) */
+.kultur-zeitstrahl::before {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--neutral);
+}
+
+.kultur-zeitpunkt {
+  position: relative;
+  padding-left: 40px;                 /* Platz für Linie und Punkt */
+  margin-bottom: 10px;
+}
+
+.kultur-zeitpunkt:last-child {
+  margin-bottom: 0;
+}
+
+.kultur-zeitpunkt-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 2px solid var(--neutral);
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  color: var(--primary);
+  text-align: left;
+  cursor: pointer;
+  scroll-margin-top: 100px;           /* beim Zurückscrollen nicht unter den festen Seitenkopf */
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.kultur-zeitpunkt-btn:hover {
+  border-color: var(--primary);
+}
+
+/* Der Punkt auf der Linie: weiß mit blauem Rand, offen = Gold */
+.kultur-zeitpunkt-btn::before {
+  content: "";
+  position: absolute;
+  left: -34px;                        /* 40 px Einzug − 34 px = Mitte auf der Linie */
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  border-radius: 50%;
+  border: 3px solid var(--primary);
+  background: #fff;
+}
+
+.kultur-zeitpunkt-btn[aria-expanded="true"] {
+  border-color: var(--accent);
+  background: var(--bg-light);
+}
+
+.kultur-zeitpunkt-btn[aria-expanded="true"]::before {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.kultur-zeitpunkt-jahr {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.3;
+  color: var(--primary);
+}
+
+.kultur-zeitpunkt-titel {
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: #444;
+}
+
+/* Erklärtext unter der Station */
+.kultur-zeitpunkt-text {
+  margin-top: 8px;
+  padding: 12px 16px;
+  background: var(--bg-light);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+}
+
+.kultur-zeitpunkt-text[hidden] {
+  display: none;
+}
+
+.kultur-zeitpunkt-text p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Breite Bildschirme (ab 769 px, nur mit JavaScript): waagrecht.
+   Trick: Die <li> bekommen display: contents – dadurch werden Knopf
+   und Text direkt zu Zellen des Rasters. Die sechs Knöpfe stehen in
+   Zeile 1 nebeneinander, der (einzige) offene Text in Zeile 2 über
+   die ganze Breite. Die Linie läuft waagrecht durch die Punkte. */
+@media (min-width: 769px) {
+  .kultur-wahl.kultur-zeitstrahl-aktiv {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: 8px;
+    row-gap: 12px;
+  }
+
+  .kultur-zeitstrahl-aktiv > .kultur-zeitpunkt {
+    display: contents;
+  }
+
+  .kultur-zeitstrahl-aktiv::before {
+    left: calc(100% / 12);            /* vom ersten bis zum letzten Punkt */
+    right: calc(100% / 12);
+    top: 16px;
+    bottom: auto;
+    width: auto;
+    height: 3px;
+  }
+
+  .kultur-zeitstrahl-aktiv .kultur-zeitpunkt-btn {
+    grid-row: 1;
+    align-items: center;
+    text-align: center;
+    padding: 36px 4px 10px;           /* oben Platz für den Punkt */
+    border: none;
+    border-radius: 8px 8px 0 0;
+    background: transparent;
+  }
+
+  .kultur-zeitstrahl-aktiv .kultur-zeitpunkt-btn::before {
+    left: 50%;
+    top: 9px;
+    margin: 0 0 0 -8px;
+  }
+
+  /* Offen: Goldpunkt und goldene Linie unter der Station */
+  .kultur-zeitstrahl-aktiv .kultur-zeitpunkt-btn[aria-expanded="true"] {
+    background: transparent;
+    box-shadow: inset 0 -4px 0 var(--accent);
+  }
+
+  .kultur-zeitstrahl-aktiv .kultur-zeitpunkt-btn:hover .kultur-zeitpunkt-jahr {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  .kultur-zeitstrahl-aktiv .kultur-zeitpunkt-jahr {
+    font-size: 0.95rem;
+  }
+
+  .kultur-zeitstrahl-aktiv .kultur-zeitpunkt-titel {
+    font-size: 0.84rem;
+  }
+
+  .kultur-zeitstrahl-aktiv .kultur-zeitpunkt-text {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+}
+
 
 /* ── 9. Aufklapp-Tabelle (<details>) ─────────────────── */
 /* Lange Übersichten stehen zugeklappt im HTML: für Google und ohne
@@ -1387,6 +1581,12 @@ a.kultur-card:hover {
 .kultur-wortkarte:focus-visible {
   outline: 3px solid var(--primary);
   outline-offset: 4px;
+}
+
+/* Zeitstrahl: Ring in Dunkelblau, weil die offene Station schon Gold trägt */
+.kultur-zeitpunkt-btn:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
 }
 
 .hidden {

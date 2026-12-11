@@ -479,8 +479,19 @@
   font-size: 3rem;
   color: var(--accent);
   margin-bottom: 20px;
-  display: block;
-  /* Sanfte Puls-Animation */
+  /* inline-block statt block: die Box umschließt nur die Glyphe (~48px),
+     nicht die volle Breite von .hero-unterstuetzen (~440px+). Zentriert
+     wird weiterhin über text-align:center am Elternelement – das
+     funktioniert bei inline-block genauso wie bei block, margin-bottom
+     bleibt ebenfalls wirksam. Wichtig für die Puls-Animation unten: ein
+     transform:scale() vergrößert die GESAMTE Box um ihren Mittelpunkt.
+     Bei display:block reichte die Box bis fast an den Viewport-Rand –
+     am Puls-Höhepunkt (scale(1.12)) ragte sie dadurch bei 900/480/360/
+     320px real über den Viewport hinaus (test_usability.py). Bei einer
+     ~48px schmalen inline-block-Box bleiben die paar Pixel Zuwachs weit
+     von den Seitenrändern entfernt. */
+  display: inline-block;
+  /* Sanfte Puls-Animation (prefers-reduced-motion global in Style.css) */
   animation: pulse 2s ease-in-out infinite;
 }
 

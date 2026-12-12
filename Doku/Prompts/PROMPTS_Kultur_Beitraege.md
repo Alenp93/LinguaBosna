@@ -175,6 +175,11 @@ Datei: Code/5_Kultur/kultur-stecci-bosancica.html. Die Karte steht schon als „
 auf der Übersicht.
 ```
 
+> **Nachtrag 12.12.2026:** Erledigt und danach in zwei Beiträge geteilt –
+> `kultur-stecci.html` (Stećci, Zeitstrahl) und `kultur-bosancica.html` (Schrift, Umschreiber
+> „Dein Name in bosančica“). Die alte Datei ist nur noch eine Weiterleitung. Diesen Prompt
+> deshalb nicht erneut ausführen.
+
 ---
 
 ## Session 6 — Merak, ćejf, inat, rahatluk (Diaspora & Humor, Unübersetzbar)

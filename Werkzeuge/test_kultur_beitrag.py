@@ -554,6 +554,10 @@ def pruefe_uebersicht_karten():
 
     verlinkt = {pathlib.Path(h).name for h in aktive}
     for datei in sorted(KULTUR_DIR.glob("kultur-*.html")):
+        # Weiterleitungsseiten (umgezogene Beiträge, z. B.
+        # kultur-stecci-bosancica.html) brauchen keine eigene Karte
+        if 'http-equiv="refresh"' in datei.read_text(encoding="utf-8", errors="replace"):
+            continue
         if datei.name != "kultur-uebersicht.html" and datei.name not in verlinkt:
             warn(f"{datei.name} hat keine aktive Karte auf der Übersicht")
 

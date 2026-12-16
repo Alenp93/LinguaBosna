@@ -382,6 +382,34 @@ Bestandsform gleich natürlich war, wurde sie eingesetzt (`policajac` statt `str
 
 ---
 
+## Kandidaten: Lern-Tagebuch (Leitfragen A1/A2)
+
+Aufgefallen bei: Lern-Tagebuch, Session 1 (Leitfragen in `Code/4_Lernen/tagebuch_data.json`),
+2026-12-14. Die Wortbank-Wörter stehen alle im Bestand (prüft `Werkzeuge/test_tagebuch_daten.py`).
+Die Lücken unten stammen aus Fragen, Satzanfängen, Beispielen und dem Bitte-Satz fürs Teilen.
+
+| Bosnisch | Deutsch | Wortart (Genus) | Niveau-Vorschlag | Gebraucht in / Notiz |
+|---|---|---|---|---|
+| dnevnik | Tagebuch | Substantiv (m) | A2 | Name der Funktion („Moj dnevnik“), a2-plaene-02. Bisher nur gebunden in `građevinski dnevnik` (C1), daher greift beim Einbau auch „Grundwort nie über dem Kompositum“. Vom `bosnisch-pruefer` als neutrales Normalwort bestätigt (Konzept 3.5) |
+| ustajati | aufstehen | Verb (nesvršeni) | A1 | a1-tagesablauf-01, a1-arbeit-02 („Ustajem u šest sati.“). ⚠️ `ustati` (svršeni) steht schon im Bestand (A1, Kap 9), **ohne `par_id`**. Echtes Aspektpaar, beim Einbau `ustajati` als `nur_woerterbuch`-Partner mit neuer `par_id` anlegen (der nesvršeni trägt die Grundbedeutung) |
+| željeti | wünschen, möchten | Verb (nesvršeni) | A2 | a2-plaene-02, a2-plaene-03 („Želim naučiti …“, „Kuda želiš putovati?“). Aspektpartner `poželjeti` prüfen |
+| ispraviti | korrigieren, verbessern | Verb (svršeni) | A2 | Bitte-Satz beim Teilen („Možeš li mi ispraviti greške?“). `ispravljati` (nesvršeni) fehlt ebenfalls |
+| kroz | durch | Präposition | A2 | a2-wohnen-03 („Kroz prozor vidim …“). Bisher nur in der Redewendung `gledati kroz prste` |
+| Beč | Wien | Substantiv (m) | A2 | a2-arbeit-02 („Idem u školu u Beču.“). Exonym, gehört laut CLAUDE.md in den Bestand (`Beč` ist dort sogar das Beispiel); Kap 20 „Natur & Länder“ (A1) ist voll |
+| kod kuće | zu Hause | Phrase | A1 | a1-tagesablauf-02, a1-herkunft-02, a2-feste-01, a2-familie-03. Steht bisher nur in ganzen Sätzen (`Kod kuće govorimo bosanski.`), nicht als Wendung |
+| lagan | leicht | Adjektiv | A2 | a2-befinden-02 („Ponekad slušam laganu muziku.“, vom `bosnisch-pruefer` statt *mirnu muziku* vorgeschlagen). Das Adverb `lako` steht schon auf A1, nur das Adjektiv fehlt |
+
+> **Hier erneut gebraucht** (stehen schon weiter oben, Priorität steigt): `morati`
+> (a2-plaene-01), `vikendom` (a2-freizeit-01), `ljeti` (a2-herkunft-03, dort als Teil des
+> Bestandssatzes `Ljeti idemo u Bosnu.`), `torta` (a2-feste-01), `kod` (über `kod kuće`).
+>
+> **Bewusst ausgewichen statt ins Backlog:** `omiljen` (Lieblings-) fehlt im Bestand. Die
+> A1-Fragen fragen deshalb „Koje jelo voliš?“ statt „Koje je tvoje omiljeno jelo?“.
+> Ebenso `sok` (Saft), `kolač` (Kuchen, steht schon oben) und `šetati` (steht schon oben):
+> Sie kommen in den Beispielen nicht vor. Wer später Fragen ergänzt, findet sie hier.
+
+---
+
 ## Offene Folgearbeit aus dem Tiere-Block (2026-09-02)
 
 | Was | Warum offen | Betrifft |

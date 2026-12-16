@@ -200,11 +200,14 @@ nichts selbst.**
   mit Hinweis „Kopiert – füge ihn in eine Nachricht ein". Bewusst **kein** `mailto:`-Link:
   Der würde den Text in eine Adresse packen, und manche Browser öffnen dafür ein
   Webmail-Konto.
-- **Geteilter Text:** die Frage, der Eintrag und eine kurze Bitte auf Bosnisch,
-  z. B. „Možeš li mi ispraviti greške? Hvala!" (⚠ Wortlaut noch durch den
-  `bosnisch-pruefer`, Session 1), darunter eine Zeile „Geschrieben mit dem
-  Lern-Tagebuch von LinguaBosna – linguabosna.com". Die letzte Zeile ist zugleich
-  sanfte Werbung, aber abschaltbar (Häkchen „Hinweis auf LinguaBosna anhängen").
+- **Geteilter Text:** die Frage, der Eintrag und eine kurze Bitte auf Bosnisch
+  in **zwei Fassungen**: „Možeš li mi ispraviti greške? Hvala!" (ti, für Familie und
+  Freunde) und „Možete li mi ispraviti greške? Hvala!" (Vi, für Lehrkräfte). Der
+  Lernende wählt beim Teilen „du / Sie"; die Seite merkt sich die Wahl wie das Häkchen
+  unten (geprüft vom `bosnisch-pruefer`, entschieden 16.12.2026). Darunter eine Zeile
+  „Geschrieben mit dem Lern-Tagebuch von LinguaBosna – linguabosna.com". Die letzte
+  Zeile ist zugleich sanfte Werbung, aber abschaltbar (Häkchen „Hinweis auf
+  LinguaBosna anhängen").
 - **Korrigierte Fassung:** Unter jedem Eintrag ein zweites, zunächst zugeklapptes
   Feld „Korrigierte Fassung (optional)". Dorthin kopiert der Lernende die verbesserte
   Version. Die Leseansicht zeigt dann **beide untereinander** („Mein Text" /
@@ -284,6 +287,11 @@ nichts selbst.**
   und lässt sich prüfen (siehe 9).
 - **`id` nie ändern**, sie steht in gespeicherten Einträgen. Eine Frage, die wegfällt,
   wird gelöscht, aber ihre ID nicht neu vergeben.
+- **Zusätzlich in der fertigen Datei (Session 1):** `_entfernte_ids` (Liste der IDs
+  gelöschter Fragen, damit keine neu vergeben wird; das Prüfskript vergleicht mit dem
+  letzten Commit), der Block `teilen` (`bitte_ti`, `bitte_vi` samt `_de` und
+  `hinweis_zeile`, siehe 2.1) und in den Checklisten **bosnische Stellen zwischen
+  `*Sternchen*`**, damit die Seite sie mit `lang="bs"` auszeichnen kann.
 - **Wortbank-Einträge** als `{"bs": "hladno", "de": "kalt"}`. Die deutsche Bedeutung
   steht mit drin, damit die Seite nicht die 650-KB-Vokabeldatei laden muss. Dass die
   Form im Bestand existiert, sichert das Prüfskript.
@@ -442,7 +450,8 @@ keine Form verrät.
 - Frei geschriebene Einträge: `frage_id: null`, `frage: ""`.
 - `korrektur`: die eingefügte korrigierte Fassung (leer, solange es keine gibt). Sie
   zählt zur Zeichengrenze nicht mit, hat aber ihre eigene (ebenfalls 3.000).
-- Einstellung `teilenMitHinweis` (true/false) merkt sich das Häkchen aus 2.1.
+- Einstellung `teilenMitHinweis` (true/false) merkt sich das Häkchen aus 2.1,
+  `teilenAnrede` (`"ti"`/`"vi"`, Standard `"ti"`) die Wahl der Bitte.
 - **Nur Tagesdaten, keine Uhrzeit**, wie beim Fortschritt (Datensparsamkeit).
 - **Größe:** höchstens **3.000 Zeichen pro Eintrag** (etwa eine Seite; die Seite zeigt
   ab 2.700 einen Restzähler). Ein Jahr mit täglich 500 Zeichen ergibt rund 0,2 MB.
@@ -744,10 +753,11 @@ Das ist eine Bauvorgabe für Session 2.
 
 ## 11. Offene Punkte
 
-1. ~~Die drei ⚠ aus 3.5~~ – entschieden am 14.12.2026 (Empfehlungen übernommen). Offen
-   bleibt nur: die neue Schul-Frage A2-1b durch den `bosnisch-pruefer` (Session 1).
-2. **Checklisten-Texte und Bitte-Satz beim Teilen** („Možeš li mi ispraviti greške?")
-   sind Entwurf und müssen in Session 1 durch den `bosnisch-pruefer`.
+1. ~~Die drei ⚠ aus 3.5~~ – entschieden am 14.12.2026 (Empfehlungen übernommen). Die
+   neue Schul-Frage A2-1b hat der `bosnisch-pruefer` in Session 1 ohne Befund geprüft.
+2. ~~Checklisten-Texte und Bitte-Satz~~ – in Session 1 geprüft, alle 17 Hinweise am
+   16.12.2026 übernommen (u. a. Bitte in ti- und Vi-Fassung, siehe 2.1; *Bajram* als
+   Feiertagsname groß).
 3. **Icon** der Karte (`fa-book-open` oder `fa-pen-nib`): Geschmackssache, in Session 4.
 4. **GoatCounter und Adressen mit `?q=`:** Unabhängig vom Tagebuch klären, ob
    GoatCounter bei der Wörterbuch-Seite die Suchparameter mitzählt. Wenn ja, landen

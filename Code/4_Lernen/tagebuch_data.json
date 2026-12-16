@@ -1,0 +1,1237 @@
+{
+  "_hinweis": "Leitfragen für lernen-tagebuch.html (Lern-Tagebuch · Moj dnevnik). Reihenfolge der Fragen = Reihenfolge der Frage des Tages (Tagesnummer mod Anzahl, siehe Doku/Status/KONZEPT_Tagebuch.md, 3.2). Die Liste ist bewusst gemischt: Nie stehen zwei Fragen desselben Themas direkt hintereinander, auch nicht die letzte und die erste (nach Frage 30 kommt wieder Frage 1). {m|ž} = männliche/weibliche Form, die Seite setzt je nach Einstellung „Meine Form“ eine davon oder beide ein. In der Checkliste steht Bosnisch zwischen *Sternchen*, damit die Seite es mit lang=\"bs\" auszeichnen kann. Prüfung: python Werkzeuge/test_tagebuch_daten.py",
+  "_felder": "id, thema, frage, frage_de, satzanfang, beispiel, beispiel_de, wortbank[] ({bs, de}, bs exakt wie in vokabeln_flat.json), grammatik_url (optional)",
+  "_regeln": "IDs nie ändern und nie neu vergeben: Sie stehen in gespeicherten Tagebuch-Einträgen. Fällt eine Frage weg, kommt ihre ID nach _entfernte_ids. A1 und A2 ohne Perfekt und Futur, Zuschnitt wie die Grammatikseiten des Niveaus (A1: Präsens, biti, keine sichtbaren Akkusativ-/Lokativ-Endungen in Satzanfang und Beispiel; A2: dazu Akkusativ, Lokativ, Adjektive, Modalverben, Personalpronomen).",
+  "_entfernte_ids": [],
+  "teilen": {
+    "_hinweis": "Zwei Fassungen der Bitte: ti für Familie und Freunde, Vi für Lehrkräfte. Der Lernende wählt beim Teilen (Session 3).",
+    "bitte_ti": "Možeš li mi ispraviti greške? Hvala!",
+    "bitte_ti_de": "Kannst du meine Fehler korrigieren? Danke!",
+    "bitte_vi": "Možete li mi ispraviti greške? Hvala!",
+    "bitte_vi_de": "Können Sie meine Fehler korrigieren? Danke!",
+    "hinweis_zeile": "Geschrieben mit dem Lern-Tagebuch von LinguaBosna – linguabosna.com"
+  },
+  "niveaus": {
+    "A1": {
+      "ziel_saetze": "2–3",
+      "checkliste": [
+        "Steht *sam* / *je* an zweiter Stelle? (*Danas sam …*, nicht *Danas ja sam …*)",
+        "Passt die Verbendung zur Person? (*ja radim*, *ti radiš*)",
+        "-o beim Wetter und bei „mir geht es gut“: *Danas je hladno.* *Danas sam dobro* (nicht *dobar*). Beschreibt das Wort eine Sache oder dich selbst, passt es sich an: *Zima je hladna*, *{umoran|umorna} sam*.",
+        "Hast du *č ć š ž đ* gesetzt?"
+      ],
+      "fragen": [
+        {
+          "id": "a1-wetter-01",
+          "thema": "wetter",
+          "frage": "Kakvo je danas vrijeme?",
+          "frage_de": "Wie ist heute das Wetter?",
+          "satzanfang": "Danas je …",
+          "beispiel": "Danas je hladno i pada kiša.",
+          "beispiel_de": "Heute ist es kalt und es regnet.",
+          "wortbank": [
+            {"bs": "hladno", "de": "kalt"},
+            {"bs": "toplo", "de": "warm"},
+            {"bs": "sunčano", "de": "sonnig"},
+            {"bs": "oblačno", "de": "bewölkt"},
+            {"bs": "vjetrovito", "de": "windig"},
+            {"bs": "kiša", "de": "Regen"},
+            {"bs": "snijeg", "de": "Schnee"},
+            {"bs": "padati", "de": "fallen (Regen, Schnee)"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A1/grammatik-biti.html"
+        },
+        {
+          "id": "a1-befinden-01",
+          "thema": "befinden",
+          "frage": "Kako si danas?",
+          "frage_de": "Wie geht es dir heute?",
+          "satzanfang": "Danas sam …",
+          "beispiel": "Danas sam dobro, ali sam malo {umoran|umorna}.",
+          "beispiel_de": "Heute geht es mir gut, aber ich bin ein bisschen müde.",
+          "wortbank": [
+            {"bs": "dobro", "de": "gut"},
+            {"bs": "loše", "de": "schlecht"},
+            {"bs": "tako-tako", "de": "so lala"},
+            {"bs": "sretan", "de": "glücklich"},
+            {"bs": "zdrav", "de": "gesund"},
+            {"bs": "gladan", "de": "hungrig"},
+            {"bs": "malo", "de": "ein bisschen"},
+            {"bs": "jako", "de": "sehr"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A1/grammatik-biti.html"
+        },
+        {
+          "id": "a1-essen-01",
+          "thema": "essen",
+          "frage": "Šta jedeš i piješ za doručak?",
+          "frage_de": "Was isst und trinkst du zum Frühstück?",
+          "satzanfang": "Za doručak jedem … i pijem …",
+          "beispiel": "Za doručak jedem hljeb i pijem čaj.",
+          "beispiel_de": "Zum Frühstück esse ich Brot und trinke Tee.",
+          "wortbank": [
+            {"bs": "doručak", "de": "Frühstück"},
+            {"bs": "hljeb", "de": "Brot"},
+            {"bs": "sir", "de": "Käse"},
+            {"bs": "jaje", "de": "Ei"},
+            {"bs": "voće", "de": "Obst"},
+            {"bs": "čaj", "de": "Tee"},
+            {"bs": "mlijeko", "de": "Milch"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A1/grammatik-praesens.html"
+        },
+        {
+          "id": "a1-familie-01",
+          "thema": "familie",
+          "frage": "Kakva je tvoja porodica?",
+          "frage_de": "Wie ist deine Familie?",
+          "satzanfang": "Moja porodica je …",
+          "beispiel": "Moja porodica je mala: majka, otac, brat i ja. Živimo zajedno.",
+          "beispiel_de": "Meine Familie ist klein: Mutter, Vater, Bruder und ich. Wir wohnen zusammen.",
+          "wortbank": [
+            {"bs": "porodica", "de": "Familie"},
+            {"bs": "majka", "de": "Mutter"},
+            {"bs": "otac", "de": "Vater"},
+            {"bs": "brat", "de": "Bruder"},
+            {"bs": "sestra", "de": "Schwester"},
+            {"bs": "dijete", "de": "Kind"},
+            {"bs": "velik", "de": "groß"},
+            {"bs": "mali", "de": "klein"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A1/grammatik-geschlecht.html"
+        },
+        {
+          "id": "a1-freizeit-01",
+          "thema": "freizeit",
+          "frage": "Šta radiš za vikend?",
+          "frage_de": "Was machst du am Wochenende?",
+          "satzanfang": "Za vikend …",
+          "beispiel": "Za vikend spavam dugo. Onda kuham ručak.",
+          "beispiel_de": "Am Wochenende schlafe ich lange. Dann koche ich das Mittagessen.",
+          "wortbank": [
+            {"bs": "spavati", "de": "schlafen"},
+            {"bs": "dugo", "de": "lange"},
+            {"bs": "kuhati", "de": "kochen"},
+            {"bs": "ručak", "de": "Mittagessen"},
+            {"bs": "slušati", "de": "zuhören, hören"},
+            {"bs": "pričati", "de": "erzählen, plaudern"},
+            {"bs": "trčati", "de": "rennen, joggen"},
+            {"bs": "hodati", "de": "(zu Fuß) gehen, spazieren"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A1/grammatik-praesens.html"
+        },
+        {
+          "id": "a1-tagesablauf-01",
+          "thema": "tagesablauf",
+          "frage": "U koliko sati ustaješ?",
+          "frage_de": "Um wie viel Uhr stehst du auf?",
+          "satzanfang": "Ustajem u …",
+          "beispiel": "Ustajem u šest sati. To je jako rano!",
+          "beispiel_de": "Ich stehe um sechs Uhr auf. Das ist sehr früh!",
+          "wortbank": [
+            {"bs": "rano", "de": "früh"},
+            {"bs": "kasno", "de": "spät"},
+            {"bs": "sat", "de": "Stunde, Uhr"},
+            {"bs": "pola", "de": "halb"},
+            {"bs": "budilnik", "de": "Wecker"},
+            {"bs": "jutro", "de": "Morgen"},
+            {"bs": "spavati", "de": "schlafen"},
+            {"bs": "brzo", "de": "schnell"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A1/grammatik-praesens.html"
+        },
+        {
+          "id": "a1-wohnen-01",
+          "thema": "wohnen",
+          "frage": "Kakav je tvoj dom?",
+          "frage_de": "Wie ist dein Zuhause?",
+          "satzanfang": "Moj stan je … / Moja kuća je …",
+          "beispiel": "Moj stan je nov i velik. Ima i balkon.",
+          "beispiel_de": "Meine Wohnung ist neu und groß. Sie hat auch einen Balkon.",
+          "wortbank": [
+            {"bs": "stan", "de": "Wohnung"},
+            {"bs": "kuća", "de": "Haus"},
+            {"bs": "velik", "de": "groß"},
+            {"bs": "mali", "de": "klein"},
+            {"bs": "nov", "de": "neu"},
+            {"bs": "star", "de": "alt"},
+            {"bs": "lijep", "de": "schön"},
+            {"bs": "balkon", "de": "Balkon"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A1/grammatik-geschlecht.html"
+        },
+        {
+          "id": "a1-wetter-02",
+          "thema": "wetter",
+          "frage": "Koje godišnje doba voliš?",
+          "frage_de": "Welche Jahreszeit magst du?",
+          "satzanfang": "Volim …",
+          "beispiel": "Volim proljeće. U proljeće je toplo, ali nije vruće.",
+          "beispiel_de": "Ich mag den Frühling. Im Frühling ist es warm, aber nicht heiß.",
+          "wortbank": [
+            {"bs": "godišnje doba", "de": "Jahreszeit"},
+            {"bs": "proljeće", "de": "Frühling"},
+            {"bs": "ljeto", "de": "Sommer"},
+            {"bs": "jesen", "de": "Herbst"},
+            {"bs": "zima", "de": "Winter"},
+            {"bs": "toplo", "de": "warm"},
+            {"bs": "hladno", "de": "kalt"},
+            {"bs": "vruće", "de": "heiß"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A1/grammatik-biti.html"
+        },
+        {
+          "id": "a1-essen-02",
+          "thema": "essen",
+          "frage": "Šta jedeš za ručak?",
+          "frage_de": "Was isst du zum Mittagessen?",
+          "satzanfang": "Za ručak jedem …",
+          "beispiel": "Za ručak jedem grah i hljeb. Onda pijem čaj.",
+          "beispiel_de": "Zum Mittagessen esse ich Bohneneintopf und Brot. Dann trinke ich Tee.",
+          "wortbank": [
+            {"bs": "ručak", "de": "Mittagessen"},
+            {"bs": "meso", "de": "Fleisch"},
+            {"bs": "povrće", "de": "Gemüse"},
+            {"bs": "krompir", "de": "Kartoffel"},
+            {"bs": "grah", "de": "Bohnen"},
+            {"bs": "paradajz", "de": "Tomate"},
+            {"bs": "luk", "de": "Zwiebel"},
+            {"bs": "hljeb", "de": "Brot"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A1/grammatik-praesens.html"
+        },
+        {
+          "id": "a1-herkunft-01",
+          "thema": "herkunft",
+          "frage": "Koje jezike govoriš?",
+          "frage_de": "Welche Sprachen sprichst du?",
+          "satzanfang": "Govorim …",
+          "beispiel": "Govorim njemački i malo bosanski. Engleski govorim dobro.",
+          "beispiel_de": "Ich spreche Deutsch und ein bisschen Bosnisch. Englisch spreche ich gut.",
+          "wortbank": [
+            {"bs": "govoriti", "de": "sprechen"},
+            {"bs": "jezik", "de": "Sprache"},
+            {"bs": "bosanski", "de": "Bosnisch"},
+            {"bs": "njemački", "de": "Deutsch"},
+            {"bs": "engleski", "de": "Englisch"},
+            {"bs": "malo", "de": "ein bisschen"},
+            {"bs": "dobro", "de": "gut"},
+            {"bs": "samo", "de": "nur"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A1/grammatik-praesens.html"
+        },
+        {
+          "id": "a1-familie-02",
+          "thema": "familie",
+          "frage": "Kako se zove tvoj brat ili tvoja sestra?",
+          "frage_de": "Wie heißt dein Bruder oder deine Schwester?",
+          "satzanfang": "Moj brat se zove … / Moja sestra se zove …",
+          "beispiel": "Moja sestra se zove Lejla. Ona je mala i jako draga.",
+          "beispiel_de": "Meine Schwester heißt Lejla. Sie ist klein und sehr lieb.",
+          "wortbank": [
+            {"bs": "brat", "de": "Bruder"},
+            {"bs": "sestra", "de": "Schwester"},
+            {"bs": "mlad", "de": "jung"},
+            {"bs": "star", "de": "alt"},
+            {"bs": "visok", "de": "groß (Person)"},
+            {"bs": "nizak", "de": "klein (Person)"},
+            {"bs": "mali", "de": "klein"},
+            {"bs": "drag", "de": "lieb"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A1/grammatik-geschlecht.html"
+        },
+        {
+          "id": "a1-befinden-02",
+          "thema": "befinden",
+          "frage": "Jesi li danas {sretan|sretna}?",
+          "frage_de": "Bist du heute glücklich?",
+          "satzanfang": "Da, danas sam … / Ne, danas nisam …",
+          "beispiel": "Da, danas sam {sretan|sretna}. Danas je moj rođendan!",
+          "beispiel_de": "Ja, heute bin ich glücklich. Heute ist mein Geburtstag!",
+          "wortbank": [
+            {"bs": "sretan", "de": "glücklich"},
+            {"bs": "dobro", "de": "gut"},
+            {"bs": "loše", "de": "schlecht"},
+            {"bs": "zdrav", "de": "gesund"},
+            {"bs": "danas", "de": "heute"},
+            {"bs": "jako", "de": "sehr"},
+            {"bs": "vrlo", "de": "sehr"},
+            {"bs": "malo", "de": "ein bisschen"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A1/grammatik-biti.html"
+        },
+        {
+          "id": "a1-arbeit-01",
+          "thema": "arbeit",
+          "frage": "Radiš li danas?",
+          "frage_de": "Arbeitest du heute?",
+          "satzanfang": "Da, danas … / Ne, danas ne …",
+          "beispiel": "Ne, danas ne radim. Danas je nedjelja, a sutra opet radim.",
+          "beispiel_de": "Nein, heute arbeite ich nicht. Heute ist Sonntag, und morgen arbeite ich wieder.",
+          "wortbank": [
+            {"bs": "raditi", "de": "arbeiten, machen"},
+            {"bs": "danas", "de": "heute"},
+            {"bs": "sutra", "de": "morgen"},
+            {"bs": "opet", "de": "wieder"},
+            {"bs": "radni dan", "de": "Werktag"},
+            {"bs": "vikend", "de": "Wochenende"},
+            {"bs": "subota", "de": "Samstag"},
+            {"bs": "nedjelja", "de": "Sonntag"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A1/grammatik-praesens.html"
+        },
+        {
+          "id": "a1-tagesablauf-02",
+          "thema": "tagesablauf",
+          "frage": "Šta radiš večeras?",
+          "frage_de": "Was machst du heute Abend?",
+          "satzanfang": "Večeras …",
+          "beispiel": "Večeras sam kod kuće. Kuham, jedem i pijem čaj.",
+          "beispiel_de": "Heute Abend bin ich zu Hause. Ich koche, esse und trinke Tee.",
+          "wortbank": [
+            {"bs": "večeras", "de": "heute Abend"},
+            {"bs": "veče", "de": "Abend"},
+            {"bs": "večera", "de": "Abendessen"},
+            {"bs": "kuhati", "de": "kochen"},
+            {"bs": "jesti", "de": "essen"},
+            {"bs": "slušati", "de": "zuhören, hören"},
+            {"bs": "spavati", "de": "schlafen"},
+            {"bs": "kasno", "de": "spät"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A1/grammatik-praesens.html"
+        },
+        {
+          "id": "a1-essen-03",
+          "thema": "essen",
+          "frage": "Koje jelo voliš?",
+          "frage_de": "Welches Gericht magst du?",
+          "satzanfang": "Volim …",
+          "beispiel": "Volim burek. Burek je vruć i jako ukusan.",
+          "beispiel_de": "Ich mag Burek. Burek ist heiß und sehr lecker.",
+          "wortbank": [
+            {"bs": "jelo", "de": "Gericht, Speise"},
+            {"bs": "burek", "de": "Fleisch-Pita"},
+            {"bs": "grah", "de": "Bohnen"},
+            {"bs": "meso", "de": "Fleisch"},
+            {"bs": "povrće", "de": "Gemüse"},
+            {"bs": "ukusan", "de": "lecker"},
+            {"bs": "sladak", "de": "süß"},
+            {"bs": "slan", "de": "salzig"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A1/grammatik-geschlecht.html"
+        },
+        {
+          "id": "a1-freizeit-02",
+          "thema": "freizeit",
+          "frage": "Šta radiš kada je lijepo vrijeme?",
+          "frage_de": "Was machst du, wenn schönes Wetter ist?",
+          "satzanfang": "Kada je lijepo vrijeme, …",
+          "beispiel": "Kada je lijepo vrijeme, vozim bicikl ili trčim.",
+          "beispiel_de": "Wenn schönes Wetter ist, fahre ich Fahrrad oder gehe laufen.",
+          "wortbank": [
+            {"bs": "voziti", "de": "fahren"},
+            {"bs": "bicikl", "de": "Fahrrad"},
+            {"bs": "auto", "de": "Auto"},
+            {"bs": "trčati", "de": "rennen, joggen"},
+            {"bs": "hodati", "de": "(zu Fuß) gehen, spazieren"},
+            {"bs": "lijep", "de": "schön"},
+            {"bs": "toplo", "de": "warm"},
+            {"bs": "sunčano", "de": "sonnig"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A1/grammatik-praesens.html"
+        },
+        {
+          "id": "a1-wetter-03",
+          "thema": "wetter",
+          "frage": "Kakva je zima kod tebe?",
+          "frage_de": "Wie ist der Winter bei dir?",
+          "satzanfang": "Zima je …",
+          "beispiel": "Zima je hladna i duga. Ponekad pada snijeg.",
+          "beispiel_de": "Der Winter ist kalt und lang. Manchmal schneit es.",
+          "wortbank": [
+            {"bs": "zima", "de": "Winter"},
+            {"bs": "hladan", "de": "kalt"},
+            {"bs": "dug", "de": "lang"},
+            {"bs": "snijeg", "de": "Schnee"},
+            {"bs": "led", "de": "Eis"},
+            {"bs": "magla", "de": "Nebel"},
+            {"bs": "vjetar", "de": "Wind"},
+            {"bs": "padati", "de": "fallen (Regen, Schnee)"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A1/grammatik-geschlecht.html"
+        },
+        {
+          "id": "a1-familie-03",
+          "thema": "familie",
+          "frage": "Ko je tvoj prijatelj ili tvoja prijateljica?",
+          "frage_de": "Wer ist ein Freund oder eine Freundin von dir?",
+          "satzanfang": "Moj prijatelj je … / Moja prijateljica je …",
+          "beispiel": "Moj prijatelj je Dino. On živi blizu i zajedno vozimo bicikl.",
+          "beispiel_de": "Ein Freund von mir ist Dino. Er wohnt in der Nähe, und wir fahren zusammen Fahrrad.",
+          "wortbank": [
+            {"bs": "prijatelj", "de": "Freund"},
+            {"bs": "prijateljica", "de": "Freundin"},
+            {"bs": "drag", "de": "lieb"},
+            {"bs": "blizu", "de": "nah"},
+            {"bs": "daleko", "de": "weit weg"},
+            {"bs": "zajedno", "de": "zusammen"},
+            {"bs": "pričati", "de": "erzählen, plaudern"},
+            {"bs": "živjeti", "de": "leben, wohnen"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A1/grammatik-praesens.html"
+        },
+        {
+          "id": "a1-wohnen-02",
+          "thema": "wohnen",
+          "frage": "Kakva je tvoja soba?",
+          "frage_de": "Wie ist dein Zimmer?",
+          "satzanfang": "Moja soba je …",
+          "beispiel": "Moja soba je mala, ali svijetla. Imam krevet, sto i ormar.",
+          "beispiel_de": "Mein Zimmer ist klein, aber hell. Ich habe ein Bett, einen Tisch und einen Schrank.",
+          "wortbank": [
+            {"bs": "soba", "de": "Zimmer"},
+            {"bs": "krevet", "de": "Bett"},
+            {"bs": "ormar", "de": "Schrank"},
+            {"bs": "polica", "de": "Regal"},
+            {"bs": "lampa", "de": "Lampe"},
+            {"bs": "prozor", "de": "Fenster"},
+            {"bs": "svijetao", "de": "hell"},
+            {"bs": "taman", "de": "dunkel"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A1/grammatik-geschlecht.html"
+        },
+        {
+          "id": "a1-plaene-01",
+          "thema": "plaene",
+          "frage": "Šta radiš sutra?",
+          "frage_de": "Was machst du morgen?",
+          "satzanfang": "Sutra …",
+          "beispiel": "Sutra putujem. Idem na more!",
+          "beispiel_de": "Morgen verreise ich. Ich fahre ans Meer!",
+          "wortbank": [
+            {"bs": "sutra", "de": "morgen"},
+            {"bs": "prekosutra", "de": "übermorgen"},
+            {"bs": "putovati", "de": "reisen"},
+            {"bs": "ići", "de": "gehen, fahren"},
+            {"bs": "more", "de": "Meer"},
+            {"bs": "raditi", "de": "arbeiten, machen"},
+            {"bs": "kupovati", "de": "kaufen"},
+            {"bs": "čekati", "de": "warten"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A1/grammatik-praesens.html"
+        },
+        {
+          "id": "a1-befinden-03",
+          "thema": "befinden",
+          "frage": "Kako si kada pada kiša?",
+          "frage_de": "Wie geht es dir, wenn es regnet?",
+          "satzanfang": "Kada pada kiša, …",
+          "beispiel": "Kada pada kiša, nisam baš dobro. Ja volim sunce!",
+          "beispiel_de": "Wenn es regnet, geht es mir nicht so gut. Ich mag die Sonne!",
+          "wortbank": [
+            {"bs": "kiša", "de": "Regen"},
+            {"bs": "padati", "de": "fallen (Regen, Schnee)"},
+            {"bs": "sunce", "de": "Sonne"},
+            {"bs": "dobro", "de": "gut"},
+            {"bs": "loše", "de": "schlecht"},
+            {"bs": "tako-tako", "de": "so lala"},
+            {"bs": "sretan", "de": "glücklich"},
+            {"bs": "voljeti", "de": "lieben, gern haben"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A1/grammatik-biti.html"
+        },
+        {
+          "id": "a1-essen-04",
+          "thema": "essen",
+          "frage": "Šta jedeš kada si {gladan|gladna}?",
+          "frage_de": "Was isst du, wenn du hungrig bist?",
+          "satzanfang": "Kada sam {gladan|gladna}, …",
+          "beispiel": "Kada sam {gladan|gladna}, jedem hljeb i sir.",
+          "beispiel_de": "Wenn ich hungrig bin, esse ich Brot und Käse.",
+          "wortbank": [
+            {"bs": "gladan", "de": "hungrig"},
+            {"bs": "jesti", "de": "essen"},
+            {"bs": "hljeb", "de": "Brot"},
+            {"bs": "sir", "de": "Käse"},
+            {"bs": "jaje", "de": "Ei"},
+            {"bs": "voće", "de": "Obst"},
+            {"bs": "paradajz", "de": "Tomate"},
+            {"bs": "povrće", "de": "Gemüse"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A1/grammatik-praesens.html"
+        },
+        {
+          "id": "a1-herkunft-02",
+          "thema": "herkunft",
+          "frage": "Ko kod kuće govori bosanski?",
+          "frage_de": "Wer spricht zu Hause Bosnisch?",
+          "satzanfang": "Kod kuće …",
+          "beispiel": "Kod kuće govorimo bosanski i njemački. Moja nana govori samo bosanski.",
+          "beispiel_de": "Zu Hause sprechen wir Bosnisch und Deutsch. Meine Oma spricht nur Bosnisch.",
+          "wortbank": [
+            {"bs": "govoriti", "de": "sprechen"},
+            {"bs": "bosanski", "de": "Bosnisch"},
+            {"bs": "njemački", "de": "Deutsch"},
+            {"bs": "porodica", "de": "Familie"},
+            {"bs": "roditelji", "de": "Eltern"},
+            {"bs": "nana", "de": "Oma"},
+            {"bs": "djed", "de": "Opa"},
+            {"bs": "samo", "de": "nur"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A1/grammatik-praesens.html"
+        },
+        {
+          "id": "a1-tagesablauf-03",
+          "thema": "tagesablauf",
+          "frage": "Kako počinje tvoj dan?",
+          "frage_de": "Wie beginnt dein Tag?",
+          "satzanfang": "Moj dan počinje …",
+          "beispiel": "Moj dan počinje u sedam. Prvo pijem čaj, a onda idem na posao.",
+          "beispiel_de": "Mein Tag beginnt um sieben. Zuerst trinke ich Tee, und dann gehe ich zur Arbeit.",
+          "wortbank": [
+            {"bs": "počinjati", "de": "anfangen, beginnen"},
+            {"bs": "onda", "de": "dann"},
+            {"bs": "doručak", "de": "Frühstück"},
+            {"bs": "čaj", "de": "Tee"},
+            {"bs": "ići", "de": "gehen, fahren"},
+            {"bs": "hodati", "de": "(zu Fuß) gehen, spazieren"},
+            {"bs": "voziti", "de": "fahren"},
+            {"bs": "autobus", "de": "Bus"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A1/grammatik-praesens.html"
+        },
+        {
+          "id": "a1-freizeit-03",
+          "thema": "freizeit",
+          "frage": "Šta više voliš: more ili planine?",
+          "frage_de": "Was magst du lieber: das Meer oder die Berge?",
+          "satzanfang": "Više volim …",
+          "beispiel": "Više volim more. Tamo je toplo i sunce sija.",
+          "beispiel_de": "Ich mag das Meer lieber. Dort ist es warm und die Sonne scheint.",
+          "wortbank": [
+            {"bs": "more", "de": "Meer"},
+            {"bs": "planina", "de": "Berg"},
+            {"bs": "rijeka", "de": "Fluss"},
+            {"bs": "jezero", "de": "See"},
+            {"bs": "šuma", "de": "Wald"},
+            {"bs": "sunce", "de": "Sonne"},
+            {"bs": "nebo", "de": "Himmel"},
+            {"bs": "putovati", "de": "reisen"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A1/grammatik-praesens.html"
+        },
+        {
+          "id": "a1-wohnen-03",
+          "thema": "wohnen",
+          "frage": "Kakav je tvoj grad?",
+          "frage_de": "Wie ist deine Stadt?",
+          "satzanfang": "Moj grad je …",
+          "beispiel": "Moj grad je mali i star. Blizu je planina.",
+          "beispiel_de": "Meine Stadt ist klein und alt. In der Nähe ist ein Berg.",
+          "wortbank": [
+            {"bs": "grad", "de": "Stadt"},
+            {"bs": "selo", "de": "Dorf"},
+            {"bs": "velik", "de": "groß"},
+            {"bs": "mali", "de": "klein"},
+            {"bs": "star", "de": "alt"},
+            {"bs": "lijep", "de": "schön"},
+            {"bs": "blizu", "de": "nah"},
+            {"bs": "daleko", "de": "weit weg"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A1/grammatik-geschlecht.html"
+        },
+        {
+          "id": "a1-familie-04",
+          "thema": "familie",
+          "frage": "Kakvi su tvoja nana i tvoj djed?",
+          "frage_de": "Wie sind deine Oma und dein Opa?",
+          "satzanfang": "Moja nana je … / Moj djed je …",
+          "beispiel": "Moj djed je star, ali zdrav. Moja nana jako dobro kuha.",
+          "beispiel_de": "Mein Opa ist alt, aber gesund. Meine Oma kocht sehr gut.",
+          "wortbank": [
+            {"bs": "nana", "de": "Oma"},
+            {"bs": "djed", "de": "Opa"},
+            {"bs": "star", "de": "alt"},
+            {"bs": "zdrav", "de": "gesund"},
+            {"bs": "drag", "de": "lieb"},
+            {"bs": "kuhati", "de": "kochen"},
+            {"bs": "pričati", "de": "erzählen, plaudern"},
+            {"bs": "mnogo", "de": "viel"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A1/grammatik-geschlecht.html"
+        },
+        {
+          "id": "a1-feste-01",
+          "thema": "feste",
+          "frage": "Ko dolazi na tvoj rođendan?",
+          "frage_de": "Wer kommt zu deinem Geburtstag?",
+          "satzanfang": "Na moj rođendan …",
+          "beispiel": "Na moj rođendan dolaze nana, djed i moji prijatelji. Ja kuham, a onda jedemo zajedno.",
+          "beispiel_de": "Zu meinem Geburtstag kommen Oma, Opa und meine Freunde. Ich koche, und dann essen wir zusammen.",
+          "wortbank": [
+            {"bs": "rođendan", "de": "Geburtstag"},
+            {"bs": "sretan rođendan", "de": "alles Gute zum Geburtstag"},
+            {"bs": "dolaziti", "de": "kommen"},
+            {"bs": "porodica", "de": "Familie"},
+            {"bs": "prijatelj", "de": "Freund"},
+            {"bs": "kuhati", "de": "kochen"},
+            {"bs": "zajedno", "de": "zusammen"},
+            {"bs": "čestitati", "de": "gratulieren, (zum Fest) Glück wünschen"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A1/grammatik-praesens.html"
+        },
+        {
+          "id": "a1-wetter-04",
+          "thema": "wetter",
+          "frage": "Kakvo je ljeto kod tebe?",
+          "frage_de": "Wie ist der Sommer bei dir?",
+          "satzanfang": "Ljeto je …",
+          "beispiel": "Ljeto je toplo i sunčano. Kiša skoro ne pada.",
+          "beispiel_de": "Der Sommer ist warm und sonnig. Es regnet fast nie.",
+          "wortbank": [
+            {"bs": "ljeto", "de": "Sommer"},
+            {"bs": "toplo", "de": "warm"},
+            {"bs": "vruće", "de": "heiß"},
+            {"bs": "sunce", "de": "Sonne"},
+            {"bs": "sunčano", "de": "sonnig"},
+            {"bs": "sijati", "de": "scheinen (Sonne)"},
+            {"bs": "kiša", "de": "Regen"},
+            {"bs": "more", "de": "Meer"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A1/grammatik-biti.html"
+        },
+        {
+          "id": "a1-arbeit-02",
+          "thema": "arbeit",
+          "frage": "Kakav je tvoj radni dan?",
+          "frage_de": "Wie ist dein Werktag?",
+          "satzanfang": "Moj radni dan je …",
+          "beispiel": "Moj radni dan je dug. Ustajem rano i radim mnogo.",
+          "beispiel_de": "Mein Werktag ist lang. Ich stehe früh auf und arbeite viel.",
+          "wortbank": [
+            {"bs": "radni dan", "de": "Werktag"},
+            {"bs": "raditi", "de": "arbeiten, machen"},
+            {"bs": "dug", "de": "lang"},
+            {"bs": "kratak", "de": "kurz"},
+            {"bs": "težak", "de": "schwer"},
+            {"bs": "lak", "de": "leicht"},
+            {"bs": "mnogo", "de": "viel"},
+            {"bs": "malo", "de": "wenig"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A1/grammatik-praesens.html"
+        }
+      ]
+    },
+    "A2": {
+      "ziel_saetze": "3–4",
+      "checkliste": [
+        "Passt die Adjektivendung zum Nomen? (*posao je težak*, *kuća je mala*)",
+        "Nach *u* / *na*: wo? → Lokativ (*u školi*, *u Njemačkoj*), wohin? → Akkusativ (*idem u školu*). Aufpassen, ob *u* oder *na* (*na poslu*, *na fakultetu*).",
+        "Weibliche Wörter auf -a werden im Akkusativ Einzahl zu -u: als Objekt, nach *u* / *na* (wohin) und nach *za* (*pijem kahvu*, *idem u školu*, *za sestru*).",
+        "Folgt auf *volim* / *moram* / *želim* ein Verb: Infinitiv oder *da* + Präsens (*volim čitati* oder *volim da čitam*)."
+      ],
+      "fragen": [
+        {
+          "id": "a2-arbeit-01",
+          "thema": "arbeit",
+          "frage": "Gdje radiš?",
+          "frage_de": "Wo arbeitest du?",
+          "satzanfang": "Radim u …",
+          "beispiel": "Radim u bolnici. Posao je težak, ali zanimljiv.",
+          "beispiel_de": "Ich arbeite im Krankenhaus. Die Arbeit ist schwer, aber interessant.",
+          "wortbank": [
+            {"bs": "posao", "de": "Arbeit, Job"},
+            {"bs": "bolnica", "de": "Krankenhaus"},
+            {"bs": "kancelarija", "de": "Büro"},
+            {"bs": "firma", "de": "Firma"},
+            {"bs": "prodavnica", "de": "Geschäft, Laden"},
+            {"bs": "kolega", "de": "Kollege"},
+            {"bs": "težak", "de": "schwer"},
+            {"bs": "zanimljiv", "de": "interessant"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A2/grammatik-lokativ.html"
+        },
+        {
+          "id": "a2-freizeit-01",
+          "thema": "freizeit",
+          "frage": "Šta voliš raditi vikendom?",
+          "frage_de": "Was machst du am Wochenende gern?",
+          "satzanfang": "Vikendom volim …",
+          "beispiel": "Vikendom volim čitati i slušati muziku.",
+          "beispiel_de": "Am Wochenende lese ich gern und höre gern Musik.",
+          "wortbank": [
+            {"bs": "čitati", "de": "lesen"},
+            {"bs": "slušati", "de": "zuhören, hören"},
+            {"bs": "muzika", "de": "Musik"},
+            {"bs": "gledati", "de": "schauen"},
+            {"bs": "film", "de": "Film"},
+            {"bs": "igrati", "de": "spielen"},
+            {"bs": "fudbal", "de": "Fußball"},
+            {"bs": "družiti se", "de": "Zeit mit Freunden verbringen"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A2/grammatik-modalverben.html"
+        },
+        {
+          "id": "a2-plaene-01",
+          "thema": "plaene",
+          "frage": "Šta moraš uraditi ove sedmice?",
+          "frage_de": "Was musst du diese Woche erledigen?",
+          "satzanfang": "Ove sedmice moram …",
+          "beispiel": "Ove sedmice moram kupiti poklon za sestru.",
+          "beispiel_de": "Diese Woche muss ich ein Geschenk für meine Schwester kaufen.",
+          "wortbank": [
+            {"bs": "kupiti", "de": "kaufen"},
+            {"bs": "poklon", "de": "Geschenk"},
+            {"bs": "platiti", "de": "bezahlen"},
+            {"bs": "račun", "de": "Rechnung"},
+            {"bs": "nazvati", "de": "anrufen"},
+            {"bs": "pospremiti", "de": "aufräumen"},
+            {"bs": "naučiti", "de": "lernen"},
+            {"bs": "ispit", "de": "Prüfung"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A2/grammatik-modalverben.html"
+        },
+        {
+          "id": "a2-essen-01",
+          "thema": "essen",
+          "frage": "Koje bosansko jelo voliš?",
+          "frage_de": "Welches bosnische Gericht magst du?",
+          "satzanfang": "Volim …",
+          "beispiel": "Volim ćevape u somunu. Moja sestra više voli pitu.",
+          "beispiel_de": "Ich mag Ćevapi im Fladenbrot. Meine Schwester mag lieber Pita.",
+          "wortbank": [
+            {"bs": "ćevapi", "de": "Ćevapi (Hackfleischröllchen)"},
+            {"bs": "somun", "de": "Fladenbrot"},
+            {"bs": "pita", "de": "Pita"},
+            {"bs": "burek", "de": "Fleisch-Pita"},
+            {"bs": "sarma", "de": "Kohlrouladen"},
+            {"bs": "begova čorba", "de": "Bey-Suppe"},
+            {"bs": "kajmak", "de": "Rahmaufstrich"},
+            {"bs": "baklava", "de": "Baklava"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A2/grammatik-akkusativ.html"
+        },
+        {
+          "id": "a2-herkunft-01",
+          "thema": "herkunft",
+          "frage": "Gdje živi tvoja porodica?",
+          "frage_de": "Wo lebt deine Familie?",
+          "satzanfang": "Moja porodica živi u …",
+          "beispiel": "Moja porodica živi u Njemačkoj. Nana i djed žive u Bosni.",
+          "beispiel_de": "Meine Familie lebt in Deutschland. Oma und Opa leben in Bosnien.",
+          "wortbank": [
+            {"bs": "živjeti", "de": "leben, wohnen"},
+            {"bs": "roditelji", "de": "Eltern"},
+            {"bs": "Njemačka", "de": "Deutschland"},
+            {"bs": "Austrija", "de": "Österreich"},
+            {"bs": "Švicarska", "de": "Schweiz"},
+            {"bs": "Bosna i Hercegovina", "de": "Bosnien und Herzegowina"},
+            {"bs": "grad", "de": "Stadt"},
+            {"bs": "selo", "de": "Dorf"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A2/grammatik-lokativ.html"
+        },
+        {
+          "id": "a2-tagesablauf-01",
+          "thema": "tagesablauf",
+          "frage": "Kako ideš na posao ili u školu?",
+          "frage_de": "Wie kommst du zur Arbeit oder zur Schule?",
+          "satzanfang": "Na posao … / U školu …",
+          "beispiel": "Na posao vozim auto. Ujutro je na cesti velika gužva.",
+          "beispiel_de": "Zur Arbeit fahre ich mit dem Auto. Morgens ist auf der Straße viel Stau.",
+          "wortbank": [
+            {"bs": "voziti", "de": "fahren"},
+            {"bs": "auto", "de": "Auto"},
+            {"bs": "autobus", "de": "Bus"},
+            {"bs": "tramvaj", "de": "Straßenbahn"},
+            {"bs": "voz", "de": "Zug"},
+            {"bs": "bicikl", "de": "Fahrrad"},
+            {"bs": "gužva", "de": "Stau, Gedränge"},
+            {"bs": "daleko", "de": "weit weg"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A2/grammatik-akkusativ.html"
+        },
+        {
+          "id": "a2-familie-01",
+          "thema": "familie",
+          "frage": "Ko je u tvojoj porodici?",
+          "frage_de": "Wer gehört zu deiner Familie?",
+          "satzanfang": "U mojoj porodici smo …",
+          "beispiel": "U mojoj porodici smo mama, babo, brat i ja. Moj brat je visok i jako pametan.",
+          "beispiel_de": "In meiner Familie sind wir Mama, Papa, mein Bruder und ich. Mein Bruder ist groß und sehr klug.",
+          "wortbank": [
+            {"bs": "mama", "de": "Mama"},
+            {"bs": "babo", "de": "Papa (bosn.)"},
+            {"bs": "tata", "de": "Papa"},
+            {"bs": "brat", "de": "Bruder"},
+            {"bs": "sestra", "de": "Schwester"},
+            {"bs": "visok", "de": "groß (Person)"},
+            {"bs": "pametan", "de": "klug"},
+            {"bs": "vrijedan", "de": "fleißig"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A2/grammatik-adjektive.html"
+        },
+        {
+          "id": "a2-wohnen-01",
+          "thema": "wohnen",
+          "frage": "Šta ima u tvojoj sobi?",
+          "frage_de": "Was gibt es in deinem Zimmer?",
+          "satzanfang": "U mojoj sobi …",
+          "beispiel": "U mojoj sobi imam veliki krevet i novi ormar. Na zidu je velika mapa.",
+          "beispiel_de": "In meinem Zimmer habe ich ein großes Bett und einen neuen Schrank. An der Wand hängt eine große Landkarte.",
+          "wortbank": [
+            {"bs": "krevet", "de": "Bett"},
+            {"bs": "ormar", "de": "Schrank"},
+            {"bs": "polica", "de": "Regal"},
+            {"bs": "lampa", "de": "Lampe"},
+            {"bs": "tepih", "de": "Teppich"},
+            {"bs": "ogledalo", "de": "Spiegel"},
+            {"bs": "prozor", "de": "Fenster"},
+            {"bs": "zid", "de": "Wand"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A2/grammatik-lokativ.html"
+        },
+        {
+          "id": "a2-befinden-01",
+          "thema": "befinden",
+          "frage": "Kako se osjećaš danas?",
+          "frage_de": "Wie fühlst du dich heute?",
+          "satzanfang": "Danas se osjećam … / Danas sam …",
+          "beispiel": "Danas se osjećam dobro. Sunce sija, a ja ne idem na posao.",
+          "beispiel_de": "Heute fühle ich mich gut. Die Sonne scheint, und ich gehe nicht zur Arbeit.",
+          "wortbank": [
+            {"bs": "osjećati se", "de": "sich fühlen"},
+            {"bs": "dobro", "de": "gut"},
+            {"bs": "loše", "de": "schlecht"},
+            {"bs": "sretan", "de": "glücklich"},
+            {"bs": "tužan", "de": "traurig"},
+            {"bs": "nervozan", "de": "nervös"},
+            {"bs": "miran", "de": "ruhig"},
+            {"bs": "zadovoljan", "de": "zufrieden"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A2/grammatik-satzbau.html"
+        },
+        {
+          "id": "a2-arbeit-02",
+          "thema": "arbeit",
+          "frage": "Gdje ideš u školu?",
+          "frage_de": "Wo gehst du zur Schule?",
+          "satzanfang": "Idem u školu u …",
+          "beispiel": "Idem u školu u Beču. Škola je velika, a moj razred je mali.",
+          "beispiel_de": "Ich gehe in Wien zur Schule. Die Schule ist groß, und meine Klasse ist klein.",
+          "wortbank": [
+            {"bs": "škola", "de": "Schule"},
+            {"bs": "razred", "de": "Klasse"},
+            {"bs": "učenik", "de": "Schüler"},
+            {"bs": "učenica", "de": "Schülerin"},
+            {"bs": "nastavnik", "de": "Lehrer"},
+            {"bs": "učitelj", "de": "Lehrer (Grundschule)"},
+            {"bs": "učionica", "de": "Klassenzimmer"},
+            {"bs": "predmet", "de": "Schulfach"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A2/grammatik-lokativ.html"
+        },
+        {
+          "id": "a2-wetter-01",
+          "thema": "wetter",
+          "frage": "Šta radiš kada pada kiša?",
+          "frage_de": "Was machst du, wenn es regnet?",
+          "satzanfang": "Kada pada kiša, …",
+          "beispiel": "Kada pada kiša, volim čitati knjigu i piti čaj. Ne volim biti {mokar|mokra}.",
+          "beispiel_de": "Wenn es regnet, lese ich gern ein Buch und trinke Tee. Ich bin nicht gern nass.",
+          "wortbank": [
+            {"bs": "kiša", "de": "Regen"},
+            {"bs": "padati", "de": "fallen (Regen, Schnee)"},
+            {"bs": "mokar", "de": "nass"},
+            {"bs": "jakna", "de": "Jacke"},
+            {"bs": "čitati", "de": "lesen"},
+            {"bs": "knjiga", "de": "Buch"},
+            {"bs": "gledati", "de": "schauen"},
+            {"bs": "film", "de": "Film"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A2/grammatik-modalverben.html"
+        },
+        {
+          "id": "a2-essen-02",
+          "thema": "essen",
+          "frage": "Šta voliš kuhati?",
+          "frage_de": "Was kochst du gern?",
+          "satzanfang": "Volim kuhati …",
+          "beispiel": "Volim kuhati čorbu. Za čorbu kupujem meso, mrkvu i krompir.",
+          "beispiel_de": "Ich koche gern Eintopf. Für den Eintopf kaufe ich Fleisch, Karotten und Kartoffeln.",
+          "wortbank": [
+            {"bs": "kuhati", "de": "kochen"},
+            {"bs": "peći", "de": "backen, braten"},
+            {"bs": "čorba", "de": "dicke Suppe, Eintopf"},
+            {"bs": "meso", "de": "Fleisch"},
+            {"bs": "povrće", "de": "Gemüse"},
+            {"bs": "krompir", "de": "Kartoffel"},
+            {"bs": "mrkva", "de": "Karotte"},
+            {"bs": "luk", "de": "Zwiebel"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A2/grammatik-akkusativ.html"
+        },
+        {
+          "id": "a2-freizeit-02",
+          "thema": "freizeit",
+          "frage": "Koji sport voliš?",
+          "frage_de": "Welchen Sport magst du?",
+          "satzanfang": "Volim …",
+          "beispiel": "Volim fudbal i plivanje. Fudbal igram u parku.",
+          "beispiel_de": "Ich mag Fußball und Schwimmen. Fußball spiele ich im Park.",
+          "wortbank": [
+            {"bs": "sport", "de": "Sport"},
+            {"bs": "fudbal", "de": "Fußball"},
+            {"bs": "košarka", "de": "Basketball"},
+            {"bs": "tenis", "de": "Tennis"},
+            {"bs": "plivanje", "de": "Schwimmen"},
+            {"bs": "trčanje", "de": "Laufen"},
+            {"bs": "igrati", "de": "spielen"},
+            {"bs": "trenirati", "de": "trainieren"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A2/grammatik-akkusativ.html"
+        },
+        {
+          "id": "a2-herkunft-02",
+          "thema": "herkunft",
+          "frage": "Koji grad u Bosni i Hercegovini ti se sviđa?",
+          "frage_de": "Welche Stadt in Bosnien und Herzegowina gefällt dir?",
+          "satzanfang": "Sviđa mi se …",
+          "beispiel": "Sviđa mi se Mostar. Stari most je jako lijep, a rijeka je zelena.",
+          "beispiel_de": "Mir gefällt Mostar. Die Alte Brücke ist sehr schön, und der Fluss ist grün.",
+          "wortbank": [
+            {"bs": "grad", "de": "Stadt"},
+            {"bs": "selo", "de": "Dorf"},
+            {"bs": "rijeka", "de": "Fluss"},
+            {"bs": "planina", "de": "Berg"},
+            {"bs": "most", "de": "Brücke"},
+            {"bs": "star", "de": "alt"},
+            {"bs": "lijep", "de": "schön"},
+            {"bs": "poznat", "de": "bekannt"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A2/grammatik-personalpronomen.html"
+        },
+        {
+          "id": "a2-feste-01",
+          "thema": "feste",
+          "frage": "Kako slaviš rođendan?",
+          "frage_de": "Wie feierst du Geburtstag?",
+          "satzanfang": "Rođendan slavim …",
+          "beispiel": "Rođendan slavim kod kuće. Prijatelji dolaze, jedemo tortu i pjevamo.",
+          "beispiel_de": "Ich feiere Geburtstag zu Hause. Freunde kommen, wir essen Torte und singen.",
+          "wortbank": [
+            {"bs": "rođendan", "de": "Geburtstag"},
+            {"bs": "slaviti", "de": "feiern"},
+            {"bs": "slavlje", "de": "Feier"},
+            {"bs": "poklon", "de": "Geschenk"},
+            {"bs": "gost", "de": "Gast"},
+            {"bs": "čestitati", "de": "gratulieren, (zum Fest) Glück wünschen"},
+            {"bs": "pjevati", "de": "singen"},
+            {"bs": "plesati", "de": "tanzen"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A2/grammatik-akkusativ.html"
+        },
+        {
+          "id": "a2-tagesablauf-02",
+          "thema": "tagesablauf",
+          "frage": "Šta radiš uveče?",
+          "frage_de": "Was machst du abends?",
+          "satzanfang": "Uveče …",
+          "beispiel": "Uveče obično kuham večeru i gledam televiziju. U deset sati idem spavati.",
+          "beispiel_de": "Abends koche ich normalerweise das Abendessen und sehe fern. Um zehn Uhr gehe ich schlafen.",
+          "wortbank": [
+            {"bs": "uveče", "de": "abends"},
+            {"bs": "obično", "de": "normalerweise"},
+            {"bs": "večera", "de": "Abendessen"},
+            {"bs": "večerati", "de": "zu Abend essen"},
+            {"bs": "gledati", "de": "schauen"},
+            {"bs": "televizija", "de": "Fernsehen"},
+            {"bs": "tuširati se", "de": "duschen"},
+            {"bs": "leći", "de": "sich hinlegen"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A2/grammatik-akkusativ.html"
+        },
+        {
+          "id": "a2-plaene-02",
+          "thema": "plaene",
+          "frage": "Šta želiš naučiti?",
+          "frage_de": "Was möchtest du lernen?",
+          "satzanfang": "Želim naučiti …",
+          "beispiel": "Želim dobro naučiti bosanski. Zato pišem dnevnik na bosanskom.",
+          "beispiel_de": "Ich möchte gut Bosnisch lernen. Deshalb schreibe ich Tagebuch auf Bosnisch.",
+          "wortbank": [
+            {"bs": "naučiti", "de": "lernen"},
+            {"bs": "učiti", "de": "lernen"},
+            {"bs": "bosanski", "de": "Bosnisch"},
+            {"bs": "svirati", "de": "(ein Instrument) spielen"},
+            {"bs": "gitara", "de": "Gitarre"},
+            {"bs": "klavir", "de": "Klavier"},
+            {"bs": "plivati", "de": "schwimmen"},
+            {"bs": "voziti", "de": "fahren"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A2/grammatik-modalverben.html"
+        },
+        {
+          "id": "a2-familie-02",
+          "thema": "familie",
+          "frage": "Šta tvoja porodica radi zajedno?",
+          "frage_de": "Was macht deine Familie zusammen?",
+          "satzanfang": "Zajedno …",
+          "beispiel": "Za vikend imamo porodični ručak. Onda zajedno idemo u park.",
+          "beispiel_de": "Am Wochenende haben wir ein Familienmittagessen. Dann gehen wir zusammen in den Park.",
+          "wortbank": [
+            {"bs": "zajedno", "de": "zusammen"},
+            {"bs": "porodični ručak", "de": "Familienmittagessen"},
+            {"bs": "posjećivati", "de": "besuchen"},
+            {"bs": "rodbina", "de": "Verwandtschaft"},
+            {"bs": "park", "de": "Park"},
+            {"bs": "razgovarati", "de": "sich unterhalten"},
+            {"bs": "igrati", "de": "spielen"},
+            {"bs": "kuhati", "de": "kochen"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A2/grammatik-akkusativ.html"
+        },
+        {
+          "id": "a2-wohnen-02",
+          "thema": "wohnen",
+          "frage": "Šta ima u tvom gradu?",
+          "frage_de": "Was gibt es in deiner Stadt?",
+          "satzanfang": "U mom gradu …",
+          "beispiel": "U mom gradu je veliki park. Tamo idem kada je lijepo vrijeme.",
+          "beispiel_de": "In meiner Stadt gibt es einen großen Park. Dorthin gehe ich, wenn schönes Wetter ist.",
+          "wortbank": [
+            {"bs": "park", "de": "Park"},
+            {"bs": "trg", "de": "Platz"},
+            {"bs": "ulica", "de": "Straße"},
+            {"bs": "kino", "de": "Kino"},
+            {"bs": "biblioteka", "de": "Bibliothek"},
+            {"bs": "pekara", "de": "Bäckerei"},
+            {"bs": "kafić", "de": "Café"},
+            {"bs": "prodavnica", "de": "Geschäft, Laden"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A2/grammatik-lokativ.html"
+        },
+        {
+          "id": "a2-arbeit-03",
+          "thema": "arbeit",
+          "frage": "Šta voliš u školi ili na poslu?",
+          "frage_de": "Was magst du in der Schule oder bei der Arbeit?",
+          "satzanfang": "U školi volim … / Na poslu volim …",
+          "beispiel": "U školi volim historiju. Moj nastavnik jako dobro objašnjava.",
+          "beispiel_de": "In der Schule mag ich Geschichte. Mein Lehrer erklärt sehr gut.",
+          "wortbank": [
+            {"bs": "predmet", "de": "Schulfach"},
+            {"bs": "historija", "de": "Geschichte"},
+            {"bs": "nastavnik", "de": "Lehrer"},
+            {"bs": "objašnjavati", "de": "erklären"},
+            {"bs": "kolega", "de": "Kollege"},
+            {"bs": "koleginica", "de": "Kollegin"},
+            {"bs": "šef", "de": "Chef"},
+            {"bs": "zanimljiv", "de": "interessant"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A2/grammatik-lokativ.html"
+        },
+        {
+          "id": "a2-essen-03",
+          "thema": "essen",
+          "frage": "Gdje voliš jesti?",
+          "frage_de": "Wo isst du gern?",
+          "satzanfang": "Volim jesti …",
+          "beispiel": "Volim jesti u buregdžinici. Tamo je burek vruć i jako ukusan.",
+          "beispiel_de": "Ich esse gern im Pita-Imbiss. Dort ist der Burek heiß und sehr lecker.",
+          "wortbank": [
+            {"bs": "restoran", "de": "Restaurant"},
+            {"bs": "kafić", "de": "Café"},
+            {"bs": "buregdžinica", "de": "Pita-Imbiss"},
+            {"bs": "kuhinja", "de": "Küche"},
+            {"bs": "jelovnik", "de": "Speisekarte"},
+            {"bs": "ukusan", "de": "lecker"},
+            {"bs": "jeftin", "de": "billig"},
+            {"bs": "skup", "de": "teuer"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A2/grammatik-lokativ.html"
+        },
+        {
+          "id": "a2-befinden-02",
+          "thema": "befinden",
+          "frage": "Šta radiš kada si {umoran|umorna}?",
+          "frage_de": "Was machst du, wenn du müde bist?",
+          "satzanfang": "Kada sam {umoran|umorna}, …",
+          "beispiel": "Kada sam {umoran|umorna}, pijem kahvu ili malo spavam. Ponekad slušam laganu muziku.",
+          "beispiel_de": "Wenn ich müde bin, trinke ich Kaffee oder schlafe ein bisschen. Manchmal höre ich sanfte Musik.",
+          "wortbank": [
+            {"bs": "umoran", "de": "müde"},
+            {"bs": "odmarati se", "de": "sich ausruhen"},
+            {"bs": "opustiti se", "de": "sich entspannen"},
+            {"bs": "spavati", "de": "schlafen"},
+            {"bs": "leći", "de": "sich hinlegen"},
+            {"bs": "kahva", "de": "Kaffee"},
+            {"bs": "muzika", "de": "Musik"},
+            {"bs": "miran", "de": "ruhig"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A2/grammatik-adjektive.html"
+        },
+        {
+          "id": "a2-herkunft-03",
+          "thema": "herkunft",
+          "frage": "Kada ideš u Bosnu i šta tamo radiš?",
+          "frage_de": "Wann fährst du nach Bosnien, und was machst du dort?",
+          "satzanfang": "U Bosnu idem …",
+          "beispiel": "Ljeti idemo u Bosnu. Tamo posjećujemo rodbinu i dugo pijemo kahvu.",
+          "beispiel_de": "Im Sommer fahren wir nach Bosnien. Dort besuchen wir die Verwandtschaft und trinken lange Kaffee.",
+          "wortbank": [
+            {"bs": "ljeto", "de": "Sommer"},
+            {"bs": "putovati", "de": "reisen"},
+            {"bs": "posjećivati", "de": "besuchen"},
+            {"bs": "posjeta", "de": "Besuch"},
+            {"bs": "rodbina", "de": "Verwandtschaft"},
+            {"bs": "nana", "de": "Oma"},
+            {"bs": "djed", "de": "Opa"},
+            {"bs": "more", "de": "Meer"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A2/grammatik-akkusativ.html"
+        },
+        {
+          "id": "a2-freizeit-03",
+          "thema": "freizeit",
+          "frage": "Koju muziku slušaš?",
+          "frage_de": "Welche Musik hörst du?",
+          "satzanfang": "Slušam …",
+          "beispiel": "Slušam bosansku i njemačku muziku. Volim stare bosanske pjesme.",
+          "beispiel_de": "Ich höre bosnische und deutsche Musik. Ich mag alte bosnische Lieder.",
+          "wortbank": [
+            {"bs": "muzika", "de": "Musik"},
+            {"bs": "pjesma", "de": "Lied"},
+            {"bs": "slušati", "de": "zuhören, hören"},
+            {"bs": "pjevati", "de": "singen"},
+            {"bs": "plesati", "de": "tanzen"},
+            {"bs": "radio", "de": "Radio"},
+            {"bs": "star", "de": "alt"},
+            {"bs": "nov", "de": "neu"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A2/grammatik-adjektive.html"
+        },
+        {
+          "id": "a2-wetter-02",
+          "thema": "wetter",
+          "frage": "Kakva je jesen u tvom gradu?",
+          "frage_de": "Wie ist der Herbst in deiner Stadt?",
+          "satzanfang": "U jesen …",
+          "beispiel": "U jesen često pada kiša, a dani su kratki. Šuma je žuta i crvena.",
+          "beispiel_de": "Im Herbst regnet es oft, und die Tage sind kurz. Der Wald ist gelb und rot.",
+          "wortbank": [
+            {"bs": "jesen", "de": "Herbst"},
+            {"bs": "kiša", "de": "Regen"},
+            {"bs": "vjetar", "de": "Wind"},
+            {"bs": "magla", "de": "Nebel"},
+            {"bs": "oblačno", "de": "bewölkt"},
+            {"bs": "hladno", "de": "kalt"},
+            {"bs": "kratak", "de": "kurz"},
+            {"bs": "šuma", "de": "Wald"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A2/grammatik-adjektive.html"
+        },
+        {
+          "id": "a2-familie-03",
+          "thema": "familie",
+          "frage": "Ko u tvojoj porodici radi kućne poslove?",
+          "frage_de": "Wer macht in deiner Familie die Hausarbeit?",
+          "satzanfang": "Kod kuće …",
+          "beispiel": "Mama kuha, babo pere suđe, a ja pospremam sobu.",
+          "beispiel_de": "Mama kocht, Papa spült das Geschirr, und ich räume das Zimmer auf.",
+          "wortbank": [
+            {"bs": "kućni poslovi", "de": "Hausarbeit"},
+            {"bs": "kuhati", "de": "kochen"},
+            {"bs": "prati suđe", "de": "Geschirr spülen"},
+            {"bs": "prati veš", "de": "Wäsche waschen"},
+            {"bs": "pospremati", "de": "aufräumen"},
+            {"bs": "peglati", "de": "bügeln"},
+            {"bs": "čistiti", "de": "putzen"},
+            {"bs": "kupovati", "de": "kaufen, einkaufen"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A2/grammatik-akkusativ.html"
+        },
+        {
+          "id": "a2-plaene-03",
+          "thema": "plaene",
+          "frage": "Kuda želiš putovati?",
+          "frage_de": "Wohin möchtest du reisen?",
+          "satzanfang": "Želim putovati u …",
+          "beispiel": "Želim putovati u Italiju. Tamo želim vidjeti more i stare gradove.",
+          "beispiel_de": "Ich möchte nach Italien reisen. Dort möchte ich das Meer und alte Städte sehen.",
+          "wortbank": [
+            {"bs": "putovati", "de": "reisen"},
+            {"bs": "vidjeti", "de": "sehen"},
+            {"bs": "avion", "de": "Flugzeug"},
+            {"bs": "kofer", "de": "Koffer"},
+            {"bs": "more", "de": "Meer"},
+            {"bs": "planina", "de": "Berg"},
+            {"bs": "Italija", "de": "Italien"},
+            {"bs": "Turska", "de": "Türkei"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A2/grammatik-modalverben.html"
+        },
+        {
+          "id": "a2-wohnen-03",
+          "thema": "wohnen",
+          "frage": "Šta vidiš kroz prozor?",
+          "frage_de": "Was siehst du aus deinem Fenster?",
+          "satzanfang": "Kroz prozor vidim …",
+          "beispiel": "Kroz prozor vidim ulicu, park i plavo nebo.",
+          "beispiel_de": "Aus dem Fenster sehe ich die Straße, einen Park und den blauen Himmel.",
+          "wortbank": [
+            {"bs": "prozor", "de": "Fenster"},
+            {"bs": "vidjeti", "de": "sehen"},
+            {"bs": "ulica", "de": "Straße"},
+            {"bs": "zgrada", "de": "Gebäude"},
+            {"bs": "park", "de": "Park"},
+            {"bs": "nebo", "de": "Himmel"},
+            {"bs": "planina", "de": "Berg"},
+            {"bs": "auto", "de": "Auto"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A2/grammatik-akkusativ.html"
+        },
+        {
+          "id": "a2-feste-02",
+          "thema": "feste",
+          "frage": "Koje praznike slaviš?",
+          "frage_de": "Welche Feiertage feierst du?",
+          "satzanfang": "Slavim … / Slavimo …",
+          "beispiel": "Slavimo Bajram i Novu godinu. Naše komšije slave Božić, pa im čestitamo.",
+          "beispiel_de": "Wir feiern Bajram und Neujahr. Unsere Nachbarn feiern Weihnachten, also wünschen wir ihnen frohe Weihnachten.",
+          "wortbank": [
+            {"bs": "praznik", "de": "Feiertag"},
+            {"bs": "bajram", "de": "Bajram (islamisches Fest)"},
+            {"bs": "Božić", "de": "Weihnachten"},
+            {"bs": "Nova godina", "de": "Neujahr"},
+            {"bs": "slaviti", "de": "feiern"},
+            {"bs": "čestitati", "de": "gratulieren, (zum Fest) Glück wünschen"},
+            {"bs": "komšija", "de": "Nachbar"},
+            {"bs": "poklon", "de": "Geschenk"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A2/grammatik-akkusativ.html"
+        },
+        {
+          "id": "a2-tagesablauf-03",
+          "thema": "tagesablauf",
+          "frage": "Kako izgleda tvoje jutro?",
+          "frage_de": "Wie sieht dein Morgen aus?",
+          "satzanfang": "Ujutro …",
+          "beispiel": "Ujutro se budim u šest sati. Onda se tuširam i brzo doručkujem.",
+          "beispiel_de": "Morgens wache ich um sechs Uhr auf. Dann dusche ich und frühstücke schnell.",
+          "wortbank": [
+            {"bs": "ujutro", "de": "morgens"},
+            {"bs": "buditi se", "de": "aufwachen"},
+            {"bs": "tuširati se", "de": "duschen"},
+            {"bs": "oblačiti se", "de": "sich anziehen"},
+            {"bs": "prati zube", "de": "Zähne putzen"},
+            {"bs": "doručkovati", "de": "frühstücken"},
+            {"bs": "žuriti se", "de": "sich beeilen"},
+            {"bs": "rano", "de": "früh"}
+          ],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_A2/grammatik-satzbau.html"
+        }
+      ]
+    }
+  }
+}

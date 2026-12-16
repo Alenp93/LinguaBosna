@@ -446,6 +446,52 @@
   cursor: default;
 }
 
+/* Sichtbarer Fokusring für Tastaturbedienung (Usability-Checkliste) */
+.fortschritt-btn:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+/* Statuszeile wird nach dem Löschen nur per Skript fokussiert → kein Ring */
+.fortschritt-status:focus { outline: none; }
+
+/* ── Kasten „Lern-Tagebuch löschen" (Abschnitt 12) ──
+   Gleiche Optik wie „Lernfortschritt löschen", dazu die zweistufige
+   Rückfrage: rote „Ja"-Schaltfläche (Weiß auf #b03030: 6,7:1) und ein
+   heller „Abbrechen"-Knopf. */
+.tagebuch-vorher {
+  font-size: 0.88rem;
+  color: #555;
+  margin-bottom: 14px !important;
+}
+.tagebuch-vorher a { color: var(--primary); font-weight: 600; }
+.tagebuch-frage p {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: #b03030;
+  margin-bottom: 12px !important;
+}
+.tagebuch-frage-knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.fortschritt-btn.fortschritt-btn-gefahr {
+  background: #b03030;
+  border-color: #b03030;
+}
+.fortschritt-btn.fortschritt-btn-gefahr:hover:not(:disabled) {
+  background: #8c2424;
+  border-color: #8c2424;
+  color: #fff;
+}
+.fortschritt-btn.fortschritt-btn-hell {
+  background: #fff;
+  color: var(--primary);
+}
+@media (max-width: 480px) {
+  .tagebuch-frage-knoepfe .fortschritt-btn { flex: 1 1 100%; justify-content: center; }
+}
+
 /* Datums-Zeile am Seitenanfang */
 .last-updated {
   font-size: 0.85rem;

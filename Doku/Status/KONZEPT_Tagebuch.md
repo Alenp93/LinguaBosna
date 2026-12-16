@@ -1,6 +1,9 @@
 # KONZEPT: Lern-Tagebuch („Moj dnevnik")
 
-> Stand: 2026-12-14 · Status: **Konzept, noch nichts gebaut**
+> Stand: 2026-12-16 · Status: **Version 1 gebaut** (Sessions 1–4: Leitfragen A1/A2,
+> „Heute", „Meine Einträge" mit Teilen, Sichern/Wiederherstellen, Datenschutz-Abschnitt 12,
+> Karte in der Lernen-Übersicht). Nächster Schritt laut Abschnitt 10: B1-Leitfragen.
+> Regeln für Änderungen: `Doku/Workflows/WORKFLOW_Lernen.md`, Abschnitt 5.
 > Grundlage: `Doku/Workflows/WORKFLOW_Lernen.md`, `Code/LB_fortschritt.js`,
 > `Code/4_Lernen/lernen-uebersicht.html`, `lernen-satzbau.html`,
 > `lernen-aspektpaare-frei.html` (Sonderzeichenleiste),
@@ -758,7 +761,8 @@ Das ist eine Bauvorgabe für Session 2.
 2. ~~Checklisten-Texte und Bitte-Satz~~ – in Session 1 geprüft, alle 17 Hinweise am
    16.12.2026 übernommen (u. a. Bitte in ti- und Vi-Fassung, siehe 2.1; *Bajram* als
    Feiertagsname groß).
-3. **Icon** der Karte (`fa-book-open` oder `fa-pen-nib`): Geschmackssache, in Session 4.
+3. ~~**Icon** der Karte (`fa-book-open` oder `fa-pen-nib`)~~ – in Session 4 `fa-book-open`
+   (aufgeschlagenes Heft; `fa-pen-nib` wirkt eher nach Grafik/Design).
 4. **GoatCounter und Adressen mit `?q=`:** Unabhängig vom Tagebuch klären, ob
    GoatCounter bei der Wörterbuch-Seite die Suchparameter mitzählt. Wenn ja, landen
    Suchwörter in der Statistik. Das Tagebuch selbst ist davon nicht betroffen (7.3), der

@@ -15,14 +15,19 @@
        Sonderzeichen, Checkliste). Die Seite bewertet nichts.
 
        Quelle der Wahrheit: Doku/Status/KONZEPT_Tagebuch.md.
-       Stand: Session 3 von 4.
+       Stand: Version 1 (Session 4 von 4).
        • Session 2: Ansicht „Heute" (schreiben, Hilfen, Autosicherung).
        • Session 3: Leseansicht nach „Fertig für heute", Ansicht
          „Meine Einträge" (Zähler, Kalender, Liste in 30er-Blöcken,
          Bearbeiten, Löschen mit 10 s „Rückgängig"), „Zur Korrektur
          teilen", „Korrigierte Fassung", Abgleich mit einem zweiten Tab
          über das storage-Ereignis.
-       • Session 4 (folgt): Sichern/Wiederherstellen als Datei.
+       • Session 4: Bereich „Sichern & Wiederherstellen" unter „Meine
+         Einträge" (Sicherungsdatei herunterladen, aus Datei
+         zusammenführen, ganzes Tagebuch löschen), sanfte Erinnerung
+         ans Sichern unter „Heute", Hinweis im In-App-Browser von
+         Instagram/Facebook, statischer Block „So funktioniert's" mit
+         „Gut zu wissen" (privater Modus, Safari-Regel, geteiltes Gerät).
 
        Bausteine:
        • Speicher: /Code/LB_tagebuch.js (window.LBTagebuch), eigener
@@ -44,7 +49,8 @@
          über innerHTML. Das gilt für ALLE Texte auf dieser Seite, auch
          die aus der JSON.
 
-       Bis Session 4 ist die Seite unverlinkt und noindex.
+       Seit Session 4 freigeschaltet: Karte in lernen-uebersicht.html
+       (an zweiter Stelle), indexiert, in sitemap.xml.
        ====================================================== -->
 
   <!-- Globales Design + seiteneigenes CSS -->
@@ -58,8 +64,9 @@
 
   <!-- SEO -->
   <title>LinguaBosna – Lern-Tagebuch</title>
-  <!-- noindex bis zur Freischaltung in Session 4 (Konzept 10) -->
-  <meta name="robots" content="noindex, follow">
+  <!-- Seit Session 4 indexiert und in der Sitemap (Konzept 9): Den festen
+       Inhalt für Suchmaschinen liefert der Block „So funktioniert's" unten;
+       die persönlichen Einträge entstehen erst im Browser. -->
   <link rel="canonical" href="https://linguabosna.com/Code/4_Lernen/lernen-tagebuch.html">
   <meta name="description" content="Bosnisch schreiben üben: Jeden Tag eine Frage und ein paar eigene Sätze, mit Satzanfang, Wortbank und Sonderzeichen. Dein Tagebuch bleibt auf deinem Gerät.">
 
@@ -167,6 +174,26 @@
       </a>
     </div>
 
+    <!-- ── Hinweis im In-App-Browser (Konzept 6.1) ──────
+         Wer den Link in Instagram oder Facebook antippt, landet im
+         eingebauten Browser der App. Der hat einen EIGENEN Speicher:
+         Das Tagebuch taucht später in Safari/Chrome nicht auf und kann
+         mit einem App-Update verschwinden. Erkannt wird das am
+         User-Agent (Abschnitt 19 im Skript); sonst bleibt der Kasten
+         unsichtbar. Er lässt sich bewusst nicht wegklicken. -->
+    <div class="tb-app-hinweis hidden" id="appHinweis" role="note" aria-labelledby="appHinweisTitel">
+      <p class="tb-app-hinweis-titel" id="appHinweisTitel"></p>
+      <p>Hier speichert nur die App selbst. In Safari oder Chrome findest du deine Einträge
+         später nicht, und mit einem App-Update können sie verschwinden.</p>
+      <p>Öffne das Tagebuch besser in deinem normalen Browser: Tippe oben rechts auf
+         <span aria-hidden="true">⋯</span><span class="lb-sr-only">die drei Punkte</span>
+         und wähle „Im Browser öffnen“ (je nach App auch „In externem Browser öffnen“).</p>
+      <button type="button" class="btn-outline btn-klein" id="appHinweisKopieren">
+        <i class="fa-regular fa-copy" aria-hidden="true"></i> Adresse kopieren
+      </button>
+      <p class="tb-kopieren-rueck" id="appHinweisRueck" role="status"></p>
+    </div>
+
     <!-- ── Zwei Reiter ─────────────────────────────────
          Wechseln NUR auf der Seite selbst (kein #, kein ?), siehe
          Konzept 7.3. Tastatur: Pfeil links/rechts zwischen den Reitern
@@ -216,6 +243,8 @@
           <p class="tb-wahl-erklaerung">
             <i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>
             Dein Tagebuch bleibt nur auf diesem Gerät. Sichere es ab und zu als Datei.
+            Schon ein Tagebuch auf einem anderen Gerät? Unter „Meine Einträge“ holst du
+            es aus deiner Sicherungsdatei hierher.
           </p>
         </div>
 
@@ -390,7 +419,23 @@
         </details>
 
         <!-- Zähler (keine Serie, Konzept 8) -->
-        <p class="tb-zaehler hidden" id="tbZaehler"></p>
+        <p class="tb-zaehler hidden" id="tbZaehler" tabindex="-1"></p>
+
+        <!-- Sanfte Erinnerung ans Sichern (Konzept 6.3): erscheint nur, wenn
+             die letzte Sicherung mehr als 14 Tage her ist UND seitdem
+             mindestens 5 Einträge neu oder geändert sind. Kein Pop-up,
+             keine Sperre; „Später" schweigt 7 Tage. Füllt Abschnitt 18. -->
+        <div class="tb-erinnerung hidden" id="tbErinnerung">
+          <p class="tb-erinnerung-text" id="erinnerungZeile">
+            <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>
+            <span id="erinnerungText"></span>
+          </p>
+          <div class="tb-erinnerung-knoepfe" id="erinnerungKnoepfe">
+            <button type="button" class="btn-primary btn-klein" id="erinnerungSichern">Jetzt sichern</button>
+            <button type="button" class="btn-outline btn-klein" id="erinnerungSpaeter">Später</button>
+          </div>
+          <p class="tb-sichern-rueck" id="erinnerungRueck" role="status" tabindex="-1"></p>
+        </div>
       </div>
     </section>
 
@@ -461,6 +506,133 @@
           </div>
         </section>
       </div>
+
+      <!-- =====================================================
+           SICHERN & WIEDERHERSTELLEN (Session 4, Konzept 6.3)
+           Steht IMMER unter „Meine Einträge", auch ohne Einträge — gerade
+           auf einem neuen Gerät braucht man „Aus Datei wiederherstellen".
+           • „Tagebuch sichern": lädt eine Datei herunter (Blob, kein Server).
+           • „Aus Datei wiederherstellen": Die Datei wird NUR im Browser
+             gelesen (FileReader) und mit dem Bestand zusammengeführt.
+             Vorhandene Tage werden nie überschrieben.
+           • „Ganzes Tagebuch löschen": zweistufig im Button wie beim
+             Einzel-Löschen (kein confirm(), siehe Abschnitt 15).
+           Füllt Abschnitt 17 im Skript.
+           ===================================================== -->
+      <section class="tb-sichern" id="tbSichern" aria-labelledby="sichernTitel">
+        <h2 id="sichernTitel">Sichern &amp; Wiederherstellen</h2>
+        <p class="tb-sichern-info">
+          <i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>
+          Dein Tagebuch liegt nur auf diesem Gerät, in diesem Browser. Sichere es ab und zu als
+          Datei – damit holst du es auch auf ein neues Handy oder in einen anderen Browser.
+        </p>
+        <p class="tb-sichern-status" id="sichernStatus"></p>
+
+        <div class="tb-sichern-knoepfe">
+          <button type="button" class="btn-primary" id="exportBtn">
+            <i class="fa-solid fa-download" aria-hidden="true"></i> Tagebuch sichern
+          </button>
+          <button type="button" class="btn-outline" id="importBtn" aria-describedby="importErklaerung">
+            <i class="fa-solid fa-folder-open" aria-hidden="true"></i> Aus Datei wiederherstellen
+          </button>
+          <!-- Das eigentliche Dateifeld ist nur unsichtbar (nicht display:none),
+               weil ältere iPhones ein ganz verstecktes Feld nicht öffnen.
+               Bedient wird es über den Knopf darüber. Bewusst ohne accept-Filter:
+               Manche Handys erkennen .json nicht und grauen die Datei sonst aus. -->
+          <input type="file" id="importDatei" class="lb-sr-only" tabindex="-1" aria-hidden="true">
+        </div>
+        <p class="tb-sichern-rueck" id="sichernRueck" role="status" tabindex="-1"></p>
+        <p class="tb-sichern-hinweis" id="importErklaerung">
+          Wähle die Datei <span class="tb-dateiname">linguabosna-tagebuch-….json</span>
+          (meist unter „Downloads“, auf dem iPhone in der App „Dateien“). Dazu kommen nur Tage,
+          die hier noch fehlen – vorhandene Einträge werden nie überschrieben.
+          Die Datei ist nicht verschlüsselt: Bewahre sie gut auf.
+        </p>
+
+        <!-- Ganzes Tagebuch löschen — nur sichtbar, wenn etwas gespeichert ist -->
+        <div class="tb-alles-loeschen hidden" id="allesLoeschenBox">
+          <h3 id="allesLoeschenTitel">Ganzes Tagebuch löschen</h3>
+          <p>Löscht alle Einträge und deine Tagebuch-Einstellungen auf diesem Gerät. Dein
+             Lernfortschritt (Vokabeln, Grammatik) bleibt. Sichere dein Tagebuch vorher, wenn
+             du es behalten möchtest.</p>
+          <button type="button" class="btn-outline btn-gefahr btn-klein" id="allesLoeschenBtn"
+                  aria-describedby="allesLoeschenTitel">
+            <i class="fa-solid fa-trash-can" aria-hidden="true"></i> Ganzes Tagebuch löschen
+          </button>
+          <div class="tb-alles-loeschen-frage hidden" id="allesLoeschenFrage" role="group"
+               aria-labelledby="allesLoeschenText">
+            <p id="allesLoeschenText"></p>
+            <div class="tb-loeschen-aktionen">
+              <button type="button" class="btn-outline btn-gefahr btn-gefahr-voll btn-klein" id="allesLoeschenJa">Ja, alles löschen</button>
+              <button type="button" class="btn-outline btn-klein" id="allesLoeschenNein">Abbrechen</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+
+    <!-- =====================================================
+         SO FUNKTIONIERT'S (statisch, Konzept 9 und 6.1)
+         Fester Text im HTML — für Besucher UND für Suchmaschinen: Die
+         persönlichen Inhalte entstehen erst im Browser, eine Suchmaschine
+         sähe ohne diesen Block nur eine leere Hülle. Steht unter beiden
+         Ansichten. Die drei Beispielfragen sind wörtlich aus
+         tagebuch_data.json (bosnisch-pruefer, Konzept 3.5).
+         „Gut zu wissen" sind die allgemeinen Hinweise aus Konzept 6.1:
+         Privater Modus lässt sich nicht zuverlässig erkennen, deshalb
+         steht er hier für alle. Den In-App-Browser erkennt die Seite
+         dagegen und warnt zusätzlich oben (#appHinweis).
+         ===================================================== -->
+    <section class="tb-info" aria-labelledby="infoTitel">
+      <h2 id="infoTitel">So funktioniert's</h2>
+      <ol class="tb-info-schritte">
+        <li><strong>Frage des Tages:</strong> Jeden Tag gibt eine Frage auf Bosnisch das Thema
+            vor – passend zu deinem Niveau (A1 oder A2). Passt sie nicht, nimm eine andere oder
+            schreib frei.</li>
+        <li><strong>Schreiben mit Hilfen:</strong> Satzanfang, Beispiel, Wörter zum Antippen und
+            die Tasten <span lang="bs">č ć š ž đ</span> erleichtern den Anfang. Die Seite bewertet
+            nichts – eine Checkliste hilft dir, deinen Text selbst zu prüfen.</li>
+        <li><strong>Automatisch gesichert:</strong> Dein Text wird beim Schreiben gespeichert.
+            Unter „Meine Einträge“ findest du jeden Tag im Kalender wieder.</li>
+        <li><strong>Korrektur von Menschen:</strong> Mit „Zur Korrektur teilen“ schickst du einen
+            Eintrag an Familie oder Lehrkraft und legst die verbesserte Fassung neben deinen Text.</li>
+      </ol>
+
+      <h3>Drei Beispielfragen</h3>
+      <ul class="tb-info-fragen">
+        <li><span class="tb-info-niveau">A1</span>
+            <span class="tb-info-bs" lang="bs">Kakvo je danas vrijeme?</span>
+            <span class="tb-info-de">Wie ist heute das Wetter?</span></li>
+        <li><span class="tb-info-niveau">A1</span>
+            <span class="tb-info-bs" lang="bs">Šta jedeš i piješ za doručak?</span>
+            <span class="tb-info-de">Was isst und trinkst du zum Frühstück?</span></li>
+        <li><span class="tb-info-niveau">A2</span>
+            <span class="tb-info-bs" lang="bs">Šta voliš raditi vikendom?</span>
+            <span class="tb-info-de">Was machst du am Wochenende gern?</span></li>
+      </ul>
+
+      <h3>Gut zu wissen: Wo bleibt dein Tagebuch?</h3>
+      <ul class="tb-info-hinweise">
+        <li><strong>Nur auf diesem Gerät.</strong> Dein Tagebuch liegt im Speicher dieses
+            Browsers – nichts geht an LinguaBosna oder an andere. Ein anderer Browser oder ein
+            neues Handy beginnt leer. Nimm dein Tagebuch mit der Sicherungsdatei mit
+            („Meine Einträge“ → „Tagebuch sichern“).</li>
+        <li><strong>Privater Modus (Inkognito):</strong> Schreiben geht, aber beim Schließen des
+            Fensters ist alles weg. Schreib dein Tagebuch deshalb in einem normalen Fenster.</li>
+        <li><strong>iPhone und iPad (Safari):</strong> Safari löscht die Daten einer Website, wenn
+            du sie an sieben Tagen, an denen du Safari benutzt, nicht öffnest. Wer regelmäßig
+            schreibt, merkt davon nichts – sichere dein Tagebuch aber vor einer längeren Pause.</li>
+        <li><strong>Aus Instagram oder Facebook geöffnet?</strong> Dann läuft die Seite im Browser
+            der App, mit eigenem Speicher. Öffne das Tagebuch lieber in deinem normalen Browser
+            (Safari, Chrome …), sonst findest du deine Einträge dort nicht wieder.</li>
+        <li><strong>Geteiltes Gerät:</strong> Jeder, der diesen Browser benutzt, kann dein
+            Tagebuch lesen – es gibt keinen Passwortschutz. In Familien hilft ein eigenes Gerät
+            oder ein eigenes Browser-Profil.</li>
+      </ul>
+      <p class="tb-info-fuss">
+        Mehr dazu in der <a href="/Code/1_Startseite/LB_93_Datenschutz.html#lern-tagebuch">Datenschutzerklärung</a>.
+      </p>
     </section>
 
   </main>
@@ -486,6 +658,9 @@
        6. „Meine Einträge": Zähler, Kalender, Liste (Abschnitt 14),
           Bearbeiten (11), Teilen (13), Löschen + Rückgängig (15).
        7. Zweiter Tab: storage-Ereignis (Abschnitt 16).
+       8. Sicherungsdatei: herunterladen, wiederherstellen, alles
+          löschen (17); Erinnerung ans Sichern (18); Hinweis im
+          In-App-Browser von Instagram/Facebook (19).
 
        Übersicht der Abschnitte
         1 Start                     9 „Fertig für heute"
@@ -496,6 +671,9 @@
         6 Sonderzeichen/Einfügen   14 Meine Einträge: Zähler, Kalender, Liste
         7 Schreiben + Sichern      15 Löschen und Rückgängig
         8 Speicherfehler           16 Zweiter Tab (storage-Ereignis)
+                                   17 Sichern & Wiederherstellen (Datei)
+                                   18 Erinnerung ans Sichern
+                                   19 Hinweis im In-App-Browser
        ====================================================== -->
   <script>
   "use strict";
@@ -563,6 +741,10 @@
      ===================================================== */
 
   document.addEventListener('DOMContentLoaded', function () {
+    // Zuerst: Läuft die Seite im Browser von Instagram/Facebook? (Abschnitt 19)
+    // Das hängt nicht am Speicher-Modul und soll auch ohne es erscheinen.
+    appHinweisPruefen();
+
     TB = window.LBTagebuch;
     if (!TB) {
       // Modul fehlt (Netzfehler, Skript-Blocker) — nichts vortäuschen.
@@ -708,6 +890,9 @@
     // Ein neu aufgebauter Tag beginnt immer im Schreibmodus (Konzept 1:
     // „Am selben Tag später noch einmal öffnen → wieder im Schreibmodus").
     heuteSchreibmodus(false);
+    // Erinnerung ans Sichern neu bewerten (Abschnitt 18)
+    $('tbErinnerung').dataset.erledigt = '';
+    erinnerungAktualisieren();
   }
 
   // Frage des Tages: Tage seit dem Stichtag mod Anzahl Fragen des Niveaus.
@@ -1372,6 +1557,7 @@
 
     heuteLesemodus();
     b.classList.remove('hidden');          // heuteLesemodus() blendet sie nicht aus, sicher ist sicher
+    erinnerungAktualisieren();             // ggf. „Du hast 7 Einträge seit …" (Abschnitt 18)
 
     $('tbCheckliste').open = true;
     var ruhig = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1393,6 +1579,8 @@
     if (ungesichert) sichern();
     editorBeenden();
     loeschFrage = null;
+    allesLoeschenFrageZu();                // offene „Wirklich alles löschen?"-Frage schließen
+    meldung($('sichernRueck'), '', '');    // alte Rückmeldung vom Sichern/Wiederherstellen weg
 
     reiter.forEach(function (r) {
       var aktiv = (r === btn);
@@ -2054,12 +2242,14 @@
     $('tbRueckblick').classList.toggle('hidden', leer);
     if (leer) {
       $('eintraegeLeerText').textContent = TB.verfuegbar()
-        ? 'Sobald du ein paar Sätze schreibst, erscheint dein Eintrag hier – mit einem Punkt im Kalender.'
+        ? 'Sobald du ein paar Sätze schreibst, erscheint dein Eintrag hier – mit einem Punkt im Kalender. ' +
+          'Hast du eine Sicherungsdatei, holst du deine Einträge unten unter „Sichern & Wiederherstellen“ zurück.'
         : 'Dein Browser erlaubt gerade kein Speichern (z. B. im privaten Modus). Deshalb kann das Tagebuch hier keine Einträge zeigen.';
     } else {
       kalenderZeichnen(alle, tage);
       listeZeichnen(alle, tage);
     }
+    sichernZeichnen();                    // Bereich „Sichern & Wiederherstellen" (Abschnitt 17)
     editorFeldWachsen();
 
     if (!fokusZurueck(fokus) && fokusWarHier) ersatzFokus();
@@ -2463,6 +2653,8 @@
     // 3. „Heute" und „Meine Einträge" auffrischen
     if (heuteSteht) heuteAbgleichen(formNeu, niveauNeu);
     if (!$('ansichtEintraege').classList.contains('hidden')) eintraegeZeichnen();
+    // 4. Erinnerung ans Sichern: Im anderen Tab kann gesichert worden sein
+    if (heuteSteht) erinnerungAktualisieren();
   });
 
   function heuteAbgleichen(formNeu, niveauNeu) {
@@ -2499,6 +2691,358 @@
     }
     teilenSchreibenAktualisieren();
   }
+
+
+  /* =====================================================
+     17. SICHERN & WIEDERHERSTELLEN (Konzept 6.3)
+     Die eigentliche Arbeit (Datei bauen, prüfen, zusammenführen) steckt
+     in LB_tagebuch.js: exportieren() und importieren(). Hier stehen nur
+     die Knöpfe, das Herunterladen, das Lesen der gewählten Datei und die
+     Rückmeldung. Alles, was aus einer Datei kommt, erscheint auf der
+     Seite nur über textContent (Konzept 7.3) — eine manipulierte Datei
+     kann so keinen Code einschleusen.
+     Nichts davon geht über das Netz: Die Datei entsteht im Browser
+     (Blob) und wird beim Wiederherstellen im Browser gelesen
+     (FileReader). Es gibt kein fetch und keinen Upload.
+     ===================================================== */
+
+  // Größer ist sicher keine Tagebuch-Sicherung (zehn Jahre täglich eine
+  // volle Seite wären etwa 25 MB — so viel fasst der Browser-Speicher
+  // ohnehin nicht). Schützt davor, versehentlich ein Video einzulesen.
+  var MAX_DATEI_BYTES = 10 * 1024 * 1024;
+
+  // Statuszeile, „Tagebuch sichern" und den Lösch-Bereich auffrischen.
+  // Wird von eintraegeZeichnen() aufgerufen.
+  function sichernZeichnen() {
+    var z = TB.zusammenfassung();
+    var st = $('sichernStatus');
+    if (!z.eintraege) {
+      st.textContent = 'Noch keine Einträge zum Sichern.';
+    } else if (!z.letzteSicherung) {
+      st.textContent = zahlEintraege(z.eintraege) + ' auf diesem Gerät, noch keine Sicherung.';
+    } else if (z.letzteSicherung === TB.heute()) {
+      // Heute gesichert: Ob ein Eintrag von heute vor oder nach dem Klick
+      // entstand, weiß die Seite nicht (nur Tage, keine Uhrzeit). Darum
+      // hier keine Zahl, sondern ein ehrlicher Hinweis.
+      st.textContent = 'Zuletzt gesichert: heute. Schreibst oder änderst du danach noch etwas, ' +
+        'sichere am Ende noch einmal.';
+    } else {
+      // „Seit diesem Tag" (nicht „seitdem"): Einträge vom Tag der Sicherung
+      // zählen mit, siehe nochNichtGesichert() in LB_tagebuch.js.
+      st.textContent = 'Zuletzt gesichert am ' + datumMittel(z.letzteSicherung, true) + '. ' +
+        (z.seitSicherung === 0 ? 'Seitdem ist nichts dazugekommen.'
+          : 'Seit diesem Tag ' + (z.seitSicherung === 1 ? 'ist 1 Eintrag' : 'sind ' + z.seitSicherung + ' Einträge') +
+            ' neu oder geändert.');
+    }
+    $('exportBtn').disabled = !z.eintraege;
+
+    // „Ganzes Tagebuch löschen" nur, wenn überhaupt etwas gespeichert ist
+    // (auch nur Einstellungen zählen).
+    var gespeichert = TB.etwasGespeichert();
+    if (!gespeichert) allesLoeschenFrageZu();
+    $('allesLoeschenBox').classList.toggle('hidden', !gespeichert);
+  }
+
+  // Rückmeldung in eine Zeile schreiben. art: 'ok' (grün) · 'fehler' (rot)
+  // · 'info' (neutral) · '' (leeren).
+  function meldung(ziel, text, art) {
+    ziel.textContent = text;
+    ziel.className = 'tb-sichern-rueck' + (art ? ' tb-rueck-' + art : '');
+  }
+
+  // „3 Einträge" / „1 Eintrag"
+  function zahlEintraege(n) {
+    return n + (n === 1 ? ' Eintrag' : ' Einträge');
+  }
+
+  // Eine Datei im Browser erzeugen und herunterladen (ohne Server):
+  // Blob → vorübergehende blob:-Adresse → unsichtbarer Link mit
+  // download-Attribut → Klick. Die blob:-Adresse erscheint nie in der
+  // Adresszeile. Rückgabe: true/false.
+  function dateiHerunterladen(name, inhalt) {
+    try {
+      var blob = new Blob([inhalt], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      a.className = 'hidden';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      // Erst nach einer Minute freigeben — manche Handys holen die Datei
+      // erst, nachdem der Nutzer „Laden" bestätigt hat.
+      setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  // „Tagebuch sichern" — von hier und aus der Erinnerung (Abschnitt 18).
+  //   rueckEl: die Zeile, in die die Rückmeldung kommt. → true/false
+  function tagebuchSichern(rueckEl) {
+    // Was gerade getippt wird, soll mit in die Datei.
+    if (ungesichert) sichern();
+    editorSichern();
+
+    var ex = TB.exportieren();
+    if (!ex.anzahl) {
+      meldung(rueckEl, 'Noch keine Einträge zum Sichern.', 'info');
+      return false;
+    }
+    if (!dateiHerunterladen(ex.dateiname, ex.inhalt)) {
+      meldung(rueckEl, '⚠ Herunterladen ging hier nicht. Öffne das Tagebuch in einem anderen Browser ' +
+                       '(z. B. Safari oder Chrome) und sichere es dort.', 'fehler');
+      return false;
+    }
+    TB.sicherungMerken();
+    meldung(rueckEl, '✓ Die Sicherungsdatei „' + ex.dateiname + '“ wird heruntergeladen (' +
+      zahlEintraege(ex.anzahl) + '). Du findest sie meist unter „Downloads“, auf dem iPhone in der ' +
+      'App „Dateien“. Leg sie zusätzlich an einen sicheren Ort, z. B. in eine E-Mail an dich selbst.', 'ok');
+    if (!$('ansichtEintraege').classList.contains('hidden')) sichernZeichnen();
+    return true;
+  }
+
+  $('exportBtn').addEventListener('click', function () {
+    tagebuchSichern($('sichernRueck'));
+    erinnerungAktualisieren();             // Erinnerung unter „Heute" ist damit erledigt
+  });
+
+  // „Aus Datei wiederherstellen": öffnet die Dateiauswahl des Geräts.
+  $('importBtn').addEventListener('click', function () {
+    meldung($('sichernRueck'), '', '');
+    $('importDatei').value = '';           // dieselbe Datei darf noch einmal gewählt werden
+    $('importDatei').click();
+  });
+
+  $('importDatei').addEventListener('change', function () {
+    var datei = this.files && this.files[0];
+    if (!datei) return;                    // Auswahl abgebrochen
+    var rueckEl = $('sichernRueck');
+    if (datei.size > MAX_DATEI_BYTES) {
+      meldung(rueckEl, '⚠ Diese Datei ist viel zu groß für eine Tagebuch-Sicherung. Wähle die Datei ' +
+                       '„linguabosna-tagebuch-….json“. Auf diesem Gerät hat sich nichts geändert.', 'fehler');
+      $('importBtn').focus();
+      return;
+    }
+    // Die Datei wird NUR hier im Browser gelesen — sie wird nirgends hochgeladen.
+    var leser = new FileReader();
+    leser.onload = function () { importAuswerten(String(leser.result || '')); };
+    leser.onerror = function () {
+      meldung(rueckEl, '⚠ Die Datei ließ sich nicht öffnen. Versuch es bitte noch einmal.', 'fehler');
+      $('importBtn').focus();
+    };
+    leser.readAsText(datei, 'UTF-8');
+  });
+
+  var IMPORT_FEHLER = {
+    kaputt:   '⚠ Diese Datei lässt sich nicht lesen. Wähle die Sicherungsdatei deines Tagebuchs („linguabosna-tagebuch-….json“).',
+    fremd:    '⚠ Das ist keine Sicherungsdatei des Lern-Tagebuchs. Sie heißt „linguabosna-tagebuch-….json“.',
+    leer:     'Die Sicherungsdatei enthält keine Einträge.',
+    unlesbar: '⚠ Keiner der Einträge in dieser Datei ließ sich lesen.',
+    speicher: '⚠ Wiederherstellen ging nicht – dein Browser speichert gerade nicht (z. B. im privaten Modus oder weil der Speicher voll ist).'
+  };
+
+  function importAuswerten(text) {
+    var rueckEl = $('sichernRueck');
+    var nichts = ' Auf diesem Gerät hat sich nichts geändert.';
+
+    // Zuerst ablegen, was gerade getippt wird. Sonst würde die Autosicherung
+    // den Tag gleich danach mit dem Feldinhalt überschreiben.
+    if (ungesichert) sichern();
+    editorSichern();
+
+    var r = TB.importieren(text);
+    if (!r.ok) {
+      meldung(rueckEl, (IMPORT_FEHLER[r.fehler] || '⚠ Wiederherstellen ging nicht.') + nichts,
+              r.fehler === 'leer' ? 'info' : 'fehler');
+    } else {
+      // „x übernommen, y übersprungen" (Konzept 6.3)
+      var t = (r.uebernommen ? '✓ ' : '') + zahlEintraege(r.uebernommen) + ' übernommen, ' +
+              r.uebersprungen + ' übersprungen' +
+              (r.uebersprungen ? ' (gibt es auf diesem Gerät schon)' : '') + '.';
+      if (r.unlesbar) {
+        t += ' ' + (r.unlesbar === 1 ? '1 Eintrag der Datei war unlesbar und wurde'
+                                     : r.unlesbar + ' Einträge der Datei waren unlesbar und wurden') +
+             ' nicht übernommen.';
+      }
+      if (!r.uebernommen) t += nichts;
+      meldung(rueckEl, t, r.uebernommen ? 'ok' : 'info');
+
+      // Kam der heutige Tag neu aus der Datei, zeigt „Heute" ihn jetzt.
+      // heuteAbgleichen() (Abschnitt 16) macht genau das, ohne eigene
+      // Eingaben zu überschreiben.
+      if (!$('tbSchreiben').classList.contains('hidden')) {
+        heuteAbgleichen(false, false);
+        erinnerungAktualisieren();
+      }
+    }
+    eintraegeZeichnen();
+    $('importBtn').focus({ preventScroll: true });
+    rueckEl.scrollIntoView({ behavior: ruhig() ? 'auto' : 'smooth', block: 'nearest' });
+  }
+
+  // ── Ganzes Tagebuch löschen ──
+  // Zweistufig im Button (kein confirm(), siehe Abschnitt 15). Löscht nur
+  // den Tagebuch-Key, nie den Lernfortschritt.
+  function allesLoeschenFrageZu() {
+    $('allesLoeschenFrage').classList.add('hidden');
+    $('allesLoeschenBtn').classList.remove('hidden');
+  }
+
+  $('allesLoeschenBtn').addEventListener('click', function () {
+    var n = TB.zusammenfassung().eintraege;
+    $('allesLoeschenText').textContent = (n
+      ? 'Wirklich alle ' + zahlEintraege(n) + ' und deine Tagebuch-Einstellungen löschen?'
+      : 'Wirklich deine Tagebuch-Einstellungen löschen?') +
+      ' Das lässt sich nicht rückgängig machen.';
+    $('allesLoeschenBtn').classList.add('hidden');
+    $('allesLoeschenFrage').classList.remove('hidden');
+    $('allesLoeschenNein').focus();         // sicherer Standard: Abbrechen
+  });
+
+  $('allesLoeschenNein').addEventListener('click', function () {
+    allesLoeschenFrageZu();
+    $('allesLoeschenBtn').focus();
+  });
+
+  $('allesLoeschenJa').addEventListener('click', function () {
+    var rueckEl = $('sichernRueck');
+
+    // Offene Arbeit VERWERFEN, nicht sichern — sonst schriebe die nächste
+    // Autosicherung das gerade gelöschte Tagebuch sofort wieder an.
+    clearTimeout(pauseTimer);
+    ungesichert = false;
+    if (bearbeitung) { clearTimeout(bearbeitung.timer); bearbeitung = null; }
+
+    if (!TB.alleLoeschen()) {
+      allesLoeschenFrageZu();
+      meldung(rueckEl, '⚠ Löschen ging nicht – dein Browser lässt gerade keinen Zugriff auf seinen Speicher zu.', 'fehler');
+      $('allesLoeschenBtn').focus();
+      return;
+    }
+
+    // Ansicht „Meine Einträge" zurücksetzen
+    rueckBeenden();
+    loeschFrage = null;
+    loeschFehler = null;
+    teilenOffen = null;
+    offen = {};
+    anzahlSichtbar = BLOCK;
+    kal = null;
+
+    // „Heute" zurücksetzen: Einstellungen sind mit gelöscht, also beginnt
+    // das Tagebuch wieder mit der Einführung (wie beim ersten Besuch).
+    einst = TB.einstellungen();
+    if (daten && niveaus.indexOf(einst.niveau) === -1) einst.niveau = niveaus[0];
+    teilenSchreibenSchliessen();
+    heuteSchreibmodus(false);               // leert das Feld (es gibt keinen Eintrag mehr)
+    statusAktualisieren('leer');
+    zaehlerAktualisieren();
+    $('tbErinnerung').classList.add('hidden');
+    $('tbEinstellungen').classList.add('hidden');
+    $('einstBtn').setAttribute('aria-expanded', 'false');
+    $('tbSchreiben').classList.add('hidden');
+    einfuehrungZeigen();
+
+    allesLoeschenFrageZu();
+    eintraegeZeichnen();
+    meldung(rueckEl, '✓ Dein Lern-Tagebuch auf diesem Gerät wurde gelöscht.', 'ok');
+    rueckEl.focus({ preventScroll: true });
+  });
+
+  // Einführung neu aufbauen und zeigen (nach „Ganzes Tagebuch löschen")
+  function einfuehrungZeigen() {
+    baueWahl($('einfuehrungNiveau'), 'einfNiveau', niveauOptionen(), einst.niveau, function (w) { einst.niveau = w; });
+    baueWahl($('einfuehrungForm'), 'einfForm', FORM_OPTIONEN, einst.form, function (w) { einst.form = w; });
+    $('tbEinfuehrung').classList.remove('hidden');
+  }
+
+
+  /* =====================================================
+     18. ERINNERUNG ANS SICHERN (Konzept 6.3)
+     Eine Zeile unter „Heute", kein Pop-up, keine Sperre. Wann sie
+     erscheint, entscheidet LBTagebuch.erinnerung(): letzte Sicherung
+     mehr als 14 Tage her UND seitdem mindestens 5 Einträge neu oder
+     geändert; „Später" schweigt 7 Tage.
+     Bewertet wird beim Aufbau des Tages, nach „Fertig für heute" und
+     nach Änderungen aus einem zweiten Tab — nicht bei jedem Tastendruck,
+     damit die Zeile nicht mitten im Schreiben auftaucht.
+     ===================================================== */
+
+  function erinnerungAktualisieren() {
+    if (!TB) return;
+    var box = $('tbErinnerung');
+    // Steht gerade „✓ Die Sicherungsdatei … wird heruntergeladen" da: stehen lassen.
+    if (box.dataset.erledigt === '1') return;
+    var r = TB.erinnerung();
+    if (!r.faellig) { box.classList.add('hidden'); return; }
+    $('erinnerungText').textContent = (r.letzteSicherung
+      ? 'Du hast ' + zahlEintraege(r.anzahl) + ' seit deiner letzten Sicherung.'
+      : 'Du hast ' + zahlEintraege(r.anzahl) + ' und noch keine Sicherung.') +
+      ' Eine Sicherungsdatei schützt dein Tagebuch, falls der Browser seine Daten löscht.';
+    $('erinnerungZeile').classList.remove('hidden');
+    $('erinnerungKnoepfe').classList.remove('hidden');
+    meldung($('erinnerungRueck'), '', '');
+    box.classList.remove('hidden');
+  }
+
+  $('erinnerungSichern').addEventListener('click', function () {
+    var rueckEl = $('erinnerungRueck');
+    if (tagebuchSichern(rueckEl)) {
+      // Erledigt: Frage und Knöpfe weg, nur die Rückmeldung bleibt stehen.
+      $('tbErinnerung').dataset.erledigt = '1';
+      $('erinnerungZeile').classList.add('hidden');
+      $('erinnerungKnoepfe').classList.add('hidden');
+    }
+    rueckEl.focus({ preventScroll: true });  // der Knopf ist weg — Fokus nicht ins Leere
+  });
+
+  $('erinnerungSpaeter').addEventListener('click', function () {
+    TB.erinnerungVerschieben();
+    $('tbErinnerung').classList.add('hidden');
+    ansage('Die Erinnerung ist für 7 Tage ausgeblendet.');
+    $('tbZaehler').focus({ preventScroll: true });
+  });
+
+
+  /* =====================================================
+     19. HINWEIS IM IN-APP-BROWSER (Konzept 6.1)
+     Instagram und Facebook öffnen Links in ihrem eigenen, eingebauten
+     Browser. Der hat einen eigenen Speicher: Das Tagebuch erscheint
+     später nicht in Safari/Chrome und kann mit einem App-Update
+     verschwinden. Wichtig, weil LinguaBosna auf Instagram wirbt.
+     Erkannt wird das am User-Agent (eine Kennung, die jeder Browser
+     mitschickt): „Instagram" bzw. „FBAN"/„FBAV"/„FB_IAB" (Facebook,
+     Messenger). Das ist keine perfekte Erkennung — im Zweifel bleibt der
+     Hinweis eben aus; die allgemeinen Hinweise unten stehen trotzdem da.
+     ===================================================== */
+
+  function inAppBrowser(ua) {
+    ua = String(ua || navigator.userAgent || '');
+    if (/Instagram/i.test(ua)) return 'Instagram';
+    if (/FBAN|FBAV|FB_IAB|FBIOS|FB4A/.test(ua)) return 'Facebook';
+    return '';
+  }
+
+  function appHinweisPruefen(ua) {
+    var app = inAppBrowser(ua);
+    $('appHinweis').classList.toggle('hidden', !app);
+    if (app) $('appHinweisTitel').textContent = '⚠ Du hast das Tagebuch in der ' + app + '-App geöffnet.';
+  }
+
+  // „Adresse kopieren" — damit man sie in Safari/Chrome einfügen kann.
+  // Nur Herkunft + Pfad: nie ?-Parameter oder #, also nie etwas Persönliches.
+  $('appHinweisKopieren').addEventListener('click', function () {
+    var adresse = location.origin + location.pathname;
+    var rueckEl = $('appHinweisRueck');
+    inZwischenablage(adresse).then(function (ok) {
+      rueckEl.textContent = ok
+        ? '✓ Kopiert – füge die Adresse in Safari oder Chrome ein.'
+        : 'Kopieren ging nicht. Die Adresse lautet: ' + adresse;
+    });
+  });
 
 
   /* =====================================================

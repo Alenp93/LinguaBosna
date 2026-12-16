@@ -18,6 +18,9 @@
   <link rel="stylesheet" href="/Code/4_Lernen/Style_4_Lernen.css">
   <!-- Bindet Header + Footer dynamisch ein (siehe LB_main.js) -->
   <script src="/Code/LB_main.js" defer></script>
+  <!-- Speicher-Modul des Lern-Tagebuchs — nur für die Plakette
+       „Heute geschrieben ✓" (nicht über LB_main.js, Konzept 5.1) -->
+  <script src="/Code/LB_tagebuch.js" defer></script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -162,6 +165,21 @@
         <span class="uebung-faellig hidden" id="faelligBadge"></span>
       </a>
 
+      <!-- Lern-Tagebuch „Moj dnevnik" (Doku/Status/KONZEPT_Tagebuch.md)
+           Steht an zweiter Stelle, direkt hinter „Vokabeln wiederholen":
+           Beides sind tägliche Routinen. Die Plakette „Heute geschrieben ✓"
+           füllt das Skript unten über LB_tagebuch.js — sie zeigt bewusst
+           NIE einen Textauszug, nur ob heute geschrieben wurde (Konzept 7.3:
+           Wer am Familien-PC die Übersicht öffnet, sieht keinen Inhalt).
+           data-niveau mit B1 erweitern, sobald die B1-Fragen da sind. -->
+      <a class="thema-card" href="/Code/4_Lernen/lernen-tagebuch.html" data-niveau="A1 A2">
+        <div class="thema-icon"><i class="fas fa-book-open"></i></div>
+        <span class="thema-niveau">A1–A2 · Schreiben</span>
+        <h3>Lern-Tagebuch</h3>
+        <p><span lang="bs">Moj dnevnik</span>: Jeden Tag eine Frage und ein paar eigene Sätze auf Bosnisch – mit Satzanfang, Wörtern und Beispiel. Dein Tagebuch bleibt auf deinem Gerät.</p>
+        <span class="uebung-faellig uebung-erledigt hidden" id="tagebuchBadge"></span>
+      </a>
+
       <!-- Übung 1: Lückentext -->
       <a class="thema-card" href="/Code/4_Lernen/lernen-luckentext.html" data-niveau="A2 B1">
         <div class="thema-icon"><i class="fas fa-pen-to-square"></i></div>
@@ -299,6 +317,22 @@
   } else {
     document.addEventListener('lb-fortschritt-bereit', zeigeFaelligPlakette);
   }
+
+
+  // ── Plakette „Heute geschrieben ✓" auf der Tagebuch-Karte ──
+  // LB_tagebuch.js ist oben im <head> mit "defer" eingebunden und steht
+  // deshalb erst bei DOMContentLoaded bereit (dieses Skript läuft vorher).
+  // Gezeigt wird NUR, ob heute ein Eintrag existiert — nie ein Text,
+  // nie eine Anzahl (Konzept 7.3). Ohne Eintrag bleibt sie unsichtbar.
+  document.addEventListener('DOMContentLoaded', function () {
+    var badge = document.getElementById('tagebuchBadge');
+    var tb    = window.LBTagebuch;
+    if (!badge || !tb) return;
+    if (tb.zusammenfassung().heuteGeschrieben) {
+      badge.textContent = 'Heute geschrieben ✓';
+      badge.classList.remove('hidden');
+    }
+  });
 
   </script>
 

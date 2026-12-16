@@ -103,6 +103,7 @@ Aspektpaare in der Vokabel-JSON ergänzt werden.
 | Übersicht „Lernen" | ✅ fertig | `Code/4_Lernen/lernen-uebersicht.html` | – (statische Kartenliste) | – |
 | Vokabeltrainer | ✅ fertig | `Code/2_Vokabeln/vokabeltrainer.html` | `vokabeln_flat.json` (alle Kapitel) | – |
 | Vokabeln wiederholen (Karteikasten) | ✅ fertig (2026-10-07) | `Code/4_Lernen/lernen-wiederholung.html` (+ Trainer-Einstieg `vokabeltrainer.html?wiederholung=1`) | `LBFortschritt.alleKarten()` (localStorage, Leitner-Boxen) **+** `vokabeln_flat.json` (Wort/Übersetzung) | – (so groß wie der Karteikasten des Besuchers) |
+| Lern-Tagebuch „Moj dnevnik" (Schreiben) | ✅ Version 1 fertig (A1–A2, 2026-12-16) | `Code/4_Lernen/lernen-tagebuch.html` + Modul `Code/LB_tagebuch.js` | eigene JSON (`Code/4_Lernen/tagebuch_data.json`, Leitfragen) **+** `LBTagebuch` (localStorage-Key `linguabosna.tagebuch`, die Einträge) | 60 Leitfragen: A1 (30) · A2 (30); B1 als nächste Daten-Session (Konzept 10) |
 | Lückentext mit Wortbank | ✅ fertig (Akkusativ, Lokativ, Genitiv, Dativ, Instrumental + alle gemischt) | `Code/4_Lernen/lernen-luckentext.html` | eigene JSON (`Code/4_Lernen/luckentext_data.json`) | 443 Sätze in 6 Themen: `akkusativ` (A2, 80) · `lokativ` (A2, 60) · `genitiv` (B1, 74) · `dativ` (B1, 74) · `instrumental` (B1, 77) · `gemischt` (B1, 78 – **stratifiziert gezogen**, siehe unten) |
 | Aspektpaar-Zuordnung | ✅ fertig | `Code/4_Lernen/lernen-aspektpaare.html` | `vokabeln_flat.json` (`par_id`, `aspekt`) **+** `Code/4_Lernen/aspektpaare_data.json` (Beispielsätze fürs Feedback) | 92 Paare (`ap01`–`ap92`, lückenlos), 3 Sets: A1–A2 (54) / B1–C1 (38) / alle (92) |
 | Aspektpaare – freie Eingabe | ✅ fertig | `Code/4_Lernen/lernen-aspektpaare-frei.html` | `vokabeln_flat.json` (`par_id`, `aspekt`) **+** `Code/4_Lernen/aspektpaare_data.json` (Beispielsätze; optionaler `frei`-Block für Alternativformen) | dieselben 92 Paare, 3 Sets nach Niveau wie bei der Zuordnung |
@@ -214,6 +215,52 @@ Aspektpaare in der Vokabel-JSON ergänzt werden.
 > - **`noindex, follow`:** Der Inhalt entsteht erst im Browser aus dem persönlichen
 >   Karteikasten; eine Suchmaschine sähe nur eine leere Hülle. Die Seite steht deshalb
 >   nicht in der Sitemap.
+
+> ⚠️ **Lern-Tagebuch „Moj dnevnik" (Version 1, 2026-12-16) ist keine Übung mit richtig/falsch,
+> sondern eine Schreibroutine: jeden Tag eine Leitfrage, ein paar eigene Sätze, gespeichert nur
+> im Browser.** Quelle der Wahrheit ist `Doku/Status/KONZEPT_Tagebuch.md`; hier nur die Regeln,
+> die bei jeder Änderung gelten.
+>
+> - **Eigener Speicher, eigenes Modul.** Key `linguabosna.tagebuch`, getrennt von
+>   `linguabosna.fortschritt`; Logik in `Code/LB_tagebuch.js` (`window.LBTagebuch`). Das Modul
+>   wird **nicht** über `LB_main.js` geladen, sondern per `<script defer>` nur auf drei Seiten:
+>   `lernen-tagebuch.html`, `lernen-uebersicht.html` (Plakette) und `LB_93_Datenschutz.html`
+>   (Abschnitt 12). Wegen `defer` starten diese Seiten erst in `DOMContentLoaded`.
+> - **Datenschutz-Regeln (Konzept 7.3, verbindlich):** nichts in die Adresszeile (kein `?`, kein
+>   `#`, kein Datum); `document.title` bleibt fest; **keine** GoatCounter-Ereignisse; kein
+>   `fetch` außer `tagebuch_data.json`; Eintragstexte **überall nur mit `textContent`** (auch
+>   beim Import und auf der Datenschutzseite); Teilen nur auf Klick über `navigator.share` oder
+>   die Zwischenablage, nie `mailto:` oder eine URL mit Text. Die Plakette auf der Übersicht
+>   zeigt nur „Heute geschrieben ✓", nie einen Auszug oder eine Anzahl; die Statuszeile der
+>   Datenschutzseite nur Anzahlen.
+> - **Kein richtig/falsch, keine Korrektur.** Die Seite bewertet keinen Text. Hilfen sind
+>   Satzanfang, Beispiel, Wörter, der Wörterbuch-Link (neuer Tab, **ohne** Parameter aus dem
+>   eigenen Text) und die Checkliste; korrigiert wird außerhalb („Zur Korrektur teilen"), die
+>   korrigierte Fassung kann man einfügen.
+> - **Sichern & Wiederherstellen (Session 4):** Export als `linguabosna-tagebuch-JJJJ-MM-TT.json`
+>   (nur Einträge, keine Einstellungen; Feld `format: "linguabosna-tagebuch"`). Der Import
+>   **ergänzt nur fehlende Tage, überschreibt nie** und prüft jeden Eintrag (echtes Datum, nicht
+>   nach morgen, Text ≤ 3.000 Zeichen); er schreibt in **einem** Schritt, scheitert das, bleibt
+>   der alte Stand. Rückmeldung „x übernommen, y übersprungen". Die Erinnerung ans Sichern
+>   erscheint ab 5 neuen/geänderten Einträgen **und** 14 Tagen seit der letzten Sicherung,
+>   „Später" = 7 Tage Ruhe. Die Schwellen stehen nur oben in Abschnitt 6 von `LB_tagebuch.js`.
+> - **Kein `confirm()`/`alert()`**, auch nicht beim Löschen: In-App-Browser (Instagram, Facebook)
+>   unterdrücken native Dialoge. Löschen ist zweistufig im Knopf, ein einzelner Eintrag hat
+>   außerdem „Rückgängig". Für In-App-Browser gibt es oben auf der Seite einen eigenen Hinweis
+>   mit „Adresse kopieren" (Erkennung über den User-Agent, `inAppBrowser()`).
+> - **Neue Leitfragen** kommen nur in die JSON, nie ins HTML; jede neue Frage geht durch den
+>   `bosnisch-pruefer`. Die Frage des Tages wird aus dem Datum berechnet (Konzept 3.2) – wer
+>   Fragen umsortiert oder löscht, ändert die Frage aller künftigen Tage, nicht die alten
+>   Einträge (dort steht die Frage als Text mit drin).
+> - **Indexiert und in der Sitemap** (anders als der Karteikasten): Für Suchmaschinen gibt es den
+>   festen Block „So funktioniert's" mit drei Beispielfragen unten auf der Seite.
+> - **Prüfung:** `Werkzeuge/test_lernen_uebung.py` ist hier **nicht anwendbar** (keine drei
+>   Übungsbildschirme). Stattdessen `Werkzeuge/test_seo.py` + `Werkzeuge/test_usability.py` auf
+>   `lernen-tagebuch.html`, `lernen-uebersicht.html` und `LB_93_Datenschutz.html`, dazu die
+>   Browser-Liste aus Konzept 9 (erster Besuch, Schreiben, Neuladen, Tab beim Tippen schließen,
+>   anderer Tag, Bearbeiten, Löschen + Rückgängig, Teilen, korrigierte Fassung, Export, Import
+>   mit Überschneidung, kaputte Datei, gesperrter Speicher, In-App-Hinweis, Erinnerung, alles
+>   löschen, 320–900 px). Wer die Seite ändert, spielt diese Wege erneut durch.
 
 > ⚠️ **Lückentext-Thema `genitiv` (B1, 2026-09-06) – zwei Regeln, die beim Bau
 > entstanden sind und für jedes weitere Kasus-Set gelten:**

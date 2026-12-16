@@ -54,7 +54,7 @@
           ★ HIER ANPASSEN ★
           Datum der letzten Änderung dieser Erklärung eintragen
         -->
-        Stand: 09/2026
+        Stand: 12/2026
       </p>
 
 
@@ -73,6 +73,7 @@
           <li><a href="#goatcounter">GoatCounter (Webanalyse)</a></li>
           <li><a href="#cookies">Cookies</a></li>
           <li><a href="#lernfortschritt">Lernfortschritt (lokale Speicherung)</a></li>
+          <li><a href="#lern-tagebuch">Lern-Tagebuch (lokale Speicherung)</a></li>
           <li><a href="#rechte">Deine Rechte</a></li>
           <li><a href="#beschwerderecht">Beschwerderecht</a></li>
           <li><a href="#aenderungen">Änderungen dieser Erklärung</a></li>
@@ -255,7 +256,9 @@
           geöffnet hast – damit wir den Hinweis zuordnen können, ohne dass du die
           Seite selbst beschreiben musst. Eine E-Mail-Adresse wird nicht abgefragt;
           die Meldung ist damit grundsätzlich anonym, sofern du nicht freiwillig
-          personenbezogene Angaben in den Freitext schreibst.
+          personenbezogene Angaben in den Freitext schreibst. Auf der Seite
+          „Lern-Tagebuch“ werden dabei keine Tagebuchtexte mitgeschickt: Titel und
+          Adresse dieser Seite enthalten nie deine Einträge.
         </p>
         <p>
           Da diese Website ohne eigenes Backend auskommt, wird das Formular über
@@ -360,7 +363,7 @@
           <li>das Datum der letzten Übung (nur der Tag, keine Uhrzeit)</li>
         </ul>
         <p>
-          Es entstehen dabei keine personenbezogenen Daten: kein Name, keine
+          Beim Lernfortschritt entstehen keine personenbezogenen Daten: kein Name, keine
           E-Mail-Adresse und keine Kennung, mit der du wiedererkannt werden könntest.
           Die Speicherung dient allein der Anzeige deines eigenen Lernfortschritts.
           Wenn dein Browser die Speicherung nicht zulässt (etwa im privaten Modus),
@@ -368,7 +371,9 @@
         </p>
         <p>
           Du kannst den gespeicherten Fortschritt jederzeit selbst löschen –
-          entweder über die Website-Daten deines Browsers oder direkt hier:
+          entweder über die Website-Daten deines Browsers oder direkt hier.
+          Der Knopf unten löscht nur den Lernfortschritt, nicht dein Lern-Tagebuch
+          (siehe <a href="#lern-tagebuch">Abschnitt 12</a>).
         </p>
 
         <!-- ── Fortschritt löschen ──────────────────────────────
@@ -385,9 +390,101 @@
       </div>
 
 
-      <!-- ─── 12. Deine Rechte ──────────────────────────────── -->
+      <!-- ─── 12. Lern-Tagebuch (localStorage) ────────────────
+           Eigener Abschnitt, weil das Tagebuch anders ist als der
+           Lernfortschritt: Die Texte können persönlich sein. Grundlage:
+           Doku/Status/KONZEPT_Tagebuch.md, Abschnitt 7.2. -->
+      <div class="legal-section" id="lern-tagebuch">
+        <h2>12. Lern-Tagebuch (lokale Speicherung im Browser)</h2>
+        <p>
+          Im Lern-Tagebuch (Bereich „Lernen“) schreibst du jeden Tag ein paar Sätze auf
+          Bosnisch. Damit deine Einträge beim nächsten Besuch noch da sind, speichert
+          dein Browser sie im <span class="service-name">localStorage</span> – getrennt
+          vom Lernfortschritt aus Abschnitt 11 und ausschließlich auf deinem Gerät.
+        </p>
+        <p>Gespeichert wird:</p>
+        <ul>
+          <li>deine Texte und, falls du sie einfügst, die korrigierte Fassung eines Eintrags</li>
+          <li>die Leitfrage, die du jeweils beantwortet hast</li>
+          <li>das Datum jedes Eintrags und seiner letzten Änderung (nur der Tag, keine Uhrzeit)</li>
+          <li>deine Einstellungen: das gewählte Niveau, deine Sprachform (männlich, weiblich
+              oder beide), deine Wahl beim Teilen (du/Sie, Hinweis auf LinguaBosna) und ob du
+              die Einführung schon gesehen hast</li>
+          <li>das Datum deiner letzten Sicherungsdatei und, falls du bei der Erinnerung ans
+              Sichern „Später“ gewählt hast, das Datum dieser Wahl</li>
+        </ul>
+        <p>
+          <strong>Deine Texte können persönliche Angaben enthalten</strong>, wenn du sie
+          hineinschreibst – etwa Namen oder Angaben zu Gesundheit und Familie. Sie bleiben
+          trotzdem ausschließlich auf deinem Gerät: Sie werden weder an uns noch an Dritte
+          übertragen, nicht an die Webanalyse (GoatCounter, Abschnitt 9) und nicht in die
+          Adresszeile geschrieben. <strong>Wir können sie weder einsehen noch
+          wiederherstellen.</strong>
+        </p>
+        <p>
+          <strong>Geteilte Geräte:</strong> Jeder, der diesen Browser auf diesem Gerät
+          benutzt, kann das Tagebuch lesen. Es gibt keinen Passwortschutz. Für Familien
+          empfehlen wir eigene Geräte oder getrennte Browser-Profile; Eltern sollten das
+          mit ihren Kindern besprechen.
+        </p>
+        <p>
+          <strong>Sicherungsdatei:</strong> Mit „Tagebuch sichern“ lädst du deine Einträge
+          als Datei herunter. Sie liegt danach dort, wo du sie speicherst (etwa im
+          Download-Ordner, in einer Cloud oder in einer E-Mail an dich selbst), und ist
+          <strong>nicht verschlüsselt</strong>. Beim Wiederherstellen liest dein Browser die
+          Datei direkt auf deinem Gerät; sie wird nirgendwohin hochgeladen.
+        </p>
+        <p>
+          <strong>Zur Korrektur teilen:</strong> Nur wenn du auf den Knopf tippst, übergibt
+          die Seite deinen Text an das Teilen-Menü deines Geräts oder an die Zwischenablage.
+          Wohin er geht, entscheidest du (z. B. WhatsApp oder E-Mail); dort gelten die
+          Bedingungen des jeweiligen Dienstes. LinguaBosna selbst überträgt nichts.
+        </p>
+        <p>
+          <strong>Löschen:</strong> Einzelne Einträge löschst du auf der Tagebuch-Seite unter
+          „Meine Einträge“, das ganze Tagebuch mit dem Knopf unten oder über die
+          Website-Daten deines Browsers. Der Browser kann das Tagebuch auch von sich aus
+          löschen: im privaten Modus (Inkognito) beim Schließen des Fensters, und Safari
+          (iPhone, iPad, Mac) dann, wenn du LinguaBosna an sieben Tagen, an denen du Safari
+          benutzt, nicht öffnest. Sichere dein Tagebuch deshalb vor einer längeren Pause.
+        </p>
+
+        <!-- ── Lern-Tagebuch löschen ────────────────────────────
+             Statuszeile und Knopf füllt das Skript am Seitenende
+             (window.LBTagebuch aus /Code/LB_tagebuch.js). Die Statuszeile
+             nennt NIE Textinhalte, nur die Anzahl (Konzept 7.2).
+             Zweistufige Rückfrage im Kasten statt confirm(), weil
+             In-App-Browser native Dialoge teils unterdrücken. -->
+        <div class="fortschritt-box" id="tagebuchBox" hidden>
+          <p class="fortschritt-status" id="tagebuchStatus"></p>
+          <p class="tagebuch-vorher" id="tagebuchVorher">
+            Vorher sichern? Auf der Seite
+            <a href="/Code/4_Lernen/lernen-tagebuch.html">Lern-Tagebuch</a>
+            lädst du unter „Meine Einträge“ eine Sicherungsdatei herunter.
+          </p>
+          <button type="button" class="fortschritt-btn" id="tagebuchLoeschen">
+            <i class="fas fa-trash-can" aria-hidden="true"></i>
+            Lern-Tagebuch löschen
+          </button>
+          <div class="tagebuch-frage" id="tagebuchFrage" role="group"
+               aria-labelledby="tagebuchFrageText" hidden>
+            <p id="tagebuchFrageText"></p>
+            <div class="tagebuch-frage-knoepfe">
+              <button type="button" class="fortschritt-btn fortschritt-btn-gefahr" id="tagebuchJa">
+                Ja, Tagebuch löschen
+              </button>
+              <button type="button" class="fortschritt-btn fortschritt-btn-hell" id="tagebuchNein">
+                Abbrechen
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ─── 13. Deine Rechte ──────────────────────────────── -->
       <div class="legal-section" id="rechte">
-        <h2>12. Deine Rechte als betroffene Person</h2>
+        <h2>13. Deine Rechte als betroffene Person</h2>
         <p>
           Gemäß DSGVO hast du folgende Rechte gegenüber uns als Verantwortlichem:
         </p>
@@ -426,9 +523,9 @@
       </div>
 
 
-      <!-- ─── 13. Beschwerderecht ───────────────────────────── -->
+      <!-- ─── 14. Beschwerderecht ───────────────────────────── -->
       <div class="legal-section" id="beschwerderecht">
-        <h2>13. Beschwerderecht bei der Aufsichtsbehörde</h2>
+        <h2>14. Beschwerderecht bei der Aufsichtsbehörde</h2>
         <p>
           Du hast das Recht, dich bei einer Datenschutz-Aufsichtsbehörde über die
           Verarbeitung deiner personenbezogenen Daten zu beschweren.
@@ -464,9 +561,9 @@
       </div>
 
 
-      <!-- ─── 14. Änderungen ────────────────────────────────── -->
+      <!-- ─── 15. Änderungen ────────────────────────────────── -->
       <div class="legal-section" id="aenderungen">
-        <h2>14. Änderungen dieser Datenschutzerklärung</h2>
+        <h2>15. Änderungen dieser Datenschutzerklärung</h2>
         <p>
           Wir behalten uns vor, diese Datenschutzerklärung bei Bedarf anzupassen,
           etwa wenn sich technische oder rechtliche Grundlagen ändern.
@@ -485,6 +582,10 @@
   <!-- Absoluter Pfad + defer wie auf allen anderen Seiten
        (vorher: relatives "../LB_main.js" ohne defer) -->
   <script src="/Code/LB_main.js" defer></script>
+  <!-- Speicher-Modul des Lern-Tagebuchs (für Abschnitt 12: Status + Löschen).
+       Wird NICHT über LB_main.js geladen, sondern nur hier, auf der
+       Tagebuch-Seite und auf der Lernen-Übersicht (Konzept 5.1). -->
+  <script src="/Code/LB_tagebuch.js" defer></script>
 
   <!-- ── Lernfortschritt: Anzeige & Löschen ──────────────────────────
        Nutzt window.LBFortschritt aus /Code/LB_fortschritt.js. Weil dieses
@@ -563,6 +664,91 @@
       });
 
     })();
+  </script>
+
+  <!-- ── Lern-Tagebuch: Anzeige & Löschen (Abschnitt 12) ─────────────
+       Nutzt window.LBTagebuch aus /Code/LB_tagebuch.js. Das Modul ist mit
+       "defer" eingebunden und steht deshalb erst bei DOMContentLoaded
+       bereit — dieses Skript hier liefe sonst davor.
+       • Die Statuszeile nennt NUR die Anzahl der Einträge, nie Text.
+       • Löschen entfernt nur den Tagebuch-Key, nie den Lernfortschritt.
+       • Zweistufig im Kasten (Knopf → „Wirklich?" → Ja/Abbrechen) statt
+         window.confirm(), weil In-App-Browser solche Dialoge teils
+         unterdrücken und der Klick dann scheinbar nichts täte.
+       Ohne nutzbaren Speicher (privater Modus) bleibt der Kasten unsichtbar. -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var tb      = window.LBTagebuch;
+      var box     = document.getElementById('tagebuchBox');
+      var status  = document.getElementById('tagebuchStatus');
+      var vorher  = document.getElementById('tagebuchVorher');
+      var btn     = document.getElementById('tagebuchLoeschen');
+      var frage   = document.getElementById('tagebuchFrage');
+      var frageTx = document.getElementById('tagebuchFrageText');
+      var ja      = document.getElementById('tagebuchJa');
+      var nein    = document.getElementById('tagebuchNein');
+      if (!tb || !box || !tb.verfuegbar()) return;
+
+      function zahl(n) { return n + (n === 1 ? ' Tagebuch-Eintrag' : ' Tagebuch-Einträge'); }
+
+      // Statuszeile: nur Zahlen, nie Inhalte (Konzept 7.2)
+      function statusAnzeigen() {
+        var n = tb.zusammenfassung().eintraege;
+        if (n) {
+          status.textContent = 'Aktuell auf diesem Gerät gespeichert: ' + zahl(n) + '.';
+        } else if (tb.etwasGespeichert()) {
+          status.textContent = 'Aktuell sind auf diesem Gerät keine Tagebuch-Einträge gespeichert, ' +
+                               'nur deine Tagebuch-Einstellungen (Niveau, Sprachform).';
+        } else {
+          status.textContent = 'Aktuell ist auf diesem Gerät kein Lern-Tagebuch gespeichert.';
+        }
+        vorher.hidden = !n;                       // „Vorher sichern?" nur, wenn es Einträge gibt
+        btn.disabled = !tb.etwasGespeichert();
+      }
+
+      function frageZu() {
+        frage.hidden = true;
+        btn.hidden = false;
+      }
+
+      statusAnzeigen();
+      box.hidden = false;
+
+      btn.addEventListener('click', function () {
+        var n = tb.zusammenfassung().eintraege;
+        frageTx.textContent = (n
+          ? 'Wirklich alle ' + zahl(n) + ' und deine Tagebuch-Einstellungen löschen?'
+          : 'Wirklich deine Tagebuch-Einstellungen löschen?') +
+          ' Das lässt sich nicht rückgängig machen.';
+        btn.hidden = true;
+        frage.hidden = false;
+        nein.focus();                              // sicherer Standard: Abbrechen
+      });
+
+      nein.addEventListener('click', function () {
+        frageZu();
+        btn.focus();
+      });
+
+      ja.addEventListener('click', function () {
+        var ok = tb.alleLoeschen();
+        frageZu();
+        statusAnzeigen();
+        if (ok) {
+          status.textContent = 'Das Lern-Tagebuch auf diesem Gerät wurde gelöscht.';
+        } else {
+          status.textContent = '⚠ Löschen ging nicht – dein Browser lässt gerade keinen Zugriff auf seinen Speicher zu.';
+        }
+        status.setAttribute('tabindex', '-1');
+        status.focus();                            // der Knopf ist gesperrt — Fokus nicht ins Leere
+      });
+
+      // Ist die Tagebuch-Seite in einem zweiten Tab offen und ändert sich dort
+      // etwas, stimmt die Zahl hier sofort wieder.
+      window.addEventListener('storage', function (ev) {
+        if (ev.key === null || ev.key === tb.KEY) statusAnzeigen();
+      });
+    });
   </script>
 
 </body>

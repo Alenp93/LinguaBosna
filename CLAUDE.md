@@ -552,6 +552,34 @@ auf jeder Seite. Es hängt sich öffentlich an `window.LBFortschritt`.
   `lb-fortschritt-bereit` warten (Beispiel dazu am Ende von
   `LB_fortschritt.js`).
 
+## Lern-Tagebuch
+
+Seit Dezember 2026 gibt es im Lernen-Bereich das Lern-Tagebuch „Moj dnevnik"
+(`/Code/4_Lernen/lernen-tagebuch.html`, Karte an zweiter Stelle in
+`lernen-uebersicht.html`): jeden Tag eine Leitfrage (A1–A2, aus
+`Code/4_Lernen/tagebuch_data.json`) und ein paar eigene Sätze. Quelle der Wahrheit ist
+`Doku/Status/KONZEPT_Tagebuch.md`, die Regeln für Änderungen stehen in
+`Doku/Workflows/WORKFLOW_Lernen.md` (Abschnitt 5). Kurz das, was man nicht übersehen darf:
+
+- **Eigener Speicher, eigenes Modul.** Key `linguabosna.tagebuch` (getrennt vom
+  Lernfortschritt), Logik in `/Code/LB_tagebuch.js` (`window.LBTagebuch`). Anders als
+  `LB_fortschritt.js` wird es **nicht** über `LB_main.js` geladen, sondern per
+  `<script defer>` nur auf drei Seiten: Tagebuch, Lernen-Übersicht (Plakette) und
+  Datenschutz. Aufrufer starten deshalb in `DOMContentLoaded`.
+- **Die Texte sind die sensibelsten Daten der Seite** (Familie, Gesundheit, Namen). Darum
+  verbindlich: nichts in die Adresszeile, `document.title` fest, keine GoatCounter-Ereignisse,
+  kein `fetch` außer `tagebuch_data.json`, Eintragstexte nur mit `textContent`, Teilen nur auf
+  Klick (`navigator.share` oder Zwischenablage, nie `mailto:`), die Plakette zeigt nur
+  „Heute geschrieben ✓", nie einen Auszug.
+- **Sichern:** Export als Datei `linguabosna-tagebuch-JJJJ-MM-TT.json`; der Import ergänzt
+  nur fehlende Tage und überschreibt nie. Das ist der einzige Schutz gegen Gerätewechsel,
+  privaten Modus und Safaris 7-Tage-Regel – es gibt bewusst kein Backend.
+- **Löschen:** einzeln auf der Tagebuch-Seite (mit „Rückgängig"), alles unter „Meine Einträge"
+  oder auf der Datenschutzseite (Abschnitt 12, `LBTagebuch.alleLoeschen()`). Der
+  Lernfortschritt-Knopf in Abschnitt 11 löscht das Tagebuch **nicht** und umgekehrt.
+- **Neue Leitfragen** nur in die JSON, jede durch den `bosnisch-pruefer`. B1 ist als nächste
+  Daten-Session geplant (Konzept 10).
+
 ## Bekannte Lösungen / Fallstricke (nicht wiederholen)
 
 - **Mobile Overflow (Grammatik-Tabellen) – aktuelle Lösung (Juli 2026):** Tabellen sollen

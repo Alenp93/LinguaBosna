@@ -70,6 +70,9 @@
    nicht aufbewahrt, sondern entfernt: Ein leerer Eintrag soll weder
    im Zähler noch im Kalender auftauchen.
 
+   Session 3 (Rückblick & Korrektur): eintragLoeschen() und
+   eintragWiederherstellen() für „Eintrag löschen" + 10 Sekunden
+   „Rückgängig"; KEY für das storage-Ereignis (zweiter Tab).
    Export/Import der Sicherungsdatei kommen in Session 4 dazu.
    ============================================================ */
 
@@ -318,6 +321,38 @@
     return speichern(daten);
   }
 
+  // Den Eintrag eines Tages löschen (Session 3, „Eintrag löschen").
+  // Die Seite merkt sich den Eintrag VORHER selbst (eintrag(tag)), damit
+  // sie ihn 10 Sekunden lang über eintragWiederherstellen() zurückholen
+  // kann — der Speicher selbst kennt keinen Papierkorb.
+  // Rückgabe: true = gelöscht (oder gab es gar nicht), false = Speichern
+  // gescheitert (dann ist der Eintrag noch da).
+  function eintragLoeschen(tag) {
+    if (!istDatum(tag)) return false;
+    if (!verfuegbar()) return false;
+    var daten = laden();
+    if (!daten.eintraege.hasOwnProperty(tag)) return true;
+    delete daten.eintraege[tag];
+    return speichern(daten);
+  }
+
+  // Einen gerade gelöschten Eintrag unverändert zurücklegen („Rückgängig").
+  // Anders als eintragSchreiben() bleiben dabei ALLE Felder so, wie sie
+  // waren — auch "erstellt" und "geaendert".
+  // Sicherheitsregel: Gibt es an diesem Tag inzwischen wieder einen Eintrag
+  // (z. B. aus einem zweiten Tab), wird NICHTS überschrieben → false.
+  // Rückgabe: true = zurückgelegt, false = nicht möglich.
+  function eintragWiederherstellen(tag, alt) {
+    if (!istDatum(tag)) return false;
+    if (!verfuegbar()) return false;
+    var daten = laden();
+    if (daten.eintraege.hasOwnProperty(tag)) return false;
+    var sauber = eintragBereinigen(alt, tag);
+    if (!sauber) return false;
+    daten.eintraege[tag] = sauber;
+    return speichern(daten);
+  }
+
 
   /* ==========================================================
      4. EINSTELLUNGEN
@@ -409,18 +444,24 @@
      ========================================================== */
 
   window.LBTagebuch = {
-    verfuegbar:          verfuegbar,
-    laden:               laden,
-    heute:               heute,
-    eintrag:             eintrag,
-    alleEintraege:       alleEintraege,
-    eintragSchreiben:    eintragSchreiben,
-    einstellungen:       einstellungen,
-    einstellungenSetzen: einstellungenSetzen,
-    zusammenfassung:     zusammenfassung,
-    alleLoeschen:        alleLoeschen,
-    MAX_ZEICHEN:         MAX_ZEICHEN,
-    FORMEN:              FORMEN.slice()
+    verfuegbar:              verfuegbar,
+    laden:                   laden,
+    heute:                   heute,
+    eintrag:                 eintrag,
+    alleEintraege:           alleEintraege,
+    eintragSchreiben:        eintragSchreiben,
+    eintragLoeschen:         eintragLoeschen,
+    eintragWiederherstellen: eintragWiederherstellen,
+    einstellungen:           einstellungen,
+    einstellungenSetzen:     einstellungenSetzen,
+    zusammenfassung:         zusammenfassung,
+    alleLoeschen:            alleLoeschen,
+    // Name des localStorage-Keys — die Seite braucht ihn, um beim
+    // storage-Ereignis (Änderung aus einem zweiten Tab) zu erkennen,
+    // ob es um das Tagebuch geht.
+    KEY:                     SPEICHER_KEY,
+    MAX_ZEICHEN:             MAX_ZEICHEN,
+    FORMEN:                  FORMEN.slice()
   };
 
 })();

@@ -15,9 +15,14 @@
        Sonderzeichen, Checkliste). Die Seite bewertet nichts.
 
        Quelle der Wahrheit: Doku/Status/KONZEPT_Tagebuch.md.
-       Stand: Session 2 von 4 — Ansicht „Heute". Der Reiter
-       „Meine Einträge" ist noch ein Platzhalter (Session 3),
-       Sichern/Wiederherstellen als Datei folgt in Session 4.
+       Stand: Session 3 von 4.
+       • Session 2: Ansicht „Heute" (schreiben, Hilfen, Autosicherung).
+       • Session 3: Leseansicht nach „Fertig für heute", Ansicht
+         „Meine Einträge" (Zähler, Kalender, Liste in 30er-Blöcken,
+         Bearbeiten, Löschen mit 10 s „Rückgängig"), „Zur Korrektur
+         teilen", „Korrigierte Fassung", Abgleich mit einem zweiten Tab
+         über das storage-Ereignis.
+       • Session 4 (folgt): Sichern/Wiederherstellen als Datei.
 
        Bausteine:
        • Speicher: /Code/LB_tagebuch.js (window.LBTagebuch), eigener
@@ -141,7 +146,14 @@
   <!-- Header wird hier von LB_main.js hineingeladen -->
   <div id="header"></div>
 
-  <main>
+  <!-- tb-main: Diese Seite ist breiter als die übrigen Lernen-Seiten, damit
+       auf großen Bildschirmen Kalender und Liste nebeneinander passen
+       (Konzept 1.1). Die Ansicht „Heute" bleibt auf Lesebreite begrenzt. -->
+  <main class="tb-main">
+
+    <!-- Unsichtbare Ansage für Screenreader (z. B. „Eintrag gelöscht").
+         Steht von Anfang an im DOM, sonst würde die erste Ansage verschluckt. -->
+    <p class="lb-sr-only" id="tbAnsage" aria-live="polite"></p>
 
     <!-- ── Seitentitel ───────────────────────────────── -->
     <h1>Lern-Tagebuch</h1>
@@ -238,6 +250,13 @@
           </fieldset>
           <button type="button" class="btn-outline btn-klein" id="einstZu">Schließen</button>
         </section>
+
+        <!-- ════ SCHREIBMODUS ════
+             Alles, was nur beim Schreiben gebraucht wird. Nach „Fertig für
+             heute" wird dieser Block ausgeblendet und die Leseansicht
+             (#heuteLesen) erscheint. Beim nächsten Öffnen der Seite steht
+             der heutige Eintrag wieder im Schreibmodus (Konzept 1). -->
+        <div id="heuteSchreibmodus">
 
         <!-- Die Frage (oder: frei schreiben) -->
         <section class="tb-frage" id="tbFrage" aria-labelledby="frageText">
@@ -340,11 +359,26 @@
           <p class="tb-kopieren-rueck" id="kopierenRueck" role="status"></p>
         </div>
 
-        <!-- Abschluss -->
+        <!-- Abschluss: „Fertig für heute" + „Zur Korrektur teilen" (Skizze 1.1) -->
         <div class="tb-abschluss">
           <button type="button" class="btn-primary" id="fertigBtn">Fertig für heute</button>
+          <button type="button" class="btn-outline" id="teilenHeuteBtn"
+                  aria-expanded="false" aria-controls="teilenHeute">
+            Zur Korrektur teilen <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          </button>
         </div>
-        <p class="tb-bestaetigung hidden" id="tbBestaetigung" role="status"></p>
+        <!-- Hier baut das JavaScript bei Bedarf das Teilen-Feld auf (Abschnitt 13) -->
+        <div id="teilenHeute" class="hidden"></div>
+
+        </div><!-- /#heuteSchreibmodus -->
+
+        <p class="tb-bestaetigung hidden" id="tbBestaetigung" role="status" tabindex="-1"></p>
+
+        <!-- ════ LESEMODUS ════
+             Erscheint nach „Fertig für heute": der Eintrag zum Nachlesen,
+             mit „Weiterschreiben", „Zur Korrektur teilen" und
+             „Korrigierte Fassung". Baut das JavaScript (Abschnitt 12). -->
+        <div id="heuteLesen" class="hidden"></div>
 
         <!-- Checkliste zur Selbstkontrolle. Abhaken wird bewusst NICHT
              gespeichert (Konzept 2). „Fertig für heute" klappt sie auf. -->
@@ -362,15 +396,70 @@
 
 
     <!-- =====================================================
-         ANSICHT „MEINE EINTRÄGE" — Platzhalter bis Session 3
-         (Kalender, Liste, Bearbeiten, Löschen, Korrektur teilen)
+         ANSICHT „MEINE EINTRÄGE" (Session 3, Konzept 1.1 und 8)
+         Zähler · Kalender · Liste nach Monaten. Alles darin baut das
+         JavaScript (Abschnitt 14), hier steht nur das Gerüst.
+         Keine Serie, keine roten Markierungen für leere Tage:
+         Eine Pause wird nie bestraft.
          ===================================================== -->
     <section id="ansichtEintraege" role="tabpanel" aria-labelledby="reiterEintraege" class="hidden">
-      <div class="tb-karte tb-platzhalter">
-        <i class="fa-solid fa-calendar-days tb-platzhalter-icon" aria-hidden="true"></i>
-        <h2>Meine Einträge</h2>
-        <p>Hier siehst du bald alle deine Einträge – mit Kalender, zum Nachlesen und Bearbeiten.</p>
-        <p class="tb-platzhalter-zahl" id="platzhalterZahl"></p>
+
+      <!-- Zähler: „14 Einträge · 3 in dieser Woche" -->
+      <p class="tb-eintraege-zaehler hidden" id="eintraegeZaehler" tabindex="-1"></p>
+
+      <!-- Noch kein Eintrag -->
+      <div class="tb-karte tb-leer hidden" id="eintraegeLeer">
+        <i class="fa-solid fa-feather-pointed tb-leer-icon" aria-hidden="true"></i>
+        <h2 id="eintraegeLeerTitel" tabindex="-1">Noch keine Einträge</h2>
+        <p id="eintraegeLeerText">Sobald du ein paar Sätze schreibst, erscheint dein Eintrag hier – mit einem Punkt im Kalender.</p>
+        <button type="button" class="btn-primary btn-klein" id="leerZuHeute">Heute schreiben</button>
+      </div>
+
+      <!-- Kalender + Liste. Ab 900 px nebeneinander, darunter untereinander. -->
+      <div class="tb-rueckblick hidden" id="tbRueckblick">
+
+        <!-- ── Monatskalender ──
+             Tage mit Eintrag tragen einen goldenen Punkt und lassen sich
+             antippen (öffnet den Eintrag in der Liste). Heute ist umrandet.
+             Leere Tage sind einfach leer. -->
+        <section class="tb-kalender" aria-labelledby="kalUeberschrift">
+          <h2 id="kalUeberschrift" class="lb-sr-only">Kalender</h2>
+          <div class="tb-kal-kopf">
+            <button type="button" class="tb-kal-blaettern" id="kalZurueck" aria-label="Vorheriger Monat">
+              <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+            </button>
+            <p class="tb-kal-monat" id="kalMonat" aria-live="polite"></p>
+            <button type="button" class="tb-kal-blaettern" id="kalVor" aria-label="Nächster Monat">
+              <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            </button>
+          </div>
+          <table class="tb-kal" aria-labelledby="kalMonat">
+            <thead>
+              <tr>
+                <th scope="col" abbr="Montag">Mo</th>
+                <th scope="col" abbr="Dienstag">Di</th>
+                <th scope="col" abbr="Mittwoch">Mi</th>
+                <th scope="col" abbr="Donnerstag">Do</th>
+                <th scope="col" abbr="Freitag">Fr</th>
+                <th scope="col" abbr="Samstag">Sa</th>
+                <th scope="col" abbr="Sonntag">So</th>
+              </tr>
+            </thead>
+            <tbody id="kalTage"></tbody>
+          </table>
+          <p class="tb-kal-legende">
+            <span class="tb-kal-punkt" aria-hidden="true"></span> Tag mit Eintrag – antippen zum Lesen
+          </p>
+        </section>
+
+        <!-- ── Liste: neueste zuerst, nach Monaten gruppiert ── -->
+        <section class="tb-liste" aria-labelledby="listeUeberschrift">
+          <h2 id="listeUeberschrift" class="lb-sr-only">Alle Einträge</h2>
+          <div id="tbListe"></div>
+          <div class="tb-mehr-box">
+            <button type="button" class="btn-outline btn-klein hidden" id="mehrBtn">Ältere anzeigen</button>
+          </div>
+        </section>
       </div>
     </section>
 
@@ -381,7 +470,7 @@
 
 
   <!-- ======================================================
-       JavaScript: Ansicht „Heute"
+       JavaScript: Ansicht „Heute" und „Meine Einträge"
 
        Ablauf
        1. DOMContentLoaded: LB_tagebuch.js (defer) steht bereit.
@@ -393,6 +482,20 @@
           Datum (Tage seit 2026-01-01 mod Anzahl, Konzept 3.2).
        4. Schreiben: nach 1 s Tipp-Pause sichern, zusätzlich beim
           Verlassen der Seite. Scheitert das Sichern → Warnung.
+       5. „Fertig für heute" → Leseansicht (Abschnitt 12).
+       6. „Meine Einträge": Zähler, Kalender, Liste (Abschnitt 14),
+          Bearbeiten (11), Teilen (13), Löschen + Rückgängig (15).
+       7. Zweiter Tab: storage-Ereignis (Abschnitt 16).
+
+       Übersicht der Abschnitte
+        1 Start                     9 „Fertig für heute"
+        2 Schreibbereich aufbauen  10 Reiter
+        3 Frage und Hilfen         11 Kleine Editoren (Bearbeiten, Korrektur)
+        4 Frage wechseln           12 Leseansicht eines Eintrags
+        5 Einstellungen            13 Zur Korrektur teilen
+        6 Sonderzeichen/Einfügen   14 Meine Einträge: Zähler, Kalender, Liste
+        7 Schreiben + Sichern      15 Löschen und Rückgängig
+        8 Speicherfehler           16 Zweiter Tab (storage-Ereignis)
        ====================================================== -->
   <script>
   "use strict";
@@ -429,8 +532,28 @@
   var ungesichert = false;       // getippt, aber noch nicht gesichert
   var speicherFehler = false;    // letzter Sicherungsversuch gescheitert?
   var pauseTimer = null;
-  var gross = false;             // Aa-Taste gedrückt (gilt für ein Zeichen)
-  var feldBenutzt = false;       // war der Cursor schon einmal im Textfeld?
+  // „Heute" ist entweder im Schreibmodus oder (nach „Fertig für heute")
+  // in der Leseansicht.
+  var heuteModus = 'schreiben';  // 'schreiben' | 'lesen'
+
+  /* ── Zustand der Ansicht „Meine Einträge" (Session 3) ──
+     Alles hier lebt nur im Speicher der Seite — nichts davon kommt in die
+     Adresszeile (Konzept 7.3). Die Liste wird bei jeder Änderung komplett
+     neu gezeichnet; diese Variablen sorgen dafür, dass dabei aufgeklappte
+     Einträge, offene Felder und der Tastatur-Fokus erhalten bleiben.      */
+  var BLOCK = 30;                // Einträge pro Block („Ältere anzeigen")
+  var RUECK_MS = 10000;          // so lange gibt es „Rückgängig" (Konzept 5.3)
+  var anzahlSichtbar = BLOCK;    // wie viele Einträge die Liste gerade zeigt
+  var offen = {};                // Tag → true: dieser Eintrag ist aufgeklappt
+  var kal = null;                // angezeigter Kalendermonat { j: Jahr, m: 0–11 }
+  var loeschFrage = null;        // Tag, bei dem gerade „Wirklich löschen?" steht
+  var rueck = null;              // gerade gelöscht: { tag, eintrag, bis, timer, meldung }
+  var teilenOffen = null;        // welches Teilen-Feld offen ist: "ort|tag"
+  // Ein kleiner Editor (Text eines älteren Eintrags oder korrigierte Fassung).
+  // Es ist immer höchstens EINER offen:
+  //   { ort: 'heute'|'liste', tag, art: 'text'|'korrektur',
+  //     entwurf, ungesichert, status, timer }
+  var bearbeitung = null;
 
   function $(id) { return document.getElementById(id); }
 
@@ -489,7 +612,9 @@
     // Gespeichertes Niveau gibt es (nicht mehr) in der JSON → erstes nehmen.
     if (daten && niveaus.indexOf(einst.niveau) === -1) einst.niveau = niveaus[0];
 
-    baueZeichenleiste();
+    baueZeichenleiste($('tbZeichen'), $('tbText'), function (ok) {
+      if (ok) textGeaendert(); else statusAktualisieren('voll');
+    });
     baueWahl($('einfuehrungNiveau'), 'einfNiveau', niveauOptionen(), einst.niveau, function (w) { einst.niveau = w; });
     // Ohne Leitfragen gibt es keine Niveaus zur Auswahl.
     if (!daten) $('einfuehrungNiveau').parentNode.classList.add('hidden');
@@ -545,7 +670,7 @@
 
     // Text
     $('tbText').value = e ? e.text : '';
-    feldBenutzt = false;
+    $('tbText').dataset.benutzt = '';   // Cursor war noch nicht im Feld (siehe einfuegenIn)
     ungesichert = false;
 
     // Frage: die des gespeicherten Eintrags, sonst die Frage des Tages.
@@ -578,10 +703,11 @@
     }
 
     zeigeFrage();
-    textfeldAnpassen();
     statusAktualisieren(e ? 'gesichert' : 'leer');
     zaehlerAktualisieren();
-    $('tbBestaetigung').classList.add('hidden');
+    // Ein neu aufgebauter Tag beginnt immer im Schreibmodus (Konzept 1:
+    // „Am selben Tag später noch einmal öffnen → wieder im Schreibmodus").
+    heuteSchreibmodus(false);
   }
 
   // Frage des Tages: Tage seit dem Stichtag mod Anzahl Fragen des Niveaus.
@@ -832,6 +958,7 @@
     klappe('woerterBtn', 'woerterBox', false);
     zeigeFrage();
     if ($('tbText').value.trim()) { ungesichert = true; sichern(); }
+    teilenSchreibenAktualisieren();       // offenes Teilen-Feld zeigt die neue Frage
   }
 
 
@@ -897,6 +1024,9 @@
     einst.niveau = wert;
     TB.einstellungenSetzen({ niveau: wert });
     einstKurzAktualisieren();
+    // In der Leseansicht ist der Eintrag „fertig": Er behält seine Frage.
+    // Das neue Niveau gilt ab der nächsten Frage.
+    if (heuteModus === 'lesen') return;
     zustand.niveau = wert;
     if (zustand.modus === 'frei') {
       zeigeCheckliste();
@@ -914,6 +1044,8 @@
     TB.einstellungenSetzen({ form: wert });
     einstKurzAktualisieren();
     zeigeFrage();
+    teilenSchreibenAktualisieren();
+    if (heuteModus === 'lesen') heuteLesenZeichnen();   // Frage dort ebenfalls mit {m|ž}
   }
 
   $('einstBtn').addEventListener('click', function () {
@@ -941,9 +1073,29 @@
     btn.addEventListener('mousedown', function (e) { e.preventDefault(); });
   }
 
-  function baueZeichenleiste() {
-    var leiste = $('tbZeichen');
+  // Baut eine Leiste č ć š ž đ + Aa für ein beliebiges Textfeld — seit
+  // Session 3 nicht nur für das Feld „Heute", sondern auch für die kleinen
+  // Editoren (älteren Eintrag bearbeiten, korrigierte Fassung).
+  //   leiste:        leeres Element, in das die Knöpfe kommen
+  //   feld:          das <textarea>, in das geschrieben wird
+  //   nachEinfuegen: wird nach jedem Knopfdruck aufgerufen, mit true
+  //                  (eingefügt) oder false (Feld wäre zu voll)
+  function baueZeichenleiste(leiste, feld, nachEinfuegen) {
+    var gross = false;               // Aa gedrückt? (gilt für EIN Zeichen)
+    var aa;
     leiste.textContent = '';
+
+    function beschriften() {
+      leiste.querySelectorAll('[data-zeichen]').forEach(function (btn) {
+        var z = gross ? btn.dataset.zeichen.toUpperCase() : btn.dataset.zeichen;
+        btn.textContent = z;
+        btn.setAttribute('aria-label', 'Zeichen ' + z + ' einfügen');
+      });
+      aa.setAttribute('aria-pressed', gross ? 'true' : 'false');
+      aa.setAttribute('aria-label', gross ? 'Großbuchstabe ist an' : 'Großbuchstabe für das nächste Zeichen');
+      aa.classList.toggle('aktiv', gross);
+    }
+
     SONDERZEICHEN.forEach(function (z) {
       var btn = document.createElement('button');
       btn.type = 'button';
@@ -952,51 +1104,41 @@
       btn.lang = 'bs';
       behalteFokus(btn);
       btn.addEventListener('click', function () {
-        einfuegen(gross ? z.toUpperCase() : z, 'zeichen');
+        var ok = einfuegenIn(feld, gross ? z.toUpperCase() : z, 'zeichen');
         // Aa gilt wie die Umschalttaste am Handy nur für EIN Zeichen.
-        if (gross) { gross = false; zeichenBeschriften(); }
+        if (gross) { gross = false; beschriften(); }
+        nachEinfuegen(ok);
       });
       leiste.appendChild(btn);
     });
 
     // Aa: Großbuchstabe (Satzanfang, Namen wie Šejla, Čapljina)
-    var aa = document.createElement('button');
+    aa = document.createElement('button');
     aa.type = 'button';
     aa.className = 'tb-zeichen-btn tb-zeichen-gross';
-    aa.id = 'grossBtn';
     aa.textContent = 'Aa';
     aa.title = 'Großbuchstabe (gilt für ein Zeichen)';
     behalteFokus(aa);
     aa.addEventListener('click', function () {
       gross = !gross;
-      zeichenBeschriften();
+      beschriften();
     });
     leiste.appendChild(aa);
-    zeichenBeschriften();
+    beschriften();
   }
 
-  function zeichenBeschriften() {
-    $('tbZeichen').querySelectorAll('[data-zeichen]').forEach(function (btn) {
-      var z = gross ? btn.dataset.zeichen.toUpperCase() : btn.dataset.zeichen;
-      btn.textContent = z;
-      btn.setAttribute('aria-label', 'Zeichen ' + z + ' einfügen');
-    });
-    var aa = $('grossBtn');
-    aa.setAttribute('aria-pressed', gross ? 'true' : 'false');
-    aa.setAttribute('aria-label', gross ? 'Großbuchstabe ist an' : 'Großbuchstabe für das nächste Zeichen');
-    aa.classList.toggle('aktiv', gross);
-  }
-
-  // Text an der Cursorposition einfügen.
+  // Text an der Cursorposition eines Feldes einfügen.
   //   art 'zeichen' → genau dort, ohne Leerzeichen (mitten im Wort möglich)
   //   art 'wort' / 'anfang' → mit Leerzeichen davor, falls nötig
-  // War der Cursor noch nie im Feld, wird hinten angehängt (im leeren
-  // Feld also am Anfang). Danach steht der Cursor hinter dem Eingefügten.
-  function einfuegen(text, art) {
-    var feld = $('tbText');
+  // War der Cursor noch nie im Feld (data-benutzt leer), wird hinten
+  // angehängt (im leeren Feld also am Anfang). Danach steht der Cursor
+  // hinter dem Eingefügten.
+  // Rückgabe: false, wenn das Feld dadurch über MAX_ZEICHEN käme
+  // (dann bleibt es unverändert).
+  function einfuegenIn(feld, text, art) {
     var wert = feld.value;
     var start = wert.length, ende = wert.length;
-    if (feldBenutzt && typeof feld.selectionStart === 'number') {
+    if (feld.dataset.benutzt === '1' && typeof feld.selectionStart === 'number') {
       start = feld.selectionStart;
       ende = feld.selectionEnd;
     }
@@ -1004,15 +1146,18 @@
     if (art !== 'zeichen' && davor && !/\s$/.test(davor)) text = ' ' + text;
 
     var neu = davor + text + wert.slice(ende);
-    if (neu.length > TB.MAX_ZEICHEN) {
-      statusAktualisieren('voll');
-      return;
-    }
+    if (neu.length > TB.MAX_ZEICHEN) return false;
     feld.value = neu;
     var pos = start + text.length;
     if (document.activeElement !== feld) feld.focus();
     feld.setSelectionRange(pos, pos);
-    feldBenutzt = true;
+    feld.dataset.benutzt = '1';
+    return true;
+  }
+
+  // Einfügen ins Feld „Heute" (Satzanfang, Wortbank, Sonderzeichen)
+  function einfuegen(text, art) {
+    if (!einfuegenIn($('tbText'), text, art)) { statusAktualisieren('voll'); return; }
     textGeaendert();
   }
 
@@ -1023,7 +1168,7 @@
 
   var feld = $('tbText');
   feld.maxLength = 3000;              // = LBTagebuch.MAX_ZEICHEN (Konzept 5.2)
-  feld.addEventListener('focus', function () { feldBenutzt = true; });
+  feld.addEventListener('focus', function () { feld.dataset.benutzt = '1'; });
   feld.addEventListener('input', textGeaendert);
 
   function textGeaendert() {
@@ -1031,6 +1176,7 @@
     textfeldAnpassen();
     statusAktualisieren('tippt');
     $('tbBestaetigung').classList.add('hidden');
+    teilenSchreibenAktualisieren();     // Vorschau im offenen Teilen-Feld mitziehen
     clearTimeout(pauseTimer);
     pauseTimer = setTimeout(sichern, PAUSE_MS);
   }
@@ -1064,30 +1210,41 @@
   // Beim Verlassen der Seite sofort sichern — auf dem Handy wird ein Tab
   // oft ohne Vorwarnung beendet. visibilitychange kommt dabei zuverlässiger
   // als pagehide; beide schaden nicht.
+  // Die kleinen Editoren (Abschnitt 11) werden dabei gleich mitgesichert.
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'hidden') {
       if (ungesichert) sichern();
+      editorSichern();
     } else if (TB && zustand.tag && TB.heute() !== zustand.tag) {
       // Die Seite war über Mitternacht offen: Der alte Tag ist gesichert,
-      // jetzt beginnt der neue (Konzept 5.2).
+      // jetzt beginnt der neue (Konzept 5.2). Auch Kalender und Liste
+      // („heute" umrandet) müssen auf den neuen Tag umspringen.
       if (ungesichert) sichern();
-      aufbauFuerTag(TB.heute());
+      editorSichern();
+      if (!$('tbSchreiben').classList.contains('hidden')) aufbauFuerTag(TB.heute());
+      if (!$('ansichtEintraege').classList.contains('hidden')) eintraegeZeichnen();
     }
   });
-  window.addEventListener('pagehide', function () { if (ungesichert) sichern(); });
+  window.addEventListener('pagehide', function () {
+    if (ungesichert) sichern();
+    editorSichern();
+  });
 
   // Letzte Rettung: Speichert der Browser nicht und steht Text im Feld,
   // fragt der Browser vor dem Schließen nach (sofern er das zulässt).
   window.addEventListener('beforeunload', function (e) {
-    if (speicherFehler && $('tbText').value.trim()) {
+    var heuteInGefahr  = speicherFehler && $('tbText').value.trim();
+    var editorInGefahr = bearbeitung && bearbeitung.status === 'fehler' && bearbeitung.entwurf.trim();
+    if (heuteInGefahr || editorInGefahr) {
       e.preventDefault();
       e.returnValue = '';
     }
   });
 
   // Das Feld wächst mit dem Text mit (statt innen zu scrollen).
-  function textfeldAnpassen() {
-    var f = $('tbText');
+  function textfeldAnpassen() { feldWachsen($('tbText')); }
+  function feldWachsen(f) {
+    if (!f.offsetParent) return;        // unsichtbar → scrollHeight wäre 0
     f.style.height = 'auto';
     f.style.height = (f.scrollHeight + 4) + 'px';
   }
@@ -1122,13 +1279,14 @@
     var p = $('tbZaehler');
     if (!z.eintraege) { p.classList.add('hidden'); }
     else {
-      p.textContent = z.eintraege + (z.eintraege === 1 ? ' Eintrag' : ' Einträge') +
-                      ' · ' + z.dieseWoche + ' in dieser Woche';
+      p.textContent = zaehlerText(z);
       p.classList.remove('hidden');
     }
-    $('platzhalterZahl').textContent = z.eintraege
-      ? 'Gespeichert auf diesem Gerät: ' + z.eintraege + (z.eintraege === 1 ? ' Eintrag.' : ' Einträge.')
-      : '';
+  }
+  // Derselbe Wortlaut unter dem Schreibfeld und oben auf „Meine Einträge"
+  function zaehlerText(z) {
+    return z.eintraege + (z.eintraege === 1 ? ' Eintrag' : ' Einträge') +
+           ' · ' + z.dieseWoche + ' in dieser Woche';
   }
 
 
@@ -1176,9 +1334,19 @@
 
   /* =====================================================
      9. „FERTIG FÜR HEUTE"
-     Sichert sofort und klappt die Checkliste auf (Konzept 1,
-     Schritte 5–6). Die Leseansicht danach kommt in Session 3.
+     Sichert sofort, wechselt in die Leseansicht und klappt die
+     Checkliste auf (Konzept 1, Schritte 5–6). Die Leseansicht gilt
+     nur bis zum nächsten Öffnen der Seite — dann steht der Eintrag
+     wieder im Schreibmodus.
      ===================================================== */
+
+  // Freundliche Zeile bei runden Zahlen (Konzept 8) — kein Pop-up,
+  // kein Druck. Danach jede volle Hundert.
+  var MEILENSTEINE = [10, 25, 50, 100];
+  function meilensteinText(n) {
+    var rund = MEILENSTEINE.indexOf(n) !== -1 || (n > 100 && n % 100 === 0);
+    return rund ? ' ' + n + ' Einträge auf Bosnisch – bravo!' : '';
+  }
 
   $('fertigBtn').addEventListener('click', function () {
     var b = $('tbBestaetigung');
@@ -1198,10 +1366,18 @@
     bs.lang = 'bs';
     bs.textContent = 'Vidimo se sutra!';
     b.appendChild(bs);
+    var stein = meilensteinText(z.eintraege);
+    if (stein) b.appendChild(document.createTextNode(stein));
     b.className = 'tb-bestaetigung';
+
+    heuteLesemodus();
+    b.classList.remove('hidden');          // heuteLesemodus() blendet sie nicht aus, sicher ist sicher
 
     $('tbCheckliste').open = true;
     var ruhig = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Der Knopf „Fertig" ist jetzt ausgeblendet — den Tastatur-Fokus auf die
+    // Bestätigung setzen, damit er nicht ins Leere fällt.
+    b.focus({ preventScroll: true });
     b.scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth', block: 'center' });
   });
 
@@ -1212,6 +1388,12 @@
 
   var reiter = [$('reiterHeute'), $('reiterEintraege')];
   function reiterWaehlen(btn, fokus) {
+    // Vor dem Wechsel nichts liegen lassen: Text von „Heute" sichern und
+    // einen offenen kleinen Editor schließen (er wird dabei gesichert).
+    if (ungesichert) sichern();
+    editorBeenden();
+    loeschFrage = null;
+
     reiter.forEach(function (r) {
       var aktiv = (r === btn);
       r.classList.toggle('aktiv', aktiv);
@@ -1219,8 +1401,17 @@
       r.tabIndex = aktiv ? 0 : -1;
       $(r.getAttribute('aria-controls')).classList.toggle('hidden', !aktiv);
     });
+
+    // Die gezeigte Ansicht frisch aufbauen — in der anderen kann sich
+    // inzwischen etwas geändert haben (z. B. korrigierte Fassung, Löschen).
+    if (btn === reiter[1]) {
+      eintraegeZeichnen();
+    } else if (heuteModus === 'lesen') {
+      heuteLesenZeichnen();
+    } else {
+      textfeldAnpassen();                  // war versteckt → Höhe neu messen
+    }
     if (fokus) btn.focus();
-    if (btn === reiter[1] && ungesichert) sichern();   // vor dem Wechsel nichts liegen lassen
   }
   reiter.forEach(function (r, i) {
     r.addEventListener('click', function () { reiterWaehlen(r, false); });
@@ -1233,11 +1424,1200 @@
   });
 
 
+  /* =====================================================
+     11. KLEINE EDITOREN (Session 3)
+     Zwei Felder, die nur bei Bedarf erscheinen:
+     • „✎ Bearbeiten" eines ÄLTEREN Eintrags (Konzept 5.3). Der heutige
+       Eintrag wird immer in „Heute" bearbeitet („Weiterschreiben").
+     • „Korrigierte Fassung (optional)" (Konzept 2.1): Dorthin kopiert man
+       die Verbesserung, die man von Familie oder Lehrkraft zurückbekommt.
+     Beide sichern wie „Heute" automatisch nach einer Tipp-Pause. Es ist
+     immer nur EIN Editor offen (Variable „bearbeitung").
+     ===================================================== */
+
+  // Öffnet einen Editor. Ein schon offener wird vorher gesichert und geschlossen.
+  //   ort: 'heute' (Leseansicht unter „Heute") oder 'liste' („Meine Einträge")
+  //   art: 'text' (eigener Text) oder 'korrektur' (korrigierte Fassung)
+  function editorStarten(ort, tag, art) {
+    if (!editorBeenden()) return;          // alter Editor konnte nicht sichern → offen lassen
+    var e = TB.eintrag(tag);
+    if (!e) return;
+    loeschFrage = null;
+    if (teilenOffen === ort + '|' + tag) teilenOffen = null;
+    bearbeitung = {
+      ort: ort, tag: tag, art: art,
+      entwurf: art === 'text' ? e.text : e.korrektur,
+      ungesichert: false, status: '', timer: null
+    };
+    ortNeuZeichnen(ort, { fokus: ort + '|' + tag + '|feld', ansEnde: true });
+  }
+
+  // Sichert den offenen Editor, falls es etwas zu sichern gibt. → true/false
+  function editorSichern() {
+    var b = bearbeitung;
+    if (!b || !b.ungesichert) return true;
+    clearTimeout(b.timer);
+    if (b.art === 'text' && !b.entwurf.trim()) {
+      // Einen LEEREN Text speichern wir bei älteren Einträgen bewusst nicht:
+      // Sonst verschwände der ganze Eintrag — ohne Rückfrage und ohne
+      // „Rückgängig". Zum Entfernen gibt es „Eintrag löschen".
+      b.ungesichert = false;
+      b.status = 'leer';
+      editorStatusZeigen(b);
+      return true;
+    }
+    var felder = {};
+    felder[b.art] = b.entwurf;            // { text: … } oder { korrektur: … }
+    var ok = TB.eintragSchreiben(b.tag, felder);
+    b.ungesichert = !ok;
+    b.status = ok ? 'gesichert' : 'fehler';
+    editorStatusZeigen(b);
+    if (!ok) ansage('Dein Text wurde nicht gesichert. Kopiere ihn, bevor du die Seite schließt.');
+    return ok;
+  }
+
+  // Sichert und schließt den offenen Editor. Scheitert das Sichern, bleibt
+  // er offen (→ false), damit der Entwurf nicht verloren geht. Neu
+  // gezeichnet wird hier nicht — das macht der Aufrufer.
+  function editorBeenden() {
+    if (!bearbeitung) return true;
+    if (!editorSichern()) return false;
+    clearTimeout(bearbeitung.timer);
+    bearbeitung = null;
+    return true;
+  }
+
+  // Wird bei jeder Eingabe im Editor aufgerufen
+  function editorGetippt(feld) {
+    var b = bearbeitung;
+    if (!b) return;
+    b.entwurf = feld.value;
+    b.ungesichert = true;
+    b.status = 'tippt';
+    feldWachsen(feld);
+    editorStatusZeigen(b);
+    clearTimeout(b.timer);
+    b.timer = setTimeout(editorSichern, PAUSE_MS);
+  }
+
+  var EDITOR_STATUS = {
+    gesichert: '✓ Gesichert',
+    tippt:     '… wird gesichert',
+    voll:      '⚠ Das Feld ist voll',
+    fehler:    '⚠ Nicht gesichert – kopiere deinen Text, bevor du die Seite schließt.',
+    leer:      'Ein leerer Text wird nicht gespeichert. Zum Entfernen gibt es „Eintrag löschen".'
+  };
+  function editorStatusZeigen(b) {
+    var s = b && b.statusEl;
+    if (!s) return;
+    var text = EDITOR_STATUS[b.status] || '';
+    if (b.entwurf.length >= REST_AB) text += (text ? ' · ' : '') + 'Noch ' + (TB.MAX_ZEICHEN - b.entwurf.length) + ' Zeichen';
+    s.textContent = text;
+    s.className = 'tb-statuszeile tb-editor-status tb-sicher-' + (b.status || 'leer');
+  }
+
+  // Baut das Feld eines Editors (Beschriftung, Textfeld, Sonderzeichen,
+  // Statuszeile, „Fertig"). Textfeld und Statuszeile merkt sich
+  // „bearbeitung" direkt (feldEl, statusEl) — so trifft das Skript immer
+  // den aktuell sichtbaren Editor, nie eine alte, versteckte Kopie.
+  function baueEditor(b) {
+    var feldId = 'editor-' + b.ort + '-' + b.tag;
+    var box = el('div', 'tb-editor');
+    var label = el('label', 'tb-editor-label');
+    label.htmlFor = feldId;
+    label.textContent = b.art === 'text' ? 'Dein Text' : 'Korrigierte Fassung (optional)';
+    box.appendChild(label);
+
+    var hinweis = null;
+    if (b.art === 'korrektur') {
+      hinweis = el('p', 'tb-editor-hinweis');
+      hinweis.id = feldId + '-hinweis';
+      hinweis.textContent = 'Füge hier die verbesserte Fassung ein, die du zurückbekommen hast. ' +
+                            'Dein eigener Text bleibt daneben erhalten – im Vergleich siehst du, was sich geändert hat.';
+      box.appendChild(hinweis);
+    }
+
+    // Wie das Feld „Heute": ohne Rechtschreibprüfung (Konzept 2)
+    var feld = document.createElement('textarea');
+    feld.id = feldId;
+    feld.className = 'tb-text tb-text-klein';
+    feld.lang = 'bs';
+    feld.rows = 4;
+    feld.spellcheck = false;
+    feld.setAttribute('autocorrect', 'off');
+    feld.setAttribute('autocapitalize', 'sentences');
+    feld.setAttribute('autocomplete', 'off');
+    feld.maxLength = TB.MAX_ZEICHEN;
+    feld.value = b.entwurf;              // .value, nie innerHTML
+    feld.dataset.fokus = b.ort + '|' + b.tag + '|feld';
+    if (hinweis) feld.setAttribute('aria-describedby', hinweis.id);
+    feld.addEventListener('focus', function () { feld.dataset.benutzt = '1'; });
+    feld.addEventListener('input', function () { editorGetippt(feld); });
+    box.appendChild(feld);
+    b.feldEl = feld;
+
+    var leiste = el('div', 'tb-zeichen');
+    leiste.setAttribute('role', 'group');
+    leiste.setAttribute('aria-label', 'Sonderzeichen einfügen');
+    baueZeichenleiste(leiste, feld, function (ok) {
+      if (ok) { editorGetippt(feld); return; }
+      if (bearbeitung) { bearbeitung.status = 'voll'; editorStatusZeigen(bearbeitung); }
+    });
+    box.appendChild(leiste);
+
+    var fuss = el('div', 'tb-editor-fuss');
+    var status = el('p', 'tb-statuszeile tb-editor-status');
+    fuss.appendChild(status);
+    b.statusEl = status;
+    var zurueckRolle = b.art === 'text' ? 'bearbeiten' : 'korrektur';
+    fuss.appendChild(knopf('btn-primary btn-klein', 'Fertig', b.ort + '|' + b.tag + '|fertig', function () {
+      var alt = bearbeitung;
+      if (!alt) return;
+      if (!editorBeenden()) return;       // Fehler steht in der Statuszeile, Entwurf bleibt
+      ortNeuZeichnen(alt.ort, { fokus: alt.ort + '|' + alt.tag + '|' + zurueckRolle });
+    }));
+    box.appendChild(fuss);
+
+    editorStatusZeigen(b);                // Status gleich beim Aufbau zeigen (z. B. nach dem Neuzeichnen)
+    return box;
+  }
+
+  // Nach dem Neuzeichnen: Das Editor-Feld steht jetzt im DOM, erst jetzt
+  // lässt sich seine Höhe an den Text anpassen.
+  function editorFeldWachsen() {
+    if (bearbeitung && bearbeitung.feldEl) feldWachsen(bearbeitung.feldEl);
+  }
+
+
+  /* =====================================================
+     12. LESEANSICHT EINES EINTRAGS
+     Wird an zwei Stellen gebraucht und deshalb nur einmal gebaut:
+     • unter „Heute" nach „Fertig für heute" (ort = 'heute')
+     • in „Meine Einträge", wenn man einen Eintrag aufklappt (ort = 'liste')
+     Inhalt: Frage, „Mein Text" und — falls vorhanden — „Korrigiert"
+     untereinander (Konzept 2.1), dazu die Knöpfe. Alle Texte über
+     textContent (Konzept 7.3).
+     ===================================================== */
+
+  function baueLeseansicht(ort, tag, e) {
+    var box = el('div', 'tb-lesen');
+    var schluessel = ort + '|' + tag;
+    var hier = (bearbeitung && bearbeitung.ort === ort && bearbeitung.tag === tag) ? bearbeitung : null;
+    var korr = !!(e.korrektur && e.korrektur.trim());
+
+    // Frage (gespeichert mit {m|ž}, aufgelöst nach „Meine Form")
+    if (e.frage) {
+      var fr = el('p', 'tb-lesen-frage');
+      fr.lang = 'bs';
+      fr.textContent = formen(e.frage);
+      box.appendChild(fr);
+      var de = frageDeutsch(e);
+      if (de) {
+        var pde = el('p', 'tb-lesen-frage-de');
+        pde.textContent = formen(de);
+        box.appendChild(pde);
+      }
+    } else {
+      var frei = el('p', 'tb-lesen-frage tb-lesen-frei');
+      frei.textContent = 'Frei geschrieben';
+      box.appendChild(frei);
+    }
+
+    // „Mein Text" — oder sein Editor
+    if (hier && hier.art === 'text') {
+      box.appendChild(baueEditor(hier));
+    } else {
+      if (korr) box.appendChild(etikett('Mein Text', ''));
+      var t = el('p', 'tb-lesen-text');
+      t.lang = 'bs';
+      t.textContent = e.text;
+      box.appendChild(t);
+    }
+
+    // „Korrigiert" — oder sein Editor
+    if (hier && hier.art === 'korrektur') {
+      box.appendChild(baueEditor(hier));
+    } else if (korr) {
+      box.appendChild(etikett('Korrigiert', 'tb-lesen-etikett-korr'));
+      var k = el('p', 'tb-lesen-text tb-lesen-korrektur');
+      k.lang = 'bs';
+      k.textContent = e.korrektur;
+      box.appendChild(k);
+    }
+
+    // Kleine Zeile: Niveau, ggf. „zuletzt bearbeitet am …"
+    var meta = [];
+    if (e.niveau) meta.push('Niveau ' + e.niveau);
+    if (e.geaendert && e.erstellt && e.geaendert !== e.erstellt) meta.push('zuletzt bearbeitet am ' + datumMittel(e.geaendert, true));
+    if (meta.length) {
+      var pm = el('p', 'tb-lesen-meta');
+      pm.textContent = meta.join(' · ');
+      box.appendChild(pm);
+    }
+
+    // Während ein Editor offen ist, gibt es nur dessen „Fertig".
+    if (hier) return box;
+
+    // ── Knöpfe ──
+    var akt = el('div', 'tb-lesen-aktionen');
+    if (tag === TB.heute()) {
+      // Der heutige Eintrag wird immer unter „Heute" weitergeschrieben (Konzept 5.3)
+      akt.appendChild(knopf('tb-hilfe-btn', 'Weiterschreiben', schluessel + '|bearbeiten', function () {
+        if (ort === 'liste') reiterWaehlen(reiter[0], false);
+        heuteSchreibmodus(true);
+      }, 'fa-pen'));
+    } else {
+      akt.appendChild(knopf('tb-hilfe-btn', 'Bearbeiten', schluessel + '|bearbeiten', function () {
+        editorStarten(ort, tag, 'text');
+      }, 'fa-pen'));
+    }
+
+    var teilenAuf = (teilenOffen === schluessel);
+    var teilenBtn = knopf('tb-hilfe-btn', 'Zur Korrektur teilen', schluessel + '|teilen', function () {
+      teilenOffen = teilenAuf ? null : schluessel;
+      ortNeuZeichnen(ort, { fokus: schluessel + '|teilen' });
+    }, 'fa-arrow-up-right-from-square', true);
+    teilenBtn.setAttribute('aria-expanded', teilenAuf ? 'true' : 'false');
+    akt.appendChild(teilenBtn);
+
+    akt.appendChild(knopf('tb-hilfe-btn', korr ? 'Korrigierte Fassung ändern' : 'Korrigierte Fassung einfügen',
+      schluessel + '|korrektur', function () { editorStarten(ort, tag, 'korrektur'); }, 'fa-spell-check'));
+    box.appendChild(akt);
+
+    if (teilenAuf) {
+      var panel = bauePanelTeilen(schluessel,
+        function () { return { frage: e.frage, text: e.text }; },
+        function () {
+          teilenOffen = null;
+          ortNeuZeichnen(ort, { fokus: schluessel + '|teilen' });
+        });
+      teilenBtn.setAttribute('aria-controls', panel.id);
+      box.appendChild(panel);
+    }
+
+    // Löschen nur in „Meine Einträge" (unter „Heute" leert man einfach das Feld)
+    if (ort === 'liste') box.appendChild(baueLoeschen(tag));
+    return box;
+  }
+
+  // Kleine Überschrift „Mein Text" / „Korrigiert"
+  function etikett(text, extra) {
+    var p = el('p', 'tb-lesen-etikett' + (extra ? ' ' + extra : ''));
+    p.textContent = text;
+    return p;
+  }
+
+  // Deutsche Übersetzung einer gespeicherten Frage — aber nur, wenn die
+  // Frage in tagebuch_data.json noch genau so lautet. Sonst passte die
+  // Übersetzung womöglich nicht mehr zum gespeicherten Text (Konzept 3.2).
+  function frageDeutsch(e) {
+    var treffer = e.frage_id ? fragenIndex[e.frage_id] : null;
+    return (treffer && treffer.frage.frage === e.frage) ? (treffer.frage.frage_de || '') : '';
+  }
+
+  // ── Leseansicht unter „Heute" ──
+  function heuteLesemodus() {
+    heuteModus = 'lesen';
+    teilenSchreibenSchliessen();
+    $('heuteSchreibmodus').classList.add('hidden');
+    $('heuteLesen').classList.remove('hidden');
+    heuteLesenZeichnen();
+  }
+
+  function heuteLesenZeichnen(opt) {
+    if (!TB || heuteModus !== 'lesen') return;
+    var e = TB.eintrag(zustand.tag);
+    if (!e) { aufbauFuerTag(zustand.tag); return; }   // Eintrag ist weg (z. B. zweiter Tab)
+    opt = opt || {};
+    var fokus = opt.fokus ? { schluessel: opt.fokus, ansEnde: opt.ansEnde } : fokusMerken();
+
+    var box = $('heuteLesen');
+    box.textContent = '';
+    var karte = el('section', 'tb-karte tb-lesen-karte');
+    karte.setAttribute('aria-labelledby', 'heuteLesenTitel');
+    var h = el('h2', 'tb-klein-titel');
+    h.id = 'heuteLesenTitel';
+    h.textContent = 'Dein Eintrag für heute';
+    karte.appendChild(h);
+    karte.appendChild(baueLeseansicht('heute', zustand.tag, e));
+    box.appendChild(karte);
+
+    editorFeldWachsen();
+    fokusZurueck(fokus);
+  }
+
+  // Zurück in den Schreibmodus („Weiterschreiben" oder neuer Tag)
+  function heuteSchreibmodus(fokus) {
+    if (bearbeitung && bearbeitung.ort === 'heute') editorBeenden();
+    if (teilenOffen && teilenOffen.indexOf('heute|') === 0) teilenOffen = null;
+    heuteModus = 'schreiben';
+
+    // Text frisch aus dem Speicher holen — er kann sich in der Zwischenzeit
+    // geändert haben (z. B. in einem zweiten Tab). Eigene, noch nicht
+    // gesicherte Eingaben haben Vorrang.
+    if (TB && zustand.tag && !ungesichert) {
+      var e = TB.eintrag(zustand.tag);
+      var gespeichert = e ? e.text : '';
+      if ($('tbText').value !== gespeichert) $('tbText').value = gespeichert;
+    }
+
+    $('heuteSchreibmodus').classList.remove('hidden');
+    $('heuteLesen').classList.add('hidden');
+    $('heuteLesen').textContent = '';
+    $('tbBestaetigung').classList.add('hidden');
+    textfeldAnpassen();
+    zielAktualisieren();
+
+    if (fokus) {
+      var f = $('tbText');
+      f.focus();
+      f.setSelectionRange(f.value.length, f.value.length);   // Cursor ans Ende
+      f.dataset.benutzt = '1';
+    }
+  }
+
+
+  /* =====================================================
+     13. ZUR KORREKTUR TEILEN (Konzept 2.1)
+     LinguaBosna sendet dabei NICHTS selbst. Der Text geht nur auf
+     ausdrücklichen Klick
+       • an das Teilen-Menü des Geräts (navigator.share — der Lernende
+         wählt selbst WhatsApp, Viber, E-Mail … und den Empfänger) oder
+       • in die Zwischenablage („Text kopieren").
+     Bewusst KEIN mailto:-Link: Er würde den Text in eine Adresse packen
+     (Konzept 7.3). Die Wahl „du / Sie" und das Häkchen „Hinweis auf
+     LinguaBosna anhängen" merkt sich die Seite in den Einstellungen.
+     ===================================================== */
+
+  var NACH_TEILEN = 'Kommt die Verbesserung zurück, füge sie bei diesem Eintrag unter „Korrigierte Fassung“ ein.';
+
+  // Die Bausteine der Nachricht, jeweils mit Sprache (für die Vorschau):
+  // Frage · eigener Text · Bitte (ti/Vi) · Hinweiszeile (abschaltbar)
+  function nachrichtTeile(quelle) {
+    var teile = [];
+    if (quelle.frage) teile.push({ text: formen(quelle.frage), lang: 'bs' });
+    teile.push({ text: String(quelle.text || '').trim(), lang: 'bs' });
+    var t = daten && daten.teilen;
+    if (t) {
+      var bitte = einst.teilenAnrede === 'vi' ? t.bitte_vi : t.bitte_ti;
+      if (bitte) teile.push({ text: bitte, lang: 'bs' });
+      if (einst.teilenMitHinweis !== false && t.hinweis_zeile) teile.push({ text: t.hinweis_zeile, lang: 'de' });
+    }
+    return teile;
+  }
+  function nachrichtText(quelle) {
+    return nachrichtTeile(quelle).map(function (t) { return t.text; }).join('\n\n');
+  }
+
+  // Baut das Teilen-Feld.
+  //   schluessel:    "ort|tag" (eindeutig, für IDs und den Fokus)
+  //   holeQuelle:    liefert { frage, text } — immer frisch, damit die
+  //                  Vorschau auch beim Weiterschreiben stimmt
+  //   beimSchliessen: was „Schließen" tun soll
+  function bauePanelTeilen(schluessel, holeQuelle, beimSchliessen) {
+    var id = 'teilen-' + schluessel.replace(/\|/g, '-');
+    var t = daten && daten.teilen;
+    var box = el('div', 'tb-teilen');
+    box.id = id;
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-labelledby', id + '-titel');
+
+    var titel = el('p', 'tb-teilen-titel');
+    titel.id = id + '-titel';
+    titel.textContent = 'Zur Korrektur teilen';
+    box.appendChild(titel);
+
+    var info = el('p', 'tb-teilen-info');
+    info.textContent = 'Schick deinen Eintrag an jemanden, der Bosnisch kann – am besten an deine Familie ' +
+                       'oder deine Lehrkraft. Wohin er geht, wählst du selbst; LinguaBosna sendet nichts.';
+    box.appendChild(info);
+
+    // Bitte in der ti- oder Vi-Fassung (Konzept 2.1)
+    var bitteDe = null;
+    if (t && t.bitte_ti && t.bitte_vi) {
+      var fs = el('fieldset', 'tb-wahl tb-teilen-wahl');
+      var lg = document.createElement('legend');
+      lg.textContent = 'Bitte um Korrektur an';
+      fs.appendChild(lg);
+      var optionen = el('div', 'tb-wahl-optionen');
+      fs.appendChild(optionen);
+      baueWahl(optionen, id + '-anrede', [
+        { wert: 'ti', text: 'du',  zusatz: 'Familie, Freunde' },
+        { wert: 'vi', text: 'Sie', zusatz: 'Lehrkraft' }
+      ], einst.teilenAnrede, function (w) {
+        einst.teilenAnrede = w;
+        TB.einstellungenSetzen({ teilenAnrede: w });
+        aktualisieren();
+      });
+      bitteDe = el('p', 'tb-teilen-bitte-de');
+      fs.appendChild(bitteDe);
+      box.appendChild(fs);
+    }
+
+    // Häkchen „Hinweis auf LinguaBosna anhängen"
+    if (t && t.hinweis_zeile) {
+      var lab = el('label', 'tb-teilen-haken');
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = einst.teilenMitHinweis !== false;
+      cb.addEventListener('change', function () {
+        einst.teilenMitHinweis = cb.checked;
+        TB.einstellungenSetzen({ teilenMitHinweis: cb.checked });
+        aktualisieren();
+      });
+      lab.appendChild(cb);
+      var lt = el('span', '');
+      lt.textContent = 'Hinweis auf LinguaBosna anhängen';
+      lab.appendChild(lt);
+      box.appendChild(lab);
+    }
+
+    // Vorschau: genau dieser Text wird geteilt
+    var vEt = el('p', 'tb-teilen-etikett');
+    vEt.id = id + '-vorschau';
+    vEt.textContent = 'So sieht deine Nachricht aus:';
+    box.appendChild(vEt);
+    var vorschau = el('div', 'tb-teilen-vorschau');
+    vorschau.tabIndex = 0;                       // per Tastatur scrollbar, falls lang
+    vorschau.setAttribute('role', 'region');
+    vorschau.setAttribute('aria-labelledby', vEt.id);
+    box.appendChild(vorschau);
+
+    // Knöpfe: Teilen-Menü (nur wenn das Gerät eins hat) · Kopieren · Schließen
+    var knoepfe = el('div', 'tb-teilen-knoepfe');
+    var kannTeilen = typeof navigator.share === 'function';
+    var rueckmeldung = el('p', 'tb-teilen-rueck');
+    rueckmeldung.setAttribute('role', 'status');
+
+    var teilenBtn = null;
+    if (kannTeilen) {
+      teilenBtn = knopf('btn-primary btn-klein', 'Teilen', schluessel + '|jetzt', function () {
+        var text = nachrichtText(holeQuelle());
+        rueckmeldung.textContent = '';
+        try {
+          // Nur Text — keine URL, keine Adresse (Konzept 7.3)
+          navigator.share({ text: text }).then(function () {
+            rueckmeldung.textContent = '✓ Geteilt. ' + NACH_TEILEN;
+          }, function (err) {
+            rueckmeldung.textContent = (err && err.name === 'AbortError')
+              ? 'Teilen abgebrochen.'
+              : 'Teilen ging gerade nicht. Nimm „Text kopieren“ und füge ihn in eine Nachricht ein.';
+          });
+        } catch (fehler) {
+          rueckmeldung.textContent = 'Teilen ging gerade nicht. Nimm „Text kopieren“ und füge ihn in eine Nachricht ein.';
+        }
+      }, 'fa-arrow-up-right-from-square', true);
+      knoepfe.appendChild(teilenBtn);
+    }
+
+    var kopierBtn = knopf(kannTeilen ? 'btn-outline btn-klein' : 'btn-primary btn-klein', 'Text kopieren',
+      schluessel + '|kopieren', function () {
+        var text = nachrichtText(holeQuelle());
+        rueckmeldung.textContent = '';
+        inZwischenablage(text).then(function (ok) {
+          if (ok) {
+            rueckmeldung.textContent = '✓ Kopiert – füge ihn in eine Nachricht ein. ' + NACH_TEILEN;
+          } else {
+            rueckmeldung.textContent = 'Kopieren ging nicht. Der Text in der Vorschau ist markiert – kopiere ihn von Hand.';
+            markiere(vorschau);
+          }
+        });
+      }, 'fa-copy');
+    knoepfe.appendChild(kopierBtn);
+
+    knoepfe.appendChild(knopf('btn-outline btn-klein', 'Schließen', schluessel + '|zu', beimSchliessen));
+    box.appendChild(knoepfe);
+    box.appendChild(rueckmeldung);
+
+    // Vorschau, Bitte-Übersetzung und Knöpfe auf den aktuellen Stand bringen
+    function aktualisieren() {
+      var quelle = holeQuelle();
+      vorschau.textContent = '';
+      nachrichtTeile(quelle).forEach(function (teil) {
+        if (!teil.text) return;
+        var p = el('p', '');
+        p.lang = teil.lang;
+        p.textContent = teil.text;
+        vorschau.appendChild(p);
+      });
+      if (bitteDe) {
+        var de = einst.teilenAnrede === 'vi' ? t.bitte_vi_de : t.bitte_ti_de;
+        bitteDe.textContent = de ? 'Die Bitte heißt übersetzt: „' + de + '“' : '';
+      }
+      var leer = !String(quelle.text || '').trim();
+      if (teilenBtn) teilenBtn.disabled = leer;
+      kopierBtn.disabled = leer;
+      if (leer) rueckmeldung.textContent = 'Schreib zuerst ein paar Sätze – dann kannst du sie teilen.';
+      else if (rueckmeldung.textContent.indexOf('Schreib zuerst') === 0) rueckmeldung.textContent = '';
+    }
+    box._aktualisieren = aktualisieren;
+    aktualisieren();
+    return box;
+  }
+
+  // In die Zwischenablage — erst der moderne Weg, sonst der alte über ein
+  // unsichtbares Textfeld (ältere Browser, unsichere Verbindung).
+  // Liefert ein Promise mit true/false.
+  function inZwischenablage(text) {
+    function alterWeg() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');           // keine Handytastatur
+      ta.className = 'tb-kopier-hilfe';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return alterWeg(); });
+    }
+    return Promise.resolve(alterWeg());
+  }
+
+  // Inhalt eines Elements markieren (zum Kopieren von Hand)
+  function markiere(elem) {
+    try {
+      var r = document.createRange();
+      r.selectNodeContents(elem);
+      var s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+    } catch (e) { /* dann eben nicht markiert */ }
+  }
+
+  // ── Teilen aus dem Schreibmodus „Heute" ──
+  // Die Vorschau liest Frage und Text direkt aus dem Schreibbereich.
+  function quelleSchreiben() {
+    var frei = (zustand.modus === 'frei' || !zustand.frage);
+    return { frage: frei ? '' : zustand.frage.frage, text: $('tbText').value };
+  }
+  $('teilenHeuteBtn').addEventListener('click', function () {
+    if (!TB) return;
+    if ($('teilenHeuteBtn').getAttribute('aria-expanded') === 'true') {
+      teilenSchreibenSchliessen();
+      return;
+    }
+    if (ungesichert) sichern();                  // erst sichern, dann teilen
+    var box = $('teilenHeute');
+    box.textContent = '';
+    box.appendChild(bauePanelTeilen('schreiben|' + zustand.tag, quelleSchreiben, function () {
+      teilenSchreibenSchliessen();
+      $('teilenHeuteBtn').focus();
+    }));
+    box.classList.remove('hidden');
+    $('teilenHeuteBtn').setAttribute('aria-expanded', 'true');
+  });
+  function teilenSchreibenSchliessen() {
+    $('teilenHeute').classList.add('hidden');
+    $('teilenHeute').textContent = '';
+    $('teilenHeuteBtn').setAttribute('aria-expanded', 'false');
+  }
+  function teilenSchreibenAktualisieren() {
+    var panel = $('teilenHeute').firstChild;
+    if (panel && panel._aktualisieren) panel._aktualisieren();
+  }
+
+
+  /* =====================================================
+     14. MEINE EINTRÄGE: ZÄHLER, KALENDER, LISTE (Konzept 8)
+     Die Ansicht wird bei jeder Änderung komplett neu gezeichnet. Damit
+     dabei der Tastatur-Fokus nicht verloren geht, tragen alle Knöpfe
+     ein data-fokus="ort|tag|rolle"; danach wird das passende neue
+     Element wieder fokussiert (fokusMerken / fokusZurueck).
+     ===================================================== */
+
+  function eintraegeZeichnen(opt) {
+    if (!TB) return;
+    opt = opt || {};
+    var fokus = opt.fokus ? { schluessel: opt.fokus, ansEnde: opt.ansEnde } : fokusMerken();
+    // Lag der Fokus vorher in dieser Ansicht? Nur dann darf ihn ersatzFokus()
+    // umsetzen — sonst würde z. B. eine Änderung aus einem zweiten Tab die
+    // Seite nach oben springen lassen.
+    var vorher = document.activeElement;
+    var fokusWarHier = !!opt.fokus ||
+      !!(vorher && vorher !== document.body && $('ansichtEintraege').contains(vorher));
+
+    var alle = TB.alleEintraege();
+    var tage = alleTage(alle);
+
+    // Zähler — ohne Serie, ohne Druck
+    var z = TB.zusammenfassung();
+    $('eintraegeZaehler').textContent = z.eintraege ? zaehlerText(z) : '';
+    $('eintraegeZaehler').classList.toggle('hidden', !z.eintraege);
+
+    var leer = !tage.length;
+    $('eintraegeLeer').classList.toggle('hidden', !leer);
+    $('tbRueckblick').classList.toggle('hidden', leer);
+    if (leer) {
+      $('eintraegeLeerText').textContent = TB.verfuegbar()
+        ? 'Sobald du ein paar Sätze schreibst, erscheint dein Eintrag hier – mit einem Punkt im Kalender.'
+        : 'Dein Browser erlaubt gerade kein Speichern (z. B. im privaten Modus). Deshalb kann das Tagebuch hier keine Einträge zeigen.';
+    } else {
+      kalenderZeichnen(alle, tage);
+      listeZeichnen(alle, tage);
+    }
+    editorFeldWachsen();
+
+    if (!fokusZurueck(fokus) && fokusWarHier) ersatzFokus();
+  }
+
+  // Alle Tage der Liste, neueste zuerst. Ein gerade gelöschter Tag bleibt
+  // drin, solange es „Rückgängig" gibt.
+  function alleTage(alle) {
+    var tage = Object.keys(alle);
+    if (rueck && !alle[rueck.tag]) tage.push(rueck.tag);
+    tage.sort();                    // "YYYY-MM-DD" sortiert als Text richtig
+    return tage.reverse();
+  }
+
+  // ── Kalender ──
+  function kalenderZeichnen(alle, tage) {
+    if (!tage.length) return;           // ohne Einträge ist der Kalender ausgeblendet
+    var heuteIso = TB.heute();
+    var jetzt = alsDatum(heuteIso);
+    if (!kal) kal = { j: jetzt.getFullYear(), m: jetzt.getMonth() };
+
+    // Blättern nur so weit, wie es Einträge gibt: zurück bis zum Monat des
+    // ältesten Eintrags, vor bis zum aktuellen Monat.
+    var nr  = function (iso) { return Number(iso.slice(0, 4)) * 12 + Number(iso.slice(5, 7)) - 1; };
+    var min = Math.min(nr(tage[tage.length - 1]), nr(heuteIso));
+    var max = Math.max(nr(tage[0]), nr(heuteIso));
+    var akt = Math.min(Math.max(kal.j * 12 + kal.m, min), max);
+    kal = { j: Math.floor(akt / 12), m: akt % 12 };
+    $('kalZurueck').disabled = akt <= min;
+    $('kalVor').disabled = akt >= max;
+
+    var erster = new Date(kal.j, kal.m, 1, 12);
+    var monatsname = erster.toLocaleDateString('de-DE', { month: 'long' });
+    $('kalMonat').textContent = erster.toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
+
+    var tb = $('kalTage');
+    tb.textContent = '';
+    var versatz = (erster.getDay() + 6) % 7;          // Mo = 0 … So = 6
+    var anzahl = new Date(kal.j, kal.m + 1, 0, 12).getDate();
+    var zelle = 0, zeile = null;
+    function neueZelle() {
+      if (zelle % 7 === 0) zeile = tb.insertRow();
+      zelle++;
+      return zeile.insertCell();
+    }
+    for (var i = 0; i < versatz; i++) neueZelle();
+    for (var d = 1; d <= anzahl; d++) {
+      var iso = kal.j + '-' + zwei(kal.m + 1) + '-' + zwei(d);
+      kalTag(neueZelle(), iso, d, monatsname, alle[iso], iso === heuteIso);
+    }
+    while (zelle % 7 !== 0) neueZelle();
+  }
+
+  // Eine Kalenderzelle: Tag mit Eintrag = Knopf mit goldenem Punkt,
+  // sonst nur die Zahl. Heute ist umrandet.
+  function kalTag(td, iso, d, monatsname, e, istHeute) {
+    if (e) {
+      var b = el('button', 'tb-kal-tag tb-kal-eintrag' + (istHeute ? ' tb-kal-heute' : ''));
+      b.type = 'button';
+      b.dataset.fokus = 'kal|' + iso;
+      b.setAttribute('aria-label', d + '. ' + monatsname + (istHeute ? ', heute' : '') +
+        ': Eintrag lesen' + (e.korrektur && e.korrektur.trim() ? ' (korrigiert)' : ''));
+      if (istHeute) b.setAttribute('aria-current', 'date');
+      var zahl = el('span', 'tb-kal-zahl');
+      zahl.textContent = d;
+      var punkt = el('span', 'tb-kal-punkt');
+      punkt.setAttribute('aria-hidden', 'true');
+      b.appendChild(zahl);
+      b.appendChild(punkt);
+      b.addEventListener('click', function () { eintragOeffnen(iso); });
+      td.appendChild(b);
+    } else {
+      var s = el('span', 'tb-kal-tag' + (istHeute ? ' tb-kal-heute' : ''));
+      s.textContent = d;
+      if (istHeute) {
+        s.setAttribute('aria-current', 'date');
+        var sr = el('span', 'lb-sr-only');
+        sr.textContent = ' (heute)';
+        s.appendChild(sr);
+      }
+      td.appendChild(s);
+    }
+  }
+
+  function kalBlaettern(schritt) {
+    if (!TB || !kal) return;
+    var n = kal.j * 12 + kal.m + schritt;
+    kal = { j: Math.floor(n / 12), m: n % 12 };
+    var alle = TB.alleEintraege();
+    kalenderZeichnen(alle, alleTage(alle));
+    // Am Anfang/Ende ist der gedrückte Knopf jetzt gesperrt → Fokus zum anderen
+    var gedrueckt = schritt < 0 ? $('kalZurueck') : $('kalVor');
+    if (gedrueckt.disabled) (schritt < 0 ? $('kalVor') : $('kalZurueck')).focus();
+  }
+  $('kalZurueck').addEventListener('click', function () { kalBlaettern(-1); });
+  $('kalVor').addEventListener('click', function () { kalBlaettern(1); });
+
+  // Tag im Kalender angetippt → Eintrag in der Liste aufklappen und hinscrollen.
+  // Liegt er hinter „Ältere anzeigen", werden so viele Blöcke gezeigt wie nötig.
+  function eintragOeffnen(tag) {
+    var tage = alleTage(TB.alleEintraege());
+    var i = tage.indexOf(tag);
+    if (i < 0) return;
+    if (i >= anzahlSichtbar) anzahlSichtbar = Math.ceil((i + 1) / BLOCK) * BLOCK;
+    offen[tag] = true;
+    eintraegeZeichnen({ fokus: 'liste|' + tag + '|kopf' });
+    var li = document.querySelector('.tb-eintrag[data-tag="' + tag + '"]');
+    if (li) li.scrollIntoView({ behavior: ruhig() ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  // ── Liste: nach Monaten gruppiert, in 30er-Blöcken ──
+  function listeZeichnen(alle, tage) {
+    var box = $('tbListe');
+    box.textContent = '';
+    var sichtbar = tage.slice(0, anzahlSichtbar);
+    var monat = '', ul = null;
+    sichtbar.forEach(function (tag) {
+      if (tag.slice(0, 7) !== monat) {
+        monat = tag.slice(0, 7);
+        var gruppe = el('div', 'tb-monat-gruppe');
+        var h = el('h3', 'tb-monat');
+        h.textContent = alsDatum(tag).toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
+        ul = el('ul', 'tb-eintrag-liste');
+        gruppe.appendChild(h);
+        gruppe.appendChild(ul);
+        box.appendChild(gruppe);
+      }
+      ul.appendChild(alle[tag] ? baueKarte(tag, alle[tag]) : baueRueckZeile(tag));
+    });
+
+    var rest = tage.length - sichtbar.length;
+    $('mehrBtn').classList.toggle('hidden', rest <= 0);
+    $('mehrBtn').textContent = 'Ältere anzeigen (noch ' + rest + ')';
+  }
+
+  // „Ältere anzeigen": den nächsten Block zeigen, Fokus auf den ersten neuen Eintrag
+  $('mehrBtn').addEventListener('click', function () {
+    var tage = alleTage(TB.alleEintraege());
+    var ersterNeuer = tage[anzahlSichtbar];
+    anzahlSichtbar += BLOCK;
+    eintraegeZeichnen({ fokus: ersterNeuer ? 'liste|' + ersterNeuer + '|kopf' : null });
+  });
+
+  // Eine Karte der Liste: Kopf (antippen = auf-/zuklappen) + ggf. Leseansicht
+  function baueKarte(tag, e) {
+    var li = el('li', 'tb-eintrag');
+    li.dataset.tag = tag;
+    var auf = !!offen[tag];
+
+    var kopf = el('button', 'tb-eintrag-kopf');
+    kopf.type = 'button';
+    kopf.setAttribute('aria-expanded', auf ? 'true' : 'false');
+    kopf.dataset.fokus = 'liste|' + tag + '|kopf';
+
+    // Zeile 1: „Mo, 14.12. · Kakvo je danas …" (Screenreader: ganzes Datum)
+    var z1 = el('span', 'tb-eintrag-zeile1');
+    var datum = el('span', 'tb-eintrag-datum');
+    datum.setAttribute('aria-hidden', 'true');
+    datum.textContent = datumKurz(tag);
+    var datumSr = el('span', 'lb-sr-only');
+    datumSr.textContent = datumLang(tag) + ': ';
+    var punkt = el('span', 'tb-eintrag-trenner');
+    punkt.setAttribute('aria-hidden', 'true');
+    punkt.textContent = '·';
+    var frage = el('span', 'tb-eintrag-frage');
+    if (e.frage) { frage.lang = 'bs'; frage.textContent = formen(e.frage); }
+    else frage.textContent = 'Frei geschrieben';
+    z1.appendChild(datum);
+    z1.appendChild(datumSr);
+    z1.appendChild(punkt);
+    z1.appendChild(frage);
+    kopf.appendChild(z1);
+
+    // Zeile 2: die ersten ~80 Zeichen (nur im zugeklappten Zustand)
+    var vorschau = el('span', 'tb-eintrag-vorschau');
+    vorschau.lang = 'bs';
+    vorschau.textContent = kuerzen(e.text || e.korrektur, 80);
+    kopf.appendChild(vorschau);
+
+    // Marken: „heute", „✓ korrigiert"
+    var istHeute = (tag === TB.heute());
+    var korr = !!(e.korrektur && e.korrektur.trim());
+    if (istHeute || korr) {
+      var marken = el('span', 'tb-eintrag-marken');
+      if (istHeute) marken.appendChild(marke('heute', 'tb-marke-heute'));
+      if (korr) marken.appendChild(marke('✓ korrigiert', 'tb-marke-korrigiert'));
+      kopf.appendChild(marken);
+    }
+
+    var pfeil = el('i', 'fa-solid fa-chevron-down tb-eintrag-pfeil');
+    pfeil.setAttribute('aria-hidden', 'true');
+    kopf.appendChild(pfeil);
+    kopf.addEventListener('click', function () { umschalten(tag); });
+    li.appendChild(kopf);
+
+    if (auf) {
+      var inhalt = el('div', 'tb-eintrag-inhalt');
+      inhalt.id = 'inhalt-' + tag;
+      kopf.setAttribute('aria-controls', inhalt.id);
+      inhalt.appendChild(baueLeseansicht('liste', tag, e));
+      li.appendChild(inhalt);
+    }
+    return li;
+  }
+
+  function marke(text, klasse) {
+    var m = el('span', 'tb-marke ' + klasse);
+    m.textContent = text;
+    return m;
+  }
+
+  // Karte auf- oder zuklappen. Beim Zuklappen werden ein offener Editor
+  // (gesichert), das Teilen-Feld und die Lösch-Rückfrage dieses Eintrags geschlossen.
+  function umschalten(tag) {
+    if (offen[tag]) {
+      if (bearbeitung && bearbeitung.ort === 'liste' && bearbeitung.tag === tag && !editorBeenden()) return;
+      delete offen[tag];
+      if (teilenOffen === 'liste|' + tag) teilenOffen = null;
+      if (loeschFrage === tag) loeschFrage = null;
+    } else {
+      offen[tag] = true;
+    }
+    eintraegeZeichnen({ fokus: 'liste|' + tag + '|kopf' });
+  }
+
+
+  /* =====================================================
+     15. LÖSCHEN UND RÜCKGÄNGIG (Konzept 5.3)
+     Zweistufige Rückfrage im Button (wie „Alle Karten entfernen" in
+     lernen-wiederholung.html) statt window.confirm() — In-App-Browser
+     unterdrücken native Dialoge teils, der Klick täte dann scheinbar
+     nichts. Danach 10 Sekunden lang „Rückgängig". Bis dahin steht an
+     der Stelle des Eintrags eine Zeile mit dem Knopf.
+     ===================================================== */
+
+  var loeschFehler = null;       // Tag, bei dem das Löschen gescheitert ist
+
+  function baueLoeschen(tag) {
+    var box = el('div', 'tb-loeschen');
+    var basis = 'liste|' + tag + '|';
+
+    if (loeschFrage === tag) {
+      var frageId = 'loeschen-frage-' + tag;
+      var p = el('p', 'tb-loeschen-frage');
+      p.id = frageId;
+      p.textContent = 'Eintrag vom ' + datumMittel(tag) + ' wirklich löschen?';
+      var gruppe = el('div', 'tb-loeschen-aktionen');
+      gruppe.setAttribute('role', 'group');
+      gruppe.setAttribute('aria-labelledby', frageId);
+      gruppe.appendChild(knopf('btn-outline btn-gefahr btn-gefahr-voll btn-klein', 'Ja, löschen', basis + 'ja',
+        function () { loeschenAusfuehren(tag); }));
+      gruppe.appendChild(knopf('btn-outline btn-klein', 'Abbrechen', basis + 'nein', function () {
+        loeschFrage = null;
+        eintraegeZeichnen({ fokus: basis + 'loeschen' });
+      }));
+      box.appendChild(p);
+      box.appendChild(gruppe);
+      return box;
+    }
+
+    if (loeschFehler === tag) {
+      var f = el('p', 'tb-loeschen-fehler');
+      f.setAttribute('role', 'alert');
+      f.textContent = '⚠ Löschen ging nicht – dein Browser speichert gerade nicht.';
+      box.appendChild(f);
+    }
+    box.appendChild(knopf('btn-outline btn-gefahr btn-klein', 'Eintrag löschen', basis + 'loeschen', function () {
+      if (!editorBeenden()) return;
+      loeschFehler = null;
+      loeschFrage = tag;
+      eintraegeZeichnen({ fokus: basis + 'nein' });    // sicherer Standard: Abbrechen
+    }, 'fa-trash-can'));
+    return box;
+  }
+
+  function loeschenAusfuehren(tag) {
+    var e = TB.eintrag(tag);            // VOR dem Löschen merken — für „Rückgängig"
+    loeschFrage = null;
+    if (!e) { eintraegeZeichnen(); return; }
+
+    rueckBeenden();                     // ein älteres „Rückgängig" verfällt jetzt
+    if (!TB.eintragLoeschen(tag)) {
+      loeschFehler = tag;
+      eintraegeZeichnen({ fokus: 'liste|' + tag + '|loeschen' });
+      return;
+    }
+    loeschFehler = null;
+    delete offen[tag];
+    if (teilenOffen === 'liste|' + tag) teilenOffen = null;
+    rueck = { tag: tag, eintrag: e, bis: Date.now() + RUECK_MS, meldung: '',
+              timer: setTimeout(rueckAblaufen, RUECK_MS) };
+
+    // War es der heutige Eintrag, zeigt „Heute" jetzt wieder ein leeres Feld.
+    if (tag === zustand.tag) aufbauFuerTag(zustand.tag);
+
+    eintraegeZeichnen({ fokus: 'liste|' + tag + '|rueck' });
+    ansage('Eintrag vom ' + datumMittel(tag) + ' gelöscht. Rückgängig ist 10 Sekunden lang möglich.');
+  }
+
+  // Die Zeile an der Stelle des gelöschten Eintrags
+  function baueRueckZeile(tag) {
+    var li = el('li', 'tb-eintrag tb-eintrag-geloescht');
+    li.dataset.tag = tag;
+    var textId = 'rueck-text-' + tag;
+    var p = el('p', 'tb-rueck-text');
+    p.id = textId;
+    p.textContent = rueck.meldung || ('Eintrag vom ' + datumMittel(tag) + ' gelöscht.');
+    var btn = knopf('btn-outline btn-klein', 'Rückgängig', 'liste|' + tag + '|rueck', rueckgaengigMachen, 'fa-rotate-left');
+    btn.setAttribute('aria-describedby', textId);
+    // Ablaufbalken (nur Optik). Dauer = Restzeit, damit er beim Neuzeichnen
+    // nicht wieder voll anfängt.
+    var balken = el('span', 'tb-rueck-balken');
+    balken.setAttribute('aria-hidden', 'true');
+    balken.style.animationDuration = Math.max(0, rueck.bis - Date.now()) + 'ms';
+    li.appendChild(p);
+    li.appendChild(btn);
+    li.appendChild(balken);
+    return li;
+  }
+
+  function rueckgaengigMachen() {
+    if (!rueck) return;
+    var r = rueck;
+    if (TB.eintragWiederherstellen(r.tag, r.eintrag)) {
+      rueckBeenden();
+      offen[r.tag] = true;
+      if (r.tag === zustand.tag) aufbauFuerTag(zustand.tag);
+      eintraegeZeichnen({ fokus: 'liste|' + r.tag + '|kopf' });
+      ansage('Der Eintrag vom ' + datumMittel(r.tag) + ' ist wieder da.');
+    } else if (TB.eintrag(r.tag)) {
+      // Seltener Fall: An diesem Tag gibt es inzwischen einen neuen Eintrag
+      // (z. B. aus einem zweiten Tab). Der wird NIE überschrieben.
+      rueckBeenden();
+      offen[r.tag] = true;
+      eintraegeZeichnen({ fokus: 'liste|' + r.tag + '|kopf' });
+      ansage('Zurückholen geht nicht mehr: An diesem Tag gibt es inzwischen einen neuen Eintrag.');
+    } else {
+      r.meldung = '⚠ Zurückholen ging nicht – dein Browser speichert gerade nicht.';
+      eintraegeZeichnen({ fokus: 'liste|' + r.tag + '|rueck' });
+    }
+  }
+
+  // Nach 10 Sekunden: Zeile verschwindet. Stand der Fokus auf „Rückgängig",
+  // wandert er zum Nachbar-Eintrag (sonst fiele er ins Leere).
+  function rueckAblaufen() {
+    if (!rueck) return;
+    var tag = rueck.tag;
+    var a = document.activeElement;
+    var hatteFokus = !!(a && a.dataset && a.dataset.fokus === 'liste|' + tag + '|rueck');
+    rueck = null;
+    if ($('ansichtEintraege').classList.contains('hidden')) return;
+    var ziel = null;
+    if (hatteFokus) {
+      var tage = alleTage(TB.alleEintraege());
+      var aelter = tage.filter(function (t) { return t < tag; })[0];
+      var neuer  = tage.filter(function (t) { return t > tag; }).pop();
+      if (aelter || neuer) ziel = 'liste|' + (aelter || neuer) + '|kopf';
+    }
+    eintraegeZeichnen(ziel ? { fokus: ziel } : null);
+  }
+
+  function rueckBeenden() {
+    if (rueck) clearTimeout(rueck.timer);
+    rueck = null;
+  }
+
+
+  /* =====================================================
+     16. ZWEITER TAB (storage-Ereignis, Konzept 5.4)
+     Ist das Tagebuch in zwei Tabs offen und ändert sich im anderen etwas,
+     meldet der Browser das hier über das storage-Ereignis. Dann wird die
+     Ansicht aufgefrischt. Ein echtes Zusammenführen gleichzeitiger
+     Änderungen gibt es nicht: Die zuletzt gesicherte Fassung gilt. Was
+     hier gerade getippt und noch nicht gesichert ist, wird deshalb nicht
+     überschrieben — es wird gleich gesichert und gilt dann.
+     (Das Ereignis kommt nur in ANDEREN Tabs an, nie in dem, der speichert.)
+     ===================================================== */
+
+  window.addEventListener('storage', function (ev) {
+    if (!TB || !einst) return;
+    if (ev.key !== null && ev.key !== TB.KEY) return;    // anderer Key, z. B. Lernfortschritt
+
+    // 1. Einstellungen übernehmen (Form, Niveau, Teilen-Wahl)
+    var neu = TB.einstellungen();
+    var formNeu = neu.form !== einst.form;
+    var niveauNeu = !!(neu.niveau && niveaus.indexOf(neu.niveau) !== -1 && neu.niveau !== einst.niveau);
+    einst.form = neu.form;
+    einst.teilenAnrede = neu.teilenAnrede;
+    einst.teilenMitHinweis = neu.teilenMitHinweis;
+    if (niveauNeu) einst.niveau = neu.niveau;
+
+    var heuteSteht = !$('tbSchreiben').classList.contains('hidden');
+    if (heuteSteht && (formNeu || niveauNeu)) baueEinstellungen();
+
+    // 2. Ein offener Editor ohne eigene Änderung übernimmt die neue Fassung
+    if (bearbeitung && !bearbeitung.ungesichert) {
+      var be = TB.eintrag(bearbeitung.tag);
+      if (be) bearbeitung.entwurf = bearbeitung.art === 'text' ? be.text : be.korrektur;
+    }
+
+    // 3. „Heute" und „Meine Einträge" auffrischen
+    if (heuteSteht) heuteAbgleichen(formNeu, niveauNeu);
+    if (!$('ansichtEintraege').classList.contains('hidden')) eintraegeZeichnen();
+  });
+
+  function heuteAbgleichen(formNeu, niveauNeu) {
+    var e = TB.eintrag(zustand.tag);
+    if (heuteModus === 'lesen') {
+      if (!e) { aufbauFuerTag(zustand.tag); return; }     // im anderen Tab gelöscht
+      if (!ungesichert) $('tbText').value = e.text;
+      heuteLesenZeichnen();
+      zaehlerAktualisieren();
+      return;
+    }
+    if (ungesichert) { zaehlerAktualisieren(); return; }   // eigene Eingabe hat Vorrang
+
+    var eigeneFrage = (zustand.modus === 'frei' || !zustand.frage) ? null : zustand.frage.id;
+    var textAnders  = $('tbText').value !== (e ? e.text : '');
+    var frageAnders = !!e && e.frage_id !== eigeneFrage;
+    var leerUndNeuesNiveau = niveauNeu && !e && !$('tbText').value.trim();
+
+    if (textAnders || frageAnders || leerUndNeuesNiveau) {
+      // Fremde Fassung übernehmen; Cursor möglichst an derselben Stelle lassen
+      var f = $('tbText');
+      var hatteFokus = document.activeElement === f;
+      var s = f.selectionStart, en = f.selectionEnd;
+      aufbauFuerTag(zustand.tag);
+      if (hatteFokus) {
+        var n = f.value.length;
+        f.focus();
+        f.setSelectionRange(Math.min(s, n), Math.min(en, n));
+        f.dataset.benutzt = '1';
+      }
+    } else {
+      if (formNeu) zeigeFrage();
+      zaehlerAktualisieren();
+    }
+    teilenSchreibenAktualisieren();
+  }
+
+
+  /* =====================================================
+     KLEINE HELFER
+     ===================================================== */
+
+  // Neu zeichnen — je nachdem, wo der Eintrag gerade angezeigt wird
+  function ortNeuZeichnen(ort, opt) {
+    if (ort === 'heute') heuteLesenZeichnen(opt);
+    else eintraegeZeichnen(opt);
+  }
+
+  // Element mit Klasse anlegen
+  function el(tag, klasse) {
+    var x = document.createElement(tag);
+    if (klasse) x.className = klasse;
+    return x;
+  }
+
+  // Knopf mit Text, optionalem Icon (vorn oder hinten) und data-fokus
+  function knopf(klasse, text, fokus, beiKlick, icon, iconHinten) {
+    var b = el('button', klasse);
+    b.type = 'button';
+    if (fokus) b.dataset.fokus = fokus;
+    var i = null;
+    if (icon) {
+      i = el('i', (icon === 'fa-copy' ? 'fa-regular ' : 'fa-solid ') + icon);
+      i.setAttribute('aria-hidden', 'true');
+    }
+    if (i && !iconHinten) { b.appendChild(i); b.appendChild(document.createTextNode(' ')); }
+    b.appendChild(document.createTextNode(text));
+    if (i && iconHinten) { b.appendChild(document.createTextNode(' ')); b.appendChild(i); }
+    b.addEventListener('click', beiKlick);
+    return b;
+  }
+
+  // Fokus vor dem Neuzeichnen merken …
+  function fokusMerken() {
+    var a = document.activeElement;
+    if (!a || !a.dataset || !a.dataset.fokus) return null;
+    var m = { schluessel: a.dataset.fokus };
+    if (a.tagName === 'TEXTAREA') { m.start = a.selectionStart; m.ende = a.selectionEnd; }
+    return m;
+  }
+  // … und danach auf das neue, gleichwertige Element setzen. → true/false
+  function fokusZurueck(m) {
+    if (!m || !m.schluessel) return false;
+    var ziel = document.querySelector('[data-fokus="' + m.schluessel + '"]');
+    if (!ziel || !ziel.offsetParent) return false;
+    ziel.focus({ preventScroll: true });
+    if (ziel.tagName === 'TEXTAREA') {
+      var n = ziel.value.length;
+      if (m.ansEnde || m.start == null) ziel.setSelectionRange(n, n);
+      else ziel.setSelectionRange(Math.min(m.start, n), Math.min(m.ende, n));
+      ziel.dataset.benutzt = '1';
+    }
+    return true;
+  }
+  // Ist der Fokus beim Neuzeichnen verloren gegangen (das fokussierte
+  // Element gibt es nicht mehr), landet er oben auf dem Zähler.
+  function ersatzFokus() {
+    var a = document.activeElement;
+    if (a && a !== document.body) return;
+    if ($('ansichtEintraege').classList.contains('hidden')) return;
+    if (!$('eintraegeZaehler').classList.contains('hidden')) $('eintraegeZaehler').focus();
+    else if (!$('eintraegeLeer').classList.contains('hidden')) $('eintraegeLeerTitel').focus();
+  }
+
+  // Unsichtbare Ansage für Screenreader. Erst leeren, dann setzen —
+  // sonst wird derselbe Text kein zweites Mal vorgelesen.
+  function ansage(text) {
+    var a = $('tbAnsage');
+    a.textContent = '';
+    setTimeout(function () { a.textContent = text; }, 60);
+  }
+
+  function ruhig() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  // Text auf etwa n Zeichen kürzen, möglichst an einer Wortgrenze
+  function kuerzen(text, n) {
+    var t = String(text || '').replace(/\s+/g, ' ').trim();
+    if (t.length <= n) return t;
+    var schnitt = t.slice(0, n);
+    var leer = schnitt.lastIndexOf(' ');
+    if (leer > n * 0.6) schnitt = schnitt.slice(0, leer);
+    return schnitt + ' …';
+  }
+
+  // „Noch keine Einträge" → „Heute schreiben"
+  $('leerZuHeute').addEventListener('click', function () {
+    reiterWaehlen(reiter[0], false);
+    if (heuteModus === 'schreiben' && !$('tbSchreiben').classList.contains('hidden')) $('tbText').focus();
+  });
+
+
   /* ── Datumshelfer ────────────────────────────────────── */
   // "2026-12-14" → Date um 12:00 Uhr (gegen Sommerzeit-Sprünge)
   function alsDatum(iso) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
     return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12, 0, 0) : new Date();
+  }
+  function zwei(n) { return String(n).padStart(2, '0'); }
+  var WOCHENTAG_KURZ = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+  // „Mo, 14.12."
+  function datumKurz(iso) {
+    var d = alsDatum(iso);
+    return WOCHENTAG_KURZ[d.getDay()] + ', ' + zwei(d.getDate()) + '.' + zwei(d.getMonth() + 1) + '.';
+  }
+  // „14. Dezember" (mitJahr: „14. Dezember 2026")
+  function datumMittel(iso, mitJahr) {
+    var o = { day: 'numeric', month: 'long' };
+    if (mitJahr) o.year = 'numeric';
+    return alsDatum(iso).toLocaleDateString('de-DE', o);
+  }
+  // „Montag, 14. Dezember 2026" (für Screenreader)
+  function datumLang(iso) {
+    return alsDatum(iso).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   }
   </script>
 

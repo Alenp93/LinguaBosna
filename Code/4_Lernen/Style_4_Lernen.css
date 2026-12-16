@@ -1609,9 +1609,34 @@ main h1 {
 #fertigBtn:focus-visible,
 #einfuehrungOk:focus-visible,
 #einstZu:focus-visible,
-#kopierenBtn:focus-visible {
+#kopierenBtn:focus-visible,
+.tb-main .btn-primary:focus-visible,
+.tb-main .btn-outline:focus-visible,
+.tb-kal-blaettern:focus-visible,
+.tb-kal-tag:focus-visible,
+.tb-eintrag-kopf:focus-visible,
+.tb-teilen-vorschau:focus-visible,
+.tb-teilen-haken input:focus-visible {
   outline: 3px solid var(--primary);
   outline-offset: 2px;
+}
+/* Nur per Skript fokussiert (nach Löschen/„Fertig"), nicht bedienbar → kein Ring */
+.tb-eintraege-zaehler:focus,
+.tb-leer h2:focus,
+.tb-bestaetigung:focus { outline: none; }
+
+/* ── Seitenbreite ──
+   Das Tagebuch ist breiter als die übrigen Lernen-Seiten (760 px), damit
+   ab 900 px Kalender und Liste nebeneinander passen (Konzept 1.1). Die
+   Ansicht „Heute" bleibt auf Lesebreite, das Schreibfeld wird also nicht
+   breiter als vorher.                                                   */
+main.tb-main { max-width: 1060px; }
+.tb-main #ansichtHeute,
+.tb-main .tb-laden,
+.tb-main #ansichtEintraege {
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* ── Reiter „Heute" / „Meine Einträge" ── */
@@ -2085,12 +2110,17 @@ main h1 {
 .tb-kopieren-rueck { margin: 8px 0 0 !important; font-weight: 600; }
 .tb-kopieren-rueck:empty { display: none; }
 
-/* Abschluss */
+/* Abschluss: „Fertig für heute" + „Zur Korrektur teilen" untereinander */
 .tb-abschluss {
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
   margin: 26px 0 12px;
 }
-.tb-abschluss .btn-primary { min-width: 260px; min-height: 48px; }
+.tb-abschluss .btn-primary,
+.tb-abschluss .btn-outline { min-width: 260px; min-height: 48px; }
+.tb-abschluss .btn-outline .fa-arrow-up-right-from-square { font-size: 0.75rem; }
 .tb-bestaetigung {
   text-align: center;
   margin-bottom: 16px;
@@ -2158,28 +2188,479 @@ main h1 {
   color: #555;
 }
 
-/* Platzhalter „Meine Einträge" (bis Session 3) */
-.tb-platzhalter { text-align: center; }
-.tb-platzhalter-icon {
+/* ── Leseansicht eines Eintrags (unter „Heute" und in der Liste) ── */
+.tb-lesen-karte .tb-klein-titel { margin-bottom: 4px; }
+.tb-lesen-frage {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.35;
+  color: var(--primary);
+  margin-top: 12px;
+  overflow-wrap: break-word;
+}
+.tb-lesen-frei { color: #555; font-weight: 600; }
+.tb-lesen-frage-de { font-size: 0.85rem; color: #555; }
+.tb-lesen-etikett {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #555;
+  margin: 14px 0 4px;
+}
+.tb-lesen-etikett-korr { color: var(--secondary); }
+/* Eigener Text: Zeilenumbrüche bleiben erhalten (pre-wrap), lange Wörter
+   brechen notfalls um, statt die Seite zu verbreitern. */
+.tb-lesen-text {
+  margin-top: 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #1b2a36;
+}
+.tb-lesen-etikett + .tb-lesen-text { margin-top: 0; }
+/* „Korrigiert": grüner Rand links, hellgrüne Fläche (Text darauf ≥ 12:1) */
+.tb-lesen-korrektur {
+  background: #f3f9f3;
+  border-left: 3px solid var(--secondary);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 12px;
+}
+.tb-lesen-meta { margin-top: 10px; font-size: 0.8rem; color: #555; }
+.tb-lesen-aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.tb-lesen-aktionen .fa-arrow-up-right-from-square { font-size: 0.72rem; }
+.tb-lesen-aktionen .tb-hilfe-btn[aria-expanded="true"] {
+  background: #eef3f7;
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* ── Kleine Editoren (Bearbeiten, korrigierte Fassung) ── */
+.tb-editor { margin-top: 12px; }
+.tb-editor-label {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+.tb-editor-hinweis { font-size: 0.85rem; color: #555; line-height: 1.5; margin-bottom: 8px; }
+.tb-text-klein { min-height: 120px; font-size: 1rem; }
+.tb-editor-fuss {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-top: 4px;
+}
+.tb-editor-fuss .tb-statuszeile { flex: 1 1 200px; margin-top: 0; }
+.tb-sicher-leer { color: var(--accent-text); }
+
+/* ── Zur Korrektur teilen ── */
+.tb-teilen {
+  margin-top: 12px;
+  padding: 16px;
+  background: #f7f9fb;
+  border: 1px solid #d5dee6;
+  border-radius: 10px;
+  text-align: left;
+}
+.tb-teilen-titel {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+.tb-teilen-info { font-size: 0.88rem; color: #444; line-height: 1.5; margin-bottom: 12px; }
+.tb-teilen-wahl { margin-bottom: 8px; }
+.tb-teilen-wahl legend { font-size: 0.88rem; }
+.tb-teilen-bitte-de { font-size: 0.82rem; color: #555; margin-top: 8px; }
+.tb-teilen-haken {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 0.9rem;
+  color: #333;
+  cursor: pointer;
+}
+.tb-teilen-haken input {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+.tb-teilen-etikett {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #555;
+  margin: 8px 0 6px;
+}
+/* Vorschau: genau der Text, der geteilt wird. Lang → scrollt innen. */
+.tb-teilen-vorschau {
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 12px 14px;
+  background: #fff;
+  border: 1px solid var(--neutral);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #1b2a36;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.tb-teilen-vorschau p + p { margin-top: 0.8em; }
+.tb-teilen-vorschau p[lang="de"] { color: #555; font-size: 0.82rem; }
+.tb-teilen-knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.tb-teilen-knoepfe .fa-arrow-up-right-from-square { font-size: 0.72rem; }
+.tb-teilen-rueck {
+  margin-top: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--secondary);
+}
+.tb-teilen-rueck:empty { display: none; }
+/* Unsichtbares Hilfsfeld für den alten Kopier-Weg (existiert nur kurz) */
+.tb-kopier-hilfe {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── Meine Einträge ── */
+.tb-eintraege-zaehler {
+  text-align: center;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--primary);
+  margin-bottom: 18px;
+}
+
+/* Noch keine Einträge */
+.tb-leer { text-align: center; }
+.tb-leer-icon {
   font-size: 2rem;
   color: var(--accent-text);
   margin-bottom: 10px;
 }
-.tb-platzhalter h2 {
+.tb-leer h2 {
   font-family: 'Montserrat', sans-serif;
   font-weight: 700;
   font-size: 1.15rem;
   color: var(--primary);
   margin-bottom: 6px;
 }
-.tb-platzhalter p { color: #555; font-size: 0.92rem; }
-.tb-platzhalter-zahl { margin-top: 8px; font-weight: 600; }
+.tb-leer p { color: #555; font-size: 0.92rem; margin-bottom: 14px; }
+
+/* Kalender */
+.tb-kalender {
+  background: #fff;
+  border: 1px solid var(--neutral);
+  border-radius: 10px;
+  padding: 14px 12px 10px;
+  margin-bottom: 22px;
+}
+.tb-kal-kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.tb-kal-monat {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--primary);
+  text-align: center;
+}
+.tb-kal-blaettern {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #b9c6d1;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--primary);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.tb-kal-blaettern:hover:not(:disabled) { background: #eef3f7; }
+.tb-kal-blaettern:disabled { opacity: 0.35; cursor: default; }
+.tb-kal {
+  width: 100%;
+  table-layout: fixed;                 /* sieben gleich breite Spalten */
+  border-collapse: collapse;
+}
+.tb-kal th {
+  padding: 4px 0;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 0.75rem;
+  color: #555;
+  text-align: center;
+}
+.tb-kal td { padding: 1px 0; text-align: center; }
+/* Ein Tag: Kreis, so groß wie möglich, höchstens 44 px. Ab 360 px Breite
+   reicht der Platz für volle 44 × 44 px; auf 320 px werden es ~40 px
+   Breite (sieben Spalten passen sonst nicht nebeneinander). */
+.tb-kal-tag {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 44px;
+  height: 44px;
+  margin: 0 auto;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: none;
+  font-family: 'Open Sans', sans-serif;
+  font-size: 0.88rem;
+  color: #444;
+  line-height: 1;
+}
+/* Tag mit Eintrag: hellgoldene Fläche + goldener Punkt (Konzept 8) */
+.tb-kal-eintrag {
+  background: #fdf6e3;
+  border-color: #ecd08a;
+  color: var(--primary);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.tb-kal-eintrag:hover { background: #f9eac0; }
+/* Der Punkt in --accent hat auf Weiß zu wenig Kontrast für eine Grafik,
+   die etwas bedeutet (3:1) — deshalb ein dunkelgoldener Rand drumherum. */
+.tb-kal-punkt {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-top: 3px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent-text);
+}
+/* Heute: dunkelblau umrandet (box-shadow verschiebt nichts) */
+.tb-kal-heute { box-shadow: inset 0 0 0 2px var(--primary); color: var(--primary); font-weight: 700; }
+.tb-kal-legende {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 0.78rem;
+  color: #555;
+}
+.tb-kal-legende .tb-kal-punkt { margin-top: 0; }
+
+/* Liste nach Monaten */
+.tb-monat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 10px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+.tb-monat::after {                     /* Linie rechts neben dem Monatsnamen */
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--neutral);
+}
+.tb-eintrag-liste { list-style: none; margin: 0 0 18px; padding: 0; }
+.tb-eintrag {
+  position: relative;
+  margin-bottom: 10px;
+  background: #fff;
+  border: 1px solid var(--neutral);
+  border-radius: 10px;
+  scroll-margin-top: 100px;            /* beim Hinscrollen nicht unter dem festen Header */
+  transition: border-color 0.2s ease;
+}
+.tb-eintrag:hover { border-color: #b9c6d1; }
+/* Kopf der Karte = ein großer Knopf (auf-/zuklappen) */
+.tb-eintrag-kopf {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 10px;
+  row-gap: 4px;
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.tb-eintrag-zeile1 {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  font-size: 0.85rem;
+}
+.tb-eintrag-datum {
+  flex-shrink: 0;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  color: var(--primary);
+}
+.tb-eintrag-trenner { color: #767676; }
+.tb-eintrag-frage {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;             /* lange Frage: „Kakvo je danas …" */
+  white-space: nowrap;
+  color: #555;
+}
+.tb-eintrag-vorschau {
+  grid-column: 1;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: #333;
+  overflow-wrap: anywhere;
+}
+.tb-eintrag-kopf[aria-expanded="true"] .tb-eintrag-vorschau { display: none; }  /* ganzer Text steht darunter */
+.tb-eintrag-marken { grid-column: 1; display: flex; flex-wrap: wrap; gap: 6px; }
+.tb-marke {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.tb-marke-korrigiert { background: #e8f4e8; color: var(--secondary); }   /* ≥ 7:1 */
+.tb-marke-heute { background: #eef3f7; color: var(--primary); }         /* ≥ 10:1 */
+.tb-eintrag-pfeil {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  align-self: center;
+  font-size: 0.8rem;
+  color: var(--primary);
+  transition: transform 0.2s ease;
+}
+.tb-eintrag-kopf[aria-expanded="true"] .tb-eintrag-pfeil { transform: rotate(180deg); }
+.tb-eintrag-inhalt {
+  padding: 0 14px 14px;
+  border-top: 1px solid #f0ede8;
+}
+
+/* Löschen: zweistufig, abgesetzt unten rechts */
+.tb-loeschen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed #e6e1d8;
+}
+.tb-loeschen-frage {
+  flex-basis: 100%;
+  text-align: right;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #b03030;
+}
+.tb-loeschen-fehler { flex-basis: 100%; text-align: right; font-size: 0.88rem; color: #b03030; }
+.tb-loeschen-aktionen { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+
+/* Gelöscht – mit „Rückgängig" (10 Sekunden) */
+.tb-eintrag-geloescht {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 14px 13px;
+  overflow: hidden;                    /* Ablaufbalken an den runden Ecken abschneiden */
+  background: #fdf6e3;
+  border-style: dashed;
+  border-color: #ecd08a;
+}
+.tb-rueck-text { font-size: 0.9rem; color: #5c4700; }
+/* Ablaufbalken unten: schrumpft in der Restzeit auf null (Dauer setzt das JS) */
+.tb-rueck-balken {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--accent-text);
+  transform-origin: left center;
+  animation: tbRueckBalken 10s linear forwards;
+}
+@keyframes tbRueckBalken {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0); }
+}
+
+.tb-mehr-box { text-align: center; }
+
+/* Ab 900 px: Kalender links (bleibt beim Scrollen stehen), Liste rechts */
+@media (min-width: 900px) {
+  .tb-main #ansichtEintraege { max-width: none; }
+  .tb-eintraege-zaehler { text-align: left; }
+  /* 340 px Kalenderspalte: 7 × 44 px Tage + Innenrand */
+  .tb-rueckblick {
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+  }
+  .tb-kalender {
+    position: sticky;
+    top: 110px;                        /* unter dem festen Header */
+    margin-bottom: 0;
+  }
+}
 
 @media (max-width: 768px) {
   .tb-karte { padding: 20px 16px; }
   .tb-frage { padding: 18px 14px 14px; }
   .tb-frage-text { font-size: 1.25rem; }
+  .tb-abschluss { align-items: stretch; }
   .tb-abschluss .btn-primary,
+  .tb-abschluss .btn-outline,
   .tb-einfuehrung-ok { width: 100%; min-width: 0; }
 }
 @media (max-width: 480px) {
@@ -2191,6 +2672,21 @@ main h1 {
   .tb-zeichen { gap: 5px; }
   .tb-zeichen-gross { margin-left: 0; }
   .tb-wahl-box { padding: 6px 12px; }
+  /* Kalender: wenig Innenrand, damit sieben Tage à 44 px ab 360 px passen */
+  .tb-kalender { padding: 12px 4px 8px; }
+  .tb-kal-kopf { padding: 0 6px; }
+  .tb-teilen { padding: 14px 12px; }
+  .tb-eintrag-kopf { padding: 12px; }
+  .tb-eintrag-inhalt { padding: 0 12px 12px; }
+  .tb-teilen-knoepfe .btn-primary,
+  .tb-teilen-knoepfe .btn-outline { flex: 1 1 auto; }
+}
+
+/* Weniger Bewegung gewünscht: kein Ablaufbalken, kein Drehen der Pfeile */
+@media (prefers-reduced-motion: reduce) {
+  .tb-rueck-balken { display: none; }
+  .tb-eintrag-pfeil,
+  .tb-hilfe-btn .fa-chevron-down { transition: none; }
 }
 
 

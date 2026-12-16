@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ======================================================
+       lernen-tagebuch.html
+       „Lern-Tagebuch · Moj dnevnik"
+       LinguaBosna | Menüpunkt „Lernen"
+
+       Lernende schreiben jeden Tag ein paar Sätze auf Bosnisch.
+       Eine Frage des Tages gibt das Thema vor, Hilfen OHNE Korrektur
+       erleichtern den Einstieg (Satzanfang, Beispiel, Wortbank,
+       Sonderzeichen, Checkliste). Die Seite bewertet nichts.
+
+       Quelle der Wahrheit: Doku/Status/KONZEPT_Tagebuch.md.
+       Stand: Session 2 von 4 — Ansicht „Heute". Der Reiter
+       „Meine Einträge" ist noch ein Platzhalter (Session 3),
+       Sichern/Wiederherstellen als Datei folgt in Session 4.
+
+       Bausteine:
+       • Speicher: /Code/LB_tagebuch.js (window.LBTagebuch), eigener
+         localStorage-Key "linguabosna.tagebuch". Ein Eintrag pro Tag,
+         Schlüssel = Datum. Gesichert wird automatisch nach jeder
+         Tipp-Pause und beim Verlassen der Seite.
+       • Leitfragen: /Code/4_Lernen/tagebuch_data.json. Die Niveaus
+         werden AUS DER JSON gelesen, nicht fest eingebaut — kommt dort
+         "B1" dazu, erscheint es hier ohne Codeänderung.
+       • {m|ž} in den Daten = männliche/weibliche Form. Die Einstellung
+         „Meine Form" entscheidet, ob m, ž oder beide („m / ž") gezeigt werden.
+
+       Datenschutz-Regeln (Konzept 7.3), verbindlich:
+       • Nichts in die Adresszeile (kein ?-Parameter, kein #, kein Datum).
+       • document.title bleibt fest — das Fehlermelde-Formular im Footer
+         schickt den Titel mit.
+       • Kein fetch außer tagebuch_data.json, kein GoatCounter-Ereignis.
+       • Eintragstext wird nur über textContent / .value ausgegeben, nie
+         über innerHTML. Das gilt für ALLE Texte auf dieser Seite, auch
+         die aus der JSON.
+
+       Bis Session 4 ist die Seite unverlinkt und noindex.
+       ====================================================== -->
+
+  <!-- Globales Design + seiteneigenes CSS -->
+  <link rel="stylesheet" href="/Code/Style.css">
+  <link rel="stylesheet" href="/Code/4_Lernen/Style_4_Lernen.css">
+  <!-- Bindet Header + Footer dynamisch ein (siehe LB_main.js) -->
+  <script src="/Code/LB_main.js" defer></script>
+  <!-- Speicher-Modul des Tagebuchs (nur hier, auf der Lernen-Übersicht
+       und der Datenschutzseite eingebunden — nicht über LB_main.js) -->
+  <script src="/Code/LB_tagebuch.js" defer></script>
+
+  <!-- SEO -->
+  <title>LinguaBosna – Lern-Tagebuch</title>
+  <!-- noindex bis zur Freischaltung in Session 4 (Konzept 10) -->
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://linguabosna.com/Code/4_Lernen/lernen-tagebuch.html">
+  <meta name="description" content="Bosnisch schreiben üben: Jeden Tag eine Frage und ein paar eigene Sätze, mit Satzanfang, Wortbank und Sonderzeichen. Dein Tagebuch bleibt auf deinem Gerät.">
+
+  <!-- ── Open Graph (Vorschau beim Teilen) ──────────────────────── -->
+  <meta property="og:type"        content="website">
+  <meta property="og:title"       content="LinguaBosna – Lern-Tagebuch">
+  <meta property="og:description" content="Bosnisch schreiben üben: Jeden Tag eine Frage und ein paar eigene Sätze, mit Satzanfang, Wortbank und Sonderzeichen. Dein Tagebuch bleibt auf deinem Gerät.">
+  <meta property="og:url"         content="https://linguabosna.com/Code/4_Lernen/lernen-tagebuch.html">
+  <meta property="og:image"       content="https://linguabosna.com/Bilder/logo/Logo-Version2.png">
+  <meta property="og:site_name"   content="LinguaBosna">
+  <meta property="og:locale"      content="de_DE">
+
+  <!-- ── Twitter Card ───────────────────────────────────────────── -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="LinguaBosna – Lern-Tagebuch">
+  <meta name="twitter:description" content="Bosnisch schreiben üben: Jeden Tag eine Frage und ein paar eigene Sätze, mit Satzanfang, Wortbank und Sonderzeichen. Dein Tagebuch bleibt auf deinem Gerät.">
+  <meta name="twitter:image"       content="https://linguabosna.com/Bilder/logo/Logo-Version2.png">
+
+  <!-- Google Fonts (Pflicht) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome (Pflicht) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- ── Favicon (LinguaBosna-Logo) ───────────────────────────── -->
+  <link rel="icon" type="image/png" href="/Bilder/favicon/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/Bilder/favicon/favicon.svg" />
+  <link rel="shortcut icon" href="/Bilder/favicon/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/Bilder/favicon/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="LinguaBosna" />
+  <link rel="manifest" href="/Bilder/favicon/site.webmanifest" />
+
+
+  <!-- ── Strukturierte Daten (schema.org) ─────────────────── -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LearningResource",
+        "name": "Lern-Tagebuch – Moj dnevnik",
+        "description": "Bosnisch schreiben üben: Jeden Tag eine Frage und ein paar eigene Sätze, mit Satzanfang, Wortbank und Sonderzeichen. Dein Tagebuch bleibt auf deinem Gerät.",
+        "url": "https://linguabosna.com/Code/4_Lernen/lernen-tagebuch.html",
+        "inLanguage": "de",
+        "learningResourceType": "Schreibübung",
+        "educationalLevel": "A1–A2",
+        "teaches": "Freies Schreiben auf Bosnisch",
+        "isAccessibleForFree": true,
+        "isPartOf": {
+          "@type": "Course",
+          "name": "Bosnisch lernen",
+          "url": "https://linguabosna.com/"
+        },
+        "provider": {
+          "@type": "EducationalOrganization",
+          "name": "LinguaBosna",
+          "url": "https://linguabosna.com/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Lernen",
+            "item": "https://linguabosna.com/Code/4_Lernen/lernen-uebersicht.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Lern-Tagebuch"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Header wird hier von LB_main.js hineingeladen -->
+  <div id="header"></div>
+
+  <main>
+
+    <!-- ── Seitentitel ───────────────────────────────── -->
+    <h1>Lern-Tagebuch</h1>
+    <p class="subtitle"><span lang="bs">Moj dnevnik</span> – jeden Tag ein paar Sätze auf Bosnisch</p>
+
+    <!-- Zurück zur Lernen-Übersicht -->
+    <div class="lernen-zurueck">
+      <a href="/Code/4_Lernen/lernen-uebersicht.html" class="btn-outline btn-zurueck">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        Zurück zur Übersicht
+      </a>
+    </div>
+
+    <!-- ── Zwei Reiter ─────────────────────────────────
+         Wechseln NUR auf der Seite selbst (kein #, kein ?), siehe
+         Konzept 7.3. Tastatur: Pfeil links/rechts zwischen den Reitern
+         (übliches Tab-Muster für Screenreader). -->
+    <div class="tb-reiter" role="tablist" aria-label="Ansicht wählen">
+      <button type="button" class="tb-reiter-btn aktiv" role="tab" id="reiterHeute"
+              aria-selected="true" aria-controls="ansichtHeute">Heute</button>
+      <button type="button" class="tb-reiter-btn" role="tab" id="reiterEintraege"
+              aria-selected="false" aria-controls="ansichtEintraege" tabindex="-1">Meine Einträge</button>
+    </div>
+
+    <!-- Lade-/Fehlermeldung, verschwindet, sobald die Seite steht -->
+    <p class="tb-laden" id="tbLaden" role="status">⏳ Dein Tagebuch wird geladen…</p>
+
+
+    <!-- =====================================================
+         ANSICHT „HEUTE"
+         ===================================================== -->
+    <section id="ansichtHeute" role="tabpanel" aria-labelledby="reiterHeute">
+
+      <!-- ── Einführung beim ersten Besuch ────────────────
+           Drei kurze Schritte (Konzept 1). Die Niveau-Knöpfe baut
+           das JavaScript aus der JSON. Danach nie wieder — Niveau
+           und Form lassen sich jederzeit über ⚙ ändern. -->
+      <section class="tb-karte tb-einfuehrung hidden" id="tbEinfuehrung" aria-labelledby="einfuehrungTitel">
+        <h2 id="einfuehrungTitel">Willkommen in deinem Tagebuch</h2>
+        <p class="tb-einfuehrung-sub">Drei kurze Schritte, dann geht es los.</p>
+
+        <fieldset class="tb-wahl">
+          <legend><span class="tb-schritt-nr" aria-hidden="true">1</span> Dein Niveau</legend>
+          <div class="tb-wahl-optionen" id="einfuehrungNiveau"></div>
+        </fieldset>
+
+        <fieldset class="tb-wahl">
+          <legend><span class="tb-schritt-nr" aria-hidden="true">2</span> Meine Form</legend>
+          <p class="tb-wahl-erklaerung">
+            Im Bosnischen verrät manche Form, ob ein Mann oder eine Frau schreibt:
+            <em lang="bs">umoran sam</em> / <em lang="bs">umorna sam</em> (ich bin müde),
+            ab B1 auch <em lang="bs">bio sam</em> / <em lang="bs">bila sam</em> (ich war).
+            Wähle deine Form, dann zeigen die Hilfen nur sie.
+          </p>
+          <div class="tb-wahl-optionen" id="einfuehrungForm"></div>
+        </fieldset>
+
+        <div class="tb-wahl">
+          <p class="tb-wahl-titel"><span class="tb-schritt-nr" aria-hidden="true">3</span> Gut zu wissen</p>
+          <p class="tb-wahl-erklaerung">
+            <i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>
+            Dein Tagebuch bleibt nur auf diesem Gerät. Sichere es ab und zu als Datei.
+          </p>
+        </div>
+
+        <button type="button" class="btn-primary tb-einfuehrung-ok" id="einfuehrungOk">Verstanden</button>
+      </section>
+
+
+      <!-- ── Der Schreibbereich ───────────────────────── -->
+      <div id="tbSchreiben" class="hidden">
+
+        <!-- Datum + Einstellungen (Niveau, Form). Die Einstellung steht
+             bewusst sichtbar oben (Konzept 4.1, „geteiltes Gerät"). -->
+        <div class="tb-kopf">
+          <p class="tb-datum" id="tbDatum"></p>
+          <button type="button" class="tb-einst-btn" id="einstBtn"
+                  aria-expanded="false" aria-controls="tbEinstellungen">
+            <i class="fa-solid fa-gear" aria-hidden="true"></i>
+            <span id="einstKurz"></span>
+          </button>
+        </div>
+
+        <!-- Einstellungen, standardmäßig zu. Änderungen gelten sofort. -->
+        <section class="tb-karte tb-einstellungen hidden" id="tbEinstellungen" aria-labelledby="einstTitel">
+          <h2 id="einstTitel" class="tb-klein-titel">Einstellungen</h2>
+          <fieldset class="tb-wahl">
+            <legend>Niveau</legend>
+            <div class="tb-wahl-optionen" id="einstNiveau"></div>
+          </fieldset>
+          <fieldset class="tb-wahl">
+            <legend>Meine Form</legend>
+            <div class="tb-wahl-optionen" id="einstForm"></div>
+          </fieldset>
+          <button type="button" class="btn-outline btn-klein" id="einstZu">Schließen</button>
+        </section>
+
+        <!-- Die Frage (oder: frei schreiben) -->
+        <section class="tb-frage" id="tbFrage" aria-labelledby="frageText">
+          <p class="tb-frage-etikett" id="frageEtikett"></p>
+          <h2 class="tb-frage-text" id="frageText"></h2>
+          <p class="tb-frage-de" id="frageDe"></p>
+          <div class="tb-frage-aktionen">
+            <button type="button" class="tb-hilfe-btn" id="andereFrageBtn">
+              <i class="fa-solid fa-rotate" aria-hidden="true"></i> Andere Frage
+            </button>
+            <button type="button" class="tb-hilfe-btn" id="freiBtn">
+              <i class="fa-solid fa-pen" aria-hidden="true"></i> Frei schreiben
+            </button>
+            <button type="button" class="tb-hilfe-btn hidden" id="mitFrageBtn">
+              <i class="fa-solid fa-circle-question" aria-hidden="true"></i> Mit Frage schreiben
+            </button>
+          </div>
+        </section>
+
+        <!-- Hinweis, falls die Leitfragen nicht geladen werden konnten.
+             Schreiben geht trotzdem — dann eben frei. -->
+        <p class="tb-hinweis-box hidden" id="datenFehler" role="status">
+          Die Leitfragen konnten gerade nicht geladen werden. Du kannst trotzdem frei schreiben –
+          dein Text wird gesichert.
+        </p>
+
+        <!-- ── Hilfen (ohne Korrektur) ──────────────────
+             Satzanfang ist sichtbar, Beispiel und Wörter klappen auf
+             Wunsch auf — sonst schreibt man nur ab (Konzept 2). -->
+        <div class="tb-hilfen" id="tbHilfen">
+          <div class="tb-satzanfang" id="satzanfangBox">
+            <span class="tb-hilfe-etikett" id="satzanfangEtikett">Satzanfang</span>
+            <div class="tb-chips" id="satzanfangListe" role="group" aria-labelledby="satzanfangEtikett"></div>
+          </div>
+
+          <div class="tb-hilfe-knoepfe">
+            <button type="button" class="tb-hilfe-btn" id="beispielBtn"
+                    aria-expanded="false" aria-controls="beispielBox">
+              Beispiel <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="tb-hilfe-btn" id="woerterBtn"
+                    aria-expanded="false" aria-controls="woerterBox">
+              Wörter <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <!-- Wörterbuch: neuer Tab, OHNE Parameter aus dem eigenen Text (Konzept 7.3) -->
+            <a class="tb-hilfe-btn" href="/Code/2_Vokabeln/LB_2-2_Woerterbuch.html"
+               target="_blank" rel="noopener"
+               aria-label="Wörterbuch (öffnet in neuem Tab)">
+              Wörterbuch <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+            <!-- Grammatik: nur, wenn die Frage eine grammatik_url hat -->
+            <a class="tb-hilfe-btn hidden" id="grammatikLink" href="#"
+               target="_blank" rel="noopener"
+               aria-label="Grammatik zur Frage (öffnet in neuem Tab)">
+              Grammatik <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <div class="tb-aufklapp hidden" id="beispielBox">
+            <p class="tb-beispiel-bs" id="beispielBs" lang="bs"></p>
+            <p class="tb-beispiel-de" id="beispielDe"></p>
+          </div>
+
+          <div class="tb-aufklapp hidden" id="woerterBox">
+            <p class="tb-aufklapp-hinweis">Antippen fügt die Grundform ein – passe die Endung an.</p>
+            <div class="tb-chips" id="wortbank" role="group" aria-label="Wörter einfügen"></div>
+          </div>
+        </div>
+
+        <!-- ── Das Schreibfeld ──────────────────────────
+             spellcheck/autocorrect aus: Eine deutsche Rechtschreibprüfung
+             würde jedes bosnische Wort rot unterstreichen — das wirkt wie
+             eine Korrektur, die keine ist. autocapitalize bleibt an, es
+             hilft beim Schreiben ganzer Sätze (Konzept 2). -->
+        <label for="tbText" class="lb-sr-only">Dein Eintrag für heute</label>
+        <textarea id="tbText" class="tb-text" lang="bs" rows="6"
+                  spellcheck="false" autocorrect="off" autocapitalize="sentences"
+                  autocomplete="off"
+                  placeholder="Schreib hier ein paar Sätze auf Bosnisch …"></textarea>
+
+        <!-- Sonderzeichenleiste: č ć š ž đ + Aa (Großbuchstabe).
+             Die Knöpfe nehmen dem Textfeld den Fokus NICHT weg, sonst
+             klappt die Handytastatur bei jedem Zeichen zu (siehe JS). -->
+        <div class="tb-zeichen" id="tbZeichen" role="group" aria-label="Sonderzeichen einfügen"></div>
+
+        <!-- Statuszeile: gesichert? · Satzzähler · Ziel -->
+        <p class="tb-statuszeile" id="tbStatus">
+          <span id="statusSicher"></span>
+          <span id="statusSaetze"></span>
+          <span id="statusRest" class="tb-rest"></span>
+        </p>
+
+        <!-- Warnung, wenn das Speichern scheitert (Konzept 5.4) -->
+        <div class="tb-warnung hidden" id="tbWarnung" role="alert">
+          <p><strong>⚠ Dein Browser speichert gerade nicht.</strong>
+             Kopiere deinen Text, bevor du die Seite schließt.</p>
+          <button type="button" class="btn-outline btn-klein" id="kopierenBtn">
+            <i class="fa-regular fa-copy" aria-hidden="true"></i> Text kopieren
+          </button>
+          <p class="tb-kopieren-rueck" id="kopierenRueck" role="status"></p>
+        </div>
+
+        <!-- Abschluss -->
+        <div class="tb-abschluss">
+          <button type="button" class="btn-primary" id="fertigBtn">Fertig für heute</button>
+        </div>
+        <p class="tb-bestaetigung hidden" id="tbBestaetigung" role="status"></p>
+
+        <!-- Checkliste zur Selbstkontrolle. Abhaken wird bewusst NICHT
+             gespeichert (Konzept 2). „Fertig für heute" klappt sie auf. -->
+        <details class="tb-checkliste" id="tbCheckliste">
+          <!-- Text in einem eigenen <span>: summary ist per CSS eine Flexbox,
+               die sonst das Leerzeichen vor „Punkte" verschluckt. -->
+          <summary><span>Selbstkontrolle (<span id="checkAnzahl">0</span> Punkte)</span></summary>
+          <ul class="tb-check-liste" id="checkListe"></ul>
+        </details>
+
+        <!-- Zähler (keine Serie, Konzept 8) -->
+        <p class="tb-zaehler hidden" id="tbZaehler"></p>
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         ANSICHT „MEINE EINTRÄGE" — Platzhalter bis Session 3
+         (Kalender, Liste, Bearbeiten, Löschen, Korrektur teilen)
+         ===================================================== -->
+    <section id="ansichtEintraege" role="tabpanel" aria-labelledby="reiterEintraege" class="hidden">
+      <div class="tb-karte tb-platzhalter">
+        <i class="fa-solid fa-calendar-days tb-platzhalter-icon" aria-hidden="true"></i>
+        <h2>Meine Einträge</h2>
+        <p>Hier siehst du bald alle deine Einträge – mit Kalender, zum Nachlesen und Bearbeiten.</p>
+        <p class="tb-platzhalter-zahl" id="platzhalterZahl"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer wird hier von LB_main.js hineingeladen -->
+  <div id="footer"></div>
+
+
+  <!-- ======================================================
+       JavaScript: Ansicht „Heute"
+
+       Ablauf
+       1. DOMContentLoaded: LB_tagebuch.js (defer) steht bereit.
+          tagebuch_data.json laden.
+       2. Einführung zeigen, wenn noch nie bestätigt — sonst direkt
+          den Schreibbereich für heute aufbauen.
+       3. Frage bestimmen: Hat heute schon einen Eintrag → dessen Frage
+          (gespeichert mit ID + Text). Sonst die Frage des Tages aus dem
+          Datum (Tage seit 2026-01-01 mod Anzahl, Konzept 3.2).
+       4. Schreiben: nach 1 s Tipp-Pause sichern, zusätzlich beim
+          Verlassen der Seite. Scheitert das Sichern → Warnung.
+       ====================================================== -->
+  <script>
+  "use strict";
+
+  /* ── Einstellungen ───────────────────────────────────── */
+  var DATEN_PFAD   = '/Code/4_Lernen/tagebuch_data.json';
+  var PAUSE_MS     = 1000;          // Tipp-Pause bis zum automatischen Sichern
+  var REST_AB      = 2700;          // ab hier zeigt die Seite „Noch n Zeichen"
+  var STICHTAG     = new Date(2026, 0, 1, 12, 0, 0);   // Tag 0 der Frage des Tages
+  var SONDERZEICHEN = ['č', 'ć', 'š', 'ž', 'đ'];
+
+  // Beschriftungen der Einstellung „Meine Form" (Werte wie in LB_tagebuch.js)
+  var FORM_OPTIONEN = [
+    { wert: 'm',     text: 'radio sam',    bs: true  },
+    { wert: 'w',     text: 'radila sam',   bs: true  },
+    { wert: 'beide', text: 'beide zeigen', bs: false }
+  ];
+  var FORM_KURZ = { m: 'radio sam', w: 'radila sam', beide: 'beide' };
+
+  /* ── Zustand (nur im Speicher der Seite) ─────────────── */
+  var TB = null;                 // window.LBTagebuch
+  var daten = null;              // tagebuch_data.json (null = nicht geladen)
+  var niveaus = [];              // Niveau-Kürzel in der Reihenfolge der JSON
+  var fragenIndex = {};          // frage_id → { frage, niveau }
+  var einst = null;              // Einstellungen (lokale Kopie, falls Speichern scheitert)
+
+  var zustand = {
+    tag:    '',                  // "YYYY-MM-DD", an den dieser Bildschirm gebunden ist
+    modus:  'tagesfrage',        // 'tagesfrage' | 'andere' | 'frei'
+    frage:  null,                // Frage-Objekt aus der JSON (bzw. Ersatz)
+    niveau: ''                   // Niveau der Frage (steuert Checkliste und Ziel)
+  };
+
+  var ungesichert = false;       // getippt, aber noch nicht gesichert
+  var speicherFehler = false;    // letzter Sicherungsversuch gescheitert?
+  var pauseTimer = null;
+  var gross = false;             // Aa-Taste gedrückt (gilt für ein Zeichen)
+  var feldBenutzt = false;       // war der Cursor schon einmal im Textfeld?
+
+  function $(id) { return document.getElementById(id); }
+
+
+  /* =====================================================
+     1. START
+     ===================================================== */
+
+  document.addEventListener('DOMContentLoaded', function () {
+    TB = window.LBTagebuch;
+    if (!TB) {
+      // Modul fehlt (Netzfehler, Skript-Blocker) — nichts vortäuschen.
+      zeigeLadefehler('⚠️ Das Tagebuch konnte nicht geladen werden. Bitte lade die Seite neu.');
+      return;
+    }
+    einst = TB.einstellungen();
+
+    fetch(DATEN_PFAD)
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (json) { datenUebernehmen(json); start(); })
+      .catch(function () {
+        // Ohne Leitfragen kann man trotzdem frei schreiben — der Text
+        // ist wichtiger als die Hilfen.
+        daten = null;
+        start();
+      });
+  });
+
+  function zeigeLadefehler(text) {
+    $('tbLaden').textContent = text;
+    $('tbLaden').classList.add('tb-laden-fehler');
+  }
+
+  // Niveaus und Fragen aus der JSON übernehmen. Nur Niveaus mit
+  // mindestens einer Frage zählen.
+  function datenUebernehmen(json) {
+    daten = json;
+    niveaus = [];
+    fragenIndex = {};
+    var alle = (json && json.niveaus) || {};
+    Object.keys(alle).forEach(function (n) {
+      var fragen = (alle[n] && alle[n].fragen) || [];
+      if (!fragen.length) return;
+      niveaus.push(n);
+      fragen.forEach(function (f) { fragenIndex[f.id] = { frage: f, niveau: n }; });
+    });
+    if (!niveaus.length) daten = null;
+  }
+
+  function start() {
+    $('tbLaden').classList.add('hidden');
+
+    // Gespeichertes Niveau gibt es (nicht mehr) in der JSON → erstes nehmen.
+    if (daten && niveaus.indexOf(einst.niveau) === -1) einst.niveau = niveaus[0];
+
+    baueZeichenleiste();
+    baueWahl($('einfuehrungNiveau'), 'einfNiveau', niveauOptionen(), einst.niveau, function (w) { einst.niveau = w; });
+    // Ohne Leitfragen gibt es keine Niveaus zur Auswahl.
+    if (!daten) $('einfuehrungNiveau').parentNode.classList.add('hidden');
+    baueWahl($('einfuehrungForm'), 'einfForm', FORM_OPTIONEN, einst.form, function (w) { einst.form = w; });
+
+    // Kann der Browser gar nichts speichern, gleich ehrlich warnen.
+    if (!TB.verfuegbar()) zeigeWarnung(true);
+
+    if (!einst.einfuehrungGesehen) {
+      $('tbEinfuehrung').classList.remove('hidden');
+    } else {
+      zeigeSchreiben();
+    }
+  }
+
+  // „Verstanden": Einstellungen ablegen und los. Scheitert das Speichern,
+  // geht es trotzdem weiter (die Einführung kommt dann beim nächsten Mal wieder).
+  $('einfuehrungOk').addEventListener('click', function () {
+    einst.einfuehrungGesehen = true;
+    TB.einstellungenSetzen({ niveau: einst.niveau, form: einst.form, einfuehrungGesehen: true });
+    $('tbEinfuehrung').classList.add('hidden');
+    zeigeSchreiben();
+    $('tbDatum').setAttribute('tabindex', '-1');
+    $('tbDatum').focus();               // Tastatur-Fokus nicht ins Leere fallen lassen
+  });
+
+  function niveauOptionen() {
+    return niveaus.map(function (n) {
+      var ziel = daten.niveaus[n].ziel_saetze;
+      return { wert: n, text: n, zusatz: ziel ? ziel + ' Sätze am Tag' : '' };
+    });
+  }
+
+
+  /* =====================================================
+     2. DEN SCHREIBBEREICH FÜR HEUTE AUFBAUEN
+     ===================================================== */
+
+  function zeigeSchreiben() {
+    $('tbSchreiben').classList.remove('hidden');
+    baueEinstellungen();
+    aufbauFuerTag(TB.heute());
+  }
+
+  // Bindet den Bildschirm an einen Tag: Text, Frage und Hilfen laden.
+  function aufbauFuerTag(tag) {
+    zustand.tag = tag;
+    var e = TB.eintrag(tag);
+
+    // Datum, z. B. „Mittwoch, 16. Dezember"
+    var d = alsDatum(tag);
+    $('tbDatum').textContent = d.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
+
+    // Text
+    $('tbText').value = e ? e.text : '';
+    feldBenutzt = false;
+    ungesichert = false;
+
+    // Frage: die des gespeicherten Eintrags, sonst die Frage des Tages.
+    if (!daten) {
+      zustand.modus = 'frei';
+      zustand.frage = null;
+      zustand.niveau = (e && e.niveau) || einst.niveau || '';
+      $('datenFehler').classList.remove('hidden');
+    } else if (e && !e.frage_id) {
+      // Heute schon frei geschrieben
+      zustand.modus = 'frei';
+      zustand.frage = null;
+      zustand.niveau = niveaus.indexOf(e.niveau) !== -1 ? e.niveau : einst.niveau;
+    } else if (e && e.frage_id) {
+      var treffer = fragenIndex[e.frage_id];
+      if (treffer) {
+        zustand.frage = treffer.frage;
+        zustand.niveau = treffer.niveau;
+      } else {
+        // Frage gibt es in der JSON nicht mehr: gespeicherten Text zeigen, ohne Hilfen.
+        zustand.frage = { id: e.frage_id, frage: e.frage, frage_de: '', satzanfang: '', beispiel: '', beispiel_de: '', wortbank: [] };
+        zustand.niveau = niveaus.indexOf(e.niveau) !== -1 ? e.niveau : einst.niveau;
+      }
+      var tf = tagesfrage(zustand.niveau);
+      zustand.modus = (tf && tf.id === e.frage_id) ? 'tagesfrage' : 'andere';
+    } else {
+      zustand.niveau = einst.niveau;
+      zustand.frage = tagesfrage(zustand.niveau);
+      zustand.modus = 'tagesfrage';
+    }
+
+    zeigeFrage();
+    textfeldAnpassen();
+    statusAktualisieren(e ? 'gesichert' : 'leer');
+    zaehlerAktualisieren();
+    $('tbBestaetigung').classList.add('hidden');
+  }
+
+  // Frage des Tages: Tage seit dem Stichtag mod Anzahl Fragen des Niveaus.
+  // Ohne Zufall und ohne Server — alle Besucher eines Niveaus sehen am
+  // selben Tag dieselbe Frage (Konzept 3.2). Die Liste in der JSON ist
+  // schon gemischt, damit aufeinanderfolgende Tage verschiedene Themen haben.
+  function tagesfrage(niveau) {
+    if (!daten || !daten.niveaus[niveau]) return null;
+    var fragen = daten.niveaus[niveau].fragen;
+    var tage = Math.round((alsDatum(zustand.tag || TB.heute()) - STICHTAG) / 86400000);
+    var nr = ((tage % fragen.length) + fragen.length) % fragen.length;   // auch vor dem Stichtag ≥ 0
+    return fragen[nr];
+  }
+
+
+  /* =====================================================
+     3. FRAGE UND HILFEN ANZEIGEN
+     ===================================================== */
+
+  function zeigeFrage() {
+    var frei = (zustand.modus === 'frei');
+    var f = zustand.frage;
+
+    if (frei || !f) {
+      $('frageEtikett').textContent = 'Frei schreiben';
+      $('frageEtikett').removeAttribute('lang');
+      $('frageText').textContent = 'Heute ohne Frage';
+      $('frageText').removeAttribute('lang');
+      $('frageDe').textContent = 'Schreib einfach, was dich heute beschäftigt.';
+    } else {
+      // „Pitanje dana" nur bei der echten Frage des Tages
+      if (zustand.modus === 'tagesfrage') {
+        $('frageEtikett').textContent = 'Pitanje dana';
+        $('frageEtikett').setAttribute('lang', 'bs');
+      } else {
+        $('frageEtikett').textContent = 'Deine Frage';
+        $('frageEtikett').removeAttribute('lang');
+      }
+      $('frageText').textContent = formen(f.frage);
+      $('frageText').setAttribute('lang', 'bs');
+      $('frageDe').textContent = formen(f.frage_de || '');
+    }
+
+    // Knöpfe: Im freien Modus gibt es nur den Weg zurück zur Frage.
+    $('andereFrageBtn').classList.toggle('hidden', frei || !daten);
+    $('freiBtn').classList.toggle('hidden', frei);
+    $('mitFrageBtn').classList.toggle('hidden', !frei || !daten);
+
+    zeigeHilfen();
+    zeigeCheckliste();
+  }
+
+  function zeigeHilfen() {
+    var f = (zustand.modus === 'frei') ? null : zustand.frage;
+
+    // Satzanfang: als antippbare Knöpfe. „Moj stan je … / Moja kuća je …"
+    // ergibt zwei Knöpfe; bei Form „beide" wird aus {gladan|gladna} ebenfalls
+    // je ein Knopf, damit nie „gladan / gladna" im eigenen Text landet.
+    var liste = $('satzanfangListe');
+    liste.textContent = '';
+    var anfaenge = f && f.satzanfang ? satzanfangVarianten(f.satzanfang) : [];
+    anfaenge.forEach(function (a) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tb-chip tb-chip-anfang';
+      btn.lang = 'bs';
+      btn.setAttribute('aria-label', 'Satzanfang einfügen: ' + a);
+      var plus = document.createElement('i');
+      plus.className = 'fa-solid fa-plus';
+      plus.setAttribute('aria-hidden', 'true');
+      btn.appendChild(plus);
+      btn.appendChild(document.createTextNode(' ' + a));
+      behalteFokus(btn);
+      btn.addEventListener('click', function () {
+        // Nur der Teil VOR dem ersten „…" wird eingefügt: „Danas je …" → „Danas je ".
+        einfuegen(a.split('…')[0].replace(/\s+$/, '') + ' ', 'anfang');
+      });
+      liste.appendChild(btn);
+    });
+    $('satzanfangBox').classList.toggle('hidden', !anfaenge.length);
+
+    // Beispiel (mit deutscher Übersetzung)
+    var hatBeispiel = !!(f && f.beispiel);
+    $('beispielBs').textContent = hatBeispiel ? formen(f.beispiel) : '';
+    $('beispielDe').textContent = hatBeispiel ? formen(f.beispiel_de || '') : '';
+    $('beispielBtn').classList.toggle('hidden', !hatBeispiel);
+    if (!hatBeispiel) klappe('beispielBtn', 'beispielBox', false);
+
+    // Wortbank: Antippen fügt die Grundform ein
+    var bank = $('wortbank');
+    bank.textContent = '';
+    var woerter = (f && f.wortbank) || [];
+    woerter.forEach(function (w) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tb-chip tb-chip-wort';
+      btn.setAttribute('aria-label', w.bs + ' (' + w.de + ') einfügen');
+      var bs = document.createElement('span');
+      bs.className = 'tb-chip-bs';
+      bs.lang = 'bs';
+      bs.textContent = formen(w.bs);
+      var de = document.createElement('span');
+      de.className = 'tb-chip-de';
+      de.textContent = w.de;
+      btn.appendChild(bs);
+      btn.appendChild(de);
+      behalteFokus(btn);
+      btn.addEventListener('click', function () { einfuegen(formen(w.bs), 'wort'); });
+      bank.appendChild(btn);
+    });
+    $('woerterBtn').classList.toggle('hidden', !woerter.length);
+    if (!woerter.length) klappe('woerterBtn', 'woerterBox', false);
+
+    // Grammatik-Link (nur wenn die Frage einen hat, und nur auf eigene Seiten)
+    var g = $('grammatikLink');
+    if (f && typeof f.grammatik_url === 'string' && f.grammatik_url.indexOf('/Code/') === 0) {
+      g.href = f.grammatik_url;
+      g.classList.remove('hidden');
+    } else {
+      g.href = '#';
+      g.classList.add('hidden');
+    }
+  }
+
+  // Checkliste des Niveaus. *Sternchen* = Bosnisch → <em lang="bs">.
+  // Abgehakt wird nur auf der Seite, gespeichert wird nichts.
+  function zeigeCheckliste() {
+    var ul = $('checkListe');
+    ul.textContent = '';
+    var punkte = (daten && daten.niveaus[zustand.niveau] && daten.niveaus[zustand.niveau].checkliste) || [];
+    punkte.forEach(function (text, i) {
+      var li = document.createElement('li');
+      var label = document.createElement('label');
+      var box = document.createElement('input');
+      box.type = 'checkbox';
+      box.id = 'check' + i;
+      label.appendChild(box);
+      var span = document.createElement('span');
+      mitBosnisch(span, formen(text));
+      label.appendChild(span);
+      li.appendChild(label);
+      ul.appendChild(li);
+    });
+    $('checkAnzahl').textContent = punkte.length;
+    $('tbCheckliste').classList.toggle('hidden', !punkte.length);
+  }
+
+  // Text mit *Sternchen* in Knoten zerlegen: Gerade Stücke = Deutsch,
+  // ungerade Stücke = Bosnisch (kursiv, lang="bs"). Alles über
+  // textContent, nie über innerHTML.
+  function mitBosnisch(ziel, text) {
+    String(text).split('*').forEach(function (stueck, i) {
+      if (!stueck) return;
+      if (i % 2 === 1) {
+        var em = document.createElement('em');
+        em.lang = 'bs';
+        em.textContent = stueck;
+        ziel.appendChild(em);
+      } else {
+        ziel.appendChild(document.createTextNode(stueck));
+      }
+    });
+  }
+
+  // {m|ž} je nach Einstellung „Meine Form" auflösen:
+  //   m → erste Form, w → zweite Form, beide → „m / ž".
+  function formen(text) {
+    return String(text || '').replace(/\{([^{}|]+)\|([^{}|]+)\}/g, function (_, m, z) {
+      if (einst.form === 'm') return m;
+      if (einst.form === 'w') return z;
+      return m + ' / ' + z;
+    });
+  }
+
+  // Alle Satzanfänge, die als Knopf erscheinen sollen.
+  // „A … / B …" → zwei Anfänge. Bei Form „beide" wird ein Anfang mit
+  // {m|ž} verdoppelt (einmal m, einmal ž) — einfügen soll man immer
+  // genau EINE Form, nicht „gladan / gladna".
+  function satzanfangVarianten(text) {
+    var ergebnis = [];
+    String(text).split(' / ').forEach(function (teil) {
+      var hatForm = /\{[^{}|]+\|[^{}|]+\}/.test(teil);
+      if (hatForm && einst.form === 'beide') {
+        ergebnis.push(teil.replace(/\{([^{}|]+)\|([^{}|]+)\}/g, '$1'));
+        ergebnis.push(teil.replace(/\{([^{}|]+)\|([^{}|]+)\}/g, '$2'));
+      } else {
+        ergebnis.push(formen(teil));
+      }
+    });
+    return ergebnis;
+  }
+
+  // Aufklapp-Knöpfe „Beispiel" und „Wörter"
+  function klappe(btnId, boxId, auf) {
+    $(btnId).setAttribute('aria-expanded', auf ? 'true' : 'false');
+    $(btnId).classList.toggle('offen', auf);
+    $(boxId).classList.toggle('hidden', !auf);
+  }
+  $('beispielBtn').addEventListener('click', function () {
+    klappe('beispielBtn', 'beispielBox', $('beispielBtn').getAttribute('aria-expanded') !== 'true');
+  });
+  $('woerterBtn').addEventListener('click', function () {
+    klappe('woerterBtn', 'woerterBox', $('woerterBtn').getAttribute('aria-expanded') !== 'true');
+  });
+
+
+  /* =====================================================
+     4. FRAGE WECHSELN / FREI SCHREIBEN
+     ===================================================== */
+
+  // „Andere Frage": zufällig eine andere Frage desselben Niveaus — aber
+  // weder die gerade gezeigte noch die Frage des Tages (Konzept 3.2).
+  $('andereFrageBtn').addEventListener('click', function () {
+    if (!daten) return;
+    var fragen = daten.niveaus[zustand.niveau].fragen;
+    var tf = tagesfrage(zustand.niveau);
+    var aktuell = zustand.frage ? zustand.frage.id : null;
+    var auswahl = fragen.filter(function (f) { return f.id !== aktuell && (!tf || f.id !== tf.id); });
+    if (!auswahl.length) auswahl = fragen.filter(function (f) { return f.id !== aktuell; });
+    if (!auswahl.length) return;
+    frageSetzen(auswahl[Math.floor(Math.random() * auswahl.length)], 'andere');
+  });
+
+  // „Frei schreiben": Frage ausblenden. Der Text bleibt, wie er ist.
+  $('freiBtn').addEventListener('click', function () {
+    zustand.modus = 'frei';
+    zustand.frage = null;
+    nachFrageWechsel();
+  });
+
+  // Zurück zur Frage des Tages
+  $('mitFrageBtn').addEventListener('click', function () {
+    frageSetzen(tagesfrage(zustand.niveau), 'tagesfrage');
+  });
+
+  function frageSetzen(frage, modus) {
+    zustand.frage = frage;
+    zustand.modus = frage ? modus : 'frei';
+    nachFrageWechsel();
+  }
+
+  // Nach jedem Wechsel: neu anzeigen, offene Hilfen schließen und —
+  // wenn schon Text da ist — die neue Frage sofort mit dem Eintrag
+  // sichern. Ohne Text gibt es (noch) keinen Eintrag, der Wechsel gilt
+  // dann nur bis zum Neuladen.
+  function nachFrageWechsel() {
+    klappe('beispielBtn', 'beispielBox', false);
+    klappe('woerterBtn', 'woerterBox', false);
+    zeigeFrage();
+    if ($('tbText').value.trim()) { ungesichert = true; sichern(); }
+  }
+
+
+  /* =====================================================
+     5. EINSTELLUNGEN (Niveau, Form)
+     ===================================================== */
+
+  // Eine Gruppe Auswahlknöpfe: echte Radio-Buttons (Tastatur, Screenreader),
+  // als Chips gestaltet. Aufbau: <label><input><span.tb-wahl-box>…</span></label>
+  // — das CSS färbt die Box über „input:checked + .tb-wahl-box" (ohne :has(),
+  // das ältere Safari-Versionen nicht kennen).
+  //   optionen: [{ wert, text, zusatz?, bs? }]
+  function baueWahl(ziel, name, optionen, aktuell, beiWahl) {
+    ziel.textContent = '';
+    optionen.forEach(function (o) {
+      var label = document.createElement('label');
+      label.className = 'tb-wahl-chip';
+      var input = document.createElement('input');
+      input.type = 'radio';
+      input.name = name;
+      input.value = o.wert;
+      input.checked = (o.wert === aktuell);
+      input.addEventListener('change', function () { if (input.checked) beiWahl(o.wert); });
+      var box = document.createElement('span');
+      box.className = 'tb-wahl-box';
+      var text = document.createElement('span');
+      text.className = 'tb-wahl-text';
+      text.textContent = o.text;
+      if (o.bs) text.lang = 'bs';
+      box.appendChild(text);
+      if (o.zusatz) {
+        var z = document.createElement('span');
+        z.className = 'tb-wahl-zusatz';
+        z.textContent = o.zusatz;
+        box.appendChild(z);
+      }
+      label.appendChild(input);
+      label.appendChild(box);
+      ziel.appendChild(label);
+    });
+  }
+
+  function baueEinstellungen() {
+    if (daten) {
+      baueWahl($('einstNiveau'), 'einstNiveau', niveauOptionen(), einst.niveau, niveauGewaehlt);
+    } else {
+      $('einstNiveau').parentNode.classList.add('hidden');
+    }
+    baueWahl($('einstForm'), 'einstForm', FORM_OPTIONEN, einst.form, formGewaehlt);
+    einstKurzAktualisieren();
+  }
+
+  function einstKurzAktualisieren() {
+    var niv = daten ? einst.niveau + ' · ' : '';
+    $('einstKurz').textContent = niv + 'Form: ' + FORM_KURZ[einst.form];
+    $('einstBtn').setAttribute('aria-label',
+      'Einstellungen' + (daten ? ': Niveau ' + einst.niveau : '') + ', Form ' + FORM_KURZ[einst.form]);
+  }
+
+  // Neues Niveau: gilt sofort. Ab jetzt kommen Frage des Tages, Hilfen
+  // und Checkliste aus diesem Niveau (beim freien Schreiben nur die Checkliste).
+  function niveauGewaehlt(wert) {
+    einst.niveau = wert;
+    TB.einstellungenSetzen({ niveau: wert });
+    einstKurzAktualisieren();
+    zustand.niveau = wert;
+    if (zustand.modus === 'frei') {
+      zeigeCheckliste();
+      if ($('tbText').value.trim()) { ungesichert = true; sichern(); }
+    } else {
+      frageSetzen(tagesfrage(wert), 'tagesfrage');
+    }
+    zielAktualisieren();
+  }
+
+  // Neue Form: nur die Anzeige ändert sich (Frage, Satzanfang, Beispiel,
+  // Checkliste). Gespeichert wird die Frage immer mit {m|ž}.
+  function formGewaehlt(wert) {
+    einst.form = wert;
+    TB.einstellungenSetzen({ form: wert });
+    einstKurzAktualisieren();
+    zeigeFrage();
+  }
+
+  $('einstBtn').addEventListener('click', function () {
+    var auf = $('einstBtn').getAttribute('aria-expanded') !== 'true';
+    $('einstBtn').setAttribute('aria-expanded', auf ? 'true' : 'false');
+    $('tbEinstellungen').classList.toggle('hidden', !auf);
+  });
+  $('einstZu').addEventListener('click', function () {
+    $('einstBtn').setAttribute('aria-expanded', 'false');
+    $('tbEinstellungen').classList.add('hidden');
+    $('einstBtn').focus();
+  });
+
+
+  /* =====================================================
+     6. SONDERZEICHENLEISTE + EINFÜGEN
+     ===================================================== */
+
+  // Knöpfe, die etwas ins Textfeld schreiben, dürfen dem Feld den Fokus
+  // NICHT wegnehmen: Sonst klappt die Handytastatur bei jedem Zeichen zu
+  // und wieder auf. Das Abfangen von pointerdown/mousedown verhindert
+  // genau diesen Fokuswechsel; der click kommt trotzdem an.
+  function behalteFokus(btn) {
+    btn.addEventListener('pointerdown', function (e) { e.preventDefault(); });
+    btn.addEventListener('mousedown', function (e) { e.preventDefault(); });
+  }
+
+  function baueZeichenleiste() {
+    var leiste = $('tbZeichen');
+    leiste.textContent = '';
+    SONDERZEICHEN.forEach(function (z) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tb-zeichen-btn';
+      btn.dataset.zeichen = z;
+      btn.lang = 'bs';
+      behalteFokus(btn);
+      btn.addEventListener('click', function () {
+        einfuegen(gross ? z.toUpperCase() : z, 'zeichen');
+        // Aa gilt wie die Umschalttaste am Handy nur für EIN Zeichen.
+        if (gross) { gross = false; zeichenBeschriften(); }
+      });
+      leiste.appendChild(btn);
+    });
+
+    // Aa: Großbuchstabe (Satzanfang, Namen wie Šejla, Čapljina)
+    var aa = document.createElement('button');
+    aa.type = 'button';
+    aa.className = 'tb-zeichen-btn tb-zeichen-gross';
+    aa.id = 'grossBtn';
+    aa.textContent = 'Aa';
+    aa.title = 'Großbuchstabe (gilt für ein Zeichen)';
+    behalteFokus(aa);
+    aa.addEventListener('click', function () {
+      gross = !gross;
+      zeichenBeschriften();
+    });
+    leiste.appendChild(aa);
+    zeichenBeschriften();
+  }
+
+  function zeichenBeschriften() {
+    $('tbZeichen').querySelectorAll('[data-zeichen]').forEach(function (btn) {
+      var z = gross ? btn.dataset.zeichen.toUpperCase() : btn.dataset.zeichen;
+      btn.textContent = z;
+      btn.setAttribute('aria-label', 'Zeichen ' + z + ' einfügen');
+    });
+    var aa = $('grossBtn');
+    aa.setAttribute('aria-pressed', gross ? 'true' : 'false');
+    aa.setAttribute('aria-label', gross ? 'Großbuchstabe ist an' : 'Großbuchstabe für das nächste Zeichen');
+    aa.classList.toggle('aktiv', gross);
+  }
+
+  // Text an der Cursorposition einfügen.
+  //   art 'zeichen' → genau dort, ohne Leerzeichen (mitten im Wort möglich)
+  //   art 'wort' / 'anfang' → mit Leerzeichen davor, falls nötig
+  // War der Cursor noch nie im Feld, wird hinten angehängt (im leeren
+  // Feld also am Anfang). Danach steht der Cursor hinter dem Eingefügten.
+  function einfuegen(text, art) {
+    var feld = $('tbText');
+    var wert = feld.value;
+    var start = wert.length, ende = wert.length;
+    if (feldBenutzt && typeof feld.selectionStart === 'number') {
+      start = feld.selectionStart;
+      ende = feld.selectionEnd;
+    }
+    var davor = wert.slice(0, start);
+    if (art !== 'zeichen' && davor && !/\s$/.test(davor)) text = ' ' + text;
+
+    var neu = davor + text + wert.slice(ende);
+    if (neu.length > TB.MAX_ZEICHEN) {
+      statusAktualisieren('voll');
+      return;
+    }
+    feld.value = neu;
+    var pos = start + text.length;
+    if (document.activeElement !== feld) feld.focus();
+    feld.setSelectionRange(pos, pos);
+    feldBenutzt = true;
+    textGeaendert();
+  }
+
+
+  /* =====================================================
+     7. SCHREIBEN UND AUTOMATISCH SICHERN
+     ===================================================== */
+
+  var feld = $('tbText');
+  feld.maxLength = 3000;              // = LBTagebuch.MAX_ZEICHEN (Konzept 5.2)
+  feld.addEventListener('focus', function () { feldBenutzt = true; });
+  feld.addEventListener('input', textGeaendert);
+
+  function textGeaendert() {
+    ungesichert = true;
+    textfeldAnpassen();
+    statusAktualisieren('tippt');
+    $('tbBestaetigung').classList.add('hidden');
+    clearTimeout(pauseTimer);
+    pauseTimer = setTimeout(sichern, PAUSE_MS);
+  }
+
+  // Den Eintrag ablegen. Liefert true/false.
+  function sichern() {
+    clearTimeout(pauseTimer);
+    if (!TB || !zustand.tag) return false;
+    if (!ungesichert) return !speicherFehler;
+
+    var frei = (zustand.modus === 'frei' || !zustand.frage);
+    var ok = TB.eintragSchreiben(zustand.tag, {
+      text:     $('tbText').value,
+      frage_id: frei ? null : zustand.frage.id,
+      frage:    frei ? '' : zustand.frage.frage,      // mit {m|ž}, Auflösung erst beim Anzeigen
+      niveau:   zustand.niveau
+    });
+
+    if (ok) {
+      ungesichert = false;
+      if (speicherFehler) versteckeWarnung();
+      statusAktualisieren($('tbText').value.trim() ? 'gesichert' : 'leer');
+      zaehlerAktualisieren();
+    } else {
+      zeigeWarnung(false);
+      statusAktualisieren('fehler');
+    }
+    return ok;
+  }
+
+  // Beim Verlassen der Seite sofort sichern — auf dem Handy wird ein Tab
+  // oft ohne Vorwarnung beendet. visibilitychange kommt dabei zuverlässiger
+  // als pagehide; beide schaden nicht.
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') {
+      if (ungesichert) sichern();
+    } else if (TB && zustand.tag && TB.heute() !== zustand.tag) {
+      // Die Seite war über Mitternacht offen: Der alte Tag ist gesichert,
+      // jetzt beginnt der neue (Konzept 5.2).
+      if (ungesichert) sichern();
+      aufbauFuerTag(TB.heute());
+    }
+  });
+  window.addEventListener('pagehide', function () { if (ungesichert) sichern(); });
+
+  // Letzte Rettung: Speichert der Browser nicht und steht Text im Feld,
+  // fragt der Browser vor dem Schließen nach (sofern er das zulässt).
+  window.addEventListener('beforeunload', function (e) {
+    if (speicherFehler && $('tbText').value.trim()) {
+      e.preventDefault();
+      e.returnValue = '';
+    }
+  });
+
+  // Das Feld wächst mit dem Text mit (statt innen zu scrollen).
+  function textfeldAnpassen() {
+    var f = $('tbText');
+    f.style.height = 'auto';
+    f.style.height = (f.scrollHeight + 4) + 'px';
+  }
+
+  // Statuszeile: Sicherung · Satzzähler · Ziel · ggf. Restzeichen
+  function statusAktualisieren(art) {
+    var s = $('statusSicher');
+    s.className = 'tb-sicher tb-sicher-' + art;
+    if (art === 'gesichert')   s.textContent = '✓ Gesichert';
+    else if (art === 'tippt')  s.textContent = '… wird gesichert';
+    else if (art === 'fehler') s.textContent = '⚠ Nicht gesichert';
+    else if (art === 'voll')   s.textContent = '⚠ Das Feld ist voll';
+    else                       s.textContent = '';
+    zielAktualisieren();
+
+    var rest = TB.MAX_ZEICHEN - $('tbText').value.length;
+    $('statusRest').textContent = $('tbText').value.length >= REST_AB ? 'Noch ' + rest + ' Zeichen' : '';
+  }
+
+  // Satzzähler: zählt . ! ? (mehrere hintereinander zählen einmal).
+  // Er zeigt nur an, wie viel geschrieben ist — er bewertet nichts.
+  function zielAktualisieren() {
+    var treffer = $('tbText').value.match(/[.!?]+/g);
+    var n = treffer ? treffer.length : 0;
+    var ziel = (daten && daten.niveaus[zustand.niveau]) ? daten.niveaus[zustand.niveau].ziel_saetze : '';
+    $('statusSaetze').textContent = n + (n === 1 ? ' Satz' : ' Sätze') + (ziel ? ' · Ziel: ' + ziel : '');
+  }
+
+  // „14 Einträge · 3 in dieser Woche" — ohne Serie, ohne Druck.
+  function zaehlerAktualisieren() {
+    var z = TB.zusammenfassung();
+    var p = $('tbZaehler');
+    if (!z.eintraege) { p.classList.add('hidden'); }
+    else {
+      p.textContent = z.eintraege + (z.eintraege === 1 ? ' Eintrag' : ' Einträge') +
+                      ' · ' + z.dieseWoche + ' in dieser Woche';
+      p.classList.remove('hidden');
+    }
+    $('platzhalterZahl').textContent = z.eintraege
+      ? 'Gespeichert auf diesem Gerät: ' + z.eintraege + (z.eintraege === 1 ? ' Eintrag.' : ' Einträge.')
+      : '';
+  }
+
+
+  /* =====================================================
+     8. WENN DAS SPEICHERN SCHEITERT
+     ===================================================== */
+
+  function zeigeWarnung() {
+    speicherFehler = true;
+    $('tbWarnung').classList.remove('hidden');
+  }
+  function versteckeWarnung() {
+    speicherFehler = false;
+    $('tbWarnung').classList.add('hidden');
+    $('kopierenRueck').textContent = '';
+  }
+
+  // „Text kopieren": erst die moderne Zwischenablage, sonst der alte Weg
+  // über eine Markierung im Feld (ältere Browser, unsichere Verbindung).
+  $('kopierenBtn').addEventListener('click', function () {
+    var text = $('tbText').value;
+    var rueck = $('kopierenRueck');
+    if (!text.trim()) { rueck.textContent = 'Noch kein Text zum Kopieren.'; return; }
+
+    function alterWeg() {
+      var f = $('tbText');
+      f.focus();
+      f.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      rueck.textContent = ok
+        ? 'Kopiert – füge ihn z. B. in eine Notiz ein.'
+        : 'Kopieren ging nicht. Der Text ist markiert – kopiere ihn von Hand.';
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        rueck.textContent = 'Kopiert – füge ihn z. B. in eine Notiz ein.';
+      }, alterWeg);
+    } else {
+      alterWeg();
+    }
+  });
+
+
+  /* =====================================================
+     9. „FERTIG FÜR HEUTE"
+     Sichert sofort und klappt die Checkliste auf (Konzept 1,
+     Schritte 5–6). Die Leseansicht danach kommt in Session 3.
+     ===================================================== */
+
+  $('fertigBtn').addEventListener('click', function () {
+    var b = $('tbBestaetigung');
+    if (!$('tbText').value.trim()) {
+      b.textContent = 'Schreib zuerst einen Satz – auch ein einziger zählt.';
+      b.className = 'tb-bestaetigung tb-bestaetigung-leer';
+      return;
+    }
+    ungesichert = true;                    // auf jeden Fall jetzt sichern
+    if (!sichern()) { b.classList.add('hidden'); return; }   // Warnung steht schon da
+
+    var z = TB.zusammenfassung();
+    b.textContent = '';
+    b.appendChild(document.createTextNode('✓ Gespeichert – ' + z.eintraege +
+      (z.eintraege === 1 ? ' Eintrag. ' : ' Einträge. ')));
+    var bs = document.createElement('span');
+    bs.lang = 'bs';
+    bs.textContent = 'Vidimo se sutra!';
+    b.appendChild(bs);
+    b.className = 'tb-bestaetigung';
+
+    $('tbCheckliste').open = true;
+    var ruhig = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    b.scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth', block: 'center' });
+  });
+
+
+  /* =====================================================
+     10. REITER „HEUTE" / „MEINE EINTRÄGE"
+     ===================================================== */
+
+  var reiter = [$('reiterHeute'), $('reiterEintraege')];
+  function reiterWaehlen(btn, fokus) {
+    reiter.forEach(function (r) {
+      var aktiv = (r === btn);
+      r.classList.toggle('aktiv', aktiv);
+      r.setAttribute('aria-selected', aktiv ? 'true' : 'false');
+      r.tabIndex = aktiv ? 0 : -1;
+      $(r.getAttribute('aria-controls')).classList.toggle('hidden', !aktiv);
+    });
+    if (fokus) btn.focus();
+    if (btn === reiter[1] && ungesichert) sichern();   // vor dem Wechsel nichts liegen lassen
+  }
+  reiter.forEach(function (r, i) {
+    r.addEventListener('click', function () { reiterWaehlen(r, false); });
+    r.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        reiterWaehlen(reiter[(i + 1) % reiter.length], true);
+      }
+    });
+  });
+
+
+  /* ── Datumshelfer ────────────────────────────────────── */
+  // "2026-12-14" → Date um 12:00 Uhr (gegen Sommerzeit-Sprünge)
+  function alsDatum(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12, 0, 0) : new Date();
+  }
+  </script>
+
+</body>
+</html>

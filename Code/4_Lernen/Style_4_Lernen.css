@@ -1590,6 +1590,610 @@ main h1 {
 }
 
 
+/* ── 5c. Tagebuch (lernen-tagebuch.html) ─────────────────
+   Lern-Tagebuch „Moj dnevnik" (Doku/Status/KONZEPT_Tagebuch.md).
+   Keine Übung mit Start/Ergebnis, sondern ein Schreibplatz: Reiter,
+   Einführung, Frage, Hilfen, Textfeld mit Sonderzeichenleiste,
+   Statuszeile, Checkliste. Alle Klassen beginnen mit „tb-".
+   Kontrast: Grautöne für Text auf Weiß/Hellbeige nie heller als #555
+   (≥ 7:1), Grün = --secondary, Rot = #b03030 (Usability-Checkliste).
+   Touch-Ziele: alles Antippbare mindestens 44 px hoch.               */
+
+/* Gemeinsamer Fokusring für alle Bedienelemente des Tagebuchs */
+.tb-reiter-btn:focus-visible,
+.tb-einst-btn:focus-visible,
+.tb-hilfe-btn:focus-visible,
+.tb-chip:focus-visible,
+.tb-zeichen-btn:focus-visible,
+.tb-checkliste summary:focus-visible,
+#fertigBtn:focus-visible,
+#einfuehrungOk:focus-visible,
+#einstZu:focus-visible,
+#kopierenBtn:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ── Reiter „Heute" / „Meine Einträge" ── */
+.tb-reiter {
+  display: flex;
+  max-width: 420px;
+  margin: 0 auto 26px;
+  border: 2px solid var(--primary);
+  border-radius: 8px;
+  overflow: hidden;                    /* Ecken der Knöpfe mit abrunden */
+}
+.tb-reiter-btn {
+  flex: 1 1 50%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: none;
+  background: #fff;
+  color: var(--primary);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.tb-reiter-btn + .tb-reiter-btn { border-left: 2px solid var(--primary); }
+.tb-reiter-btn:hover { background: #eef3f7; }
+.tb-reiter-btn.aktiv {
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+}
+.tb-reiter-btn:focus-visible { outline-offset: -5px; outline-color: var(--accent); }
+
+/* Lade-/Fehlermeldung */
+.tb-laden {
+  text-align: center;
+  padding: 2rem 1.5rem;
+  background: #fff;
+  border: 1px solid var(--neutral);
+  border-radius: 10px;
+  color: #555;
+}
+.tb-laden-fehler { color: #b03030; }
+
+/* Weiße Karte (Einführung, Einstellungen, Platzhalter) */
+.tb-karte {
+  background: #fff;
+  border: 1px solid var(--neutral);
+  border-radius: 10px;
+  padding: 24px 22px;
+  margin-bottom: 22px;
+}
+
+/* ── Einführung beim ersten Besuch ── */
+.tb-einfuehrung h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+.tb-einfuehrung-sub {
+  color: #555;
+  font-size: 0.92rem;
+  margin-bottom: 18px;
+}
+.tb-einfuehrung-ok { display: block; margin: 8px auto 0; min-width: 220px; }
+
+/* Ein Auswahlblock (Niveau, Form, Hinweis) */
+.tb-wahl {
+  border: none;
+  margin: 0 0 18px;
+  padding: 0;
+  min-width: 0;                        /* fieldset schrumpft sonst nicht unter seinen Inhalt */
+}
+.tb-wahl legend,
+.tb-wahl-titel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--primary);
+  margin-bottom: 8px;
+  padding: 0;
+}
+/* Nummer des Schritts im goldenen Kreis */
+.tb-schritt-nr {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.tb-wahl-erklaerung {
+  font-size: 0.9rem;
+  color: #444;
+  line-height: 1.55;
+  margin-bottom: 10px;
+}
+.tb-wahl-erklaerung .fa-mobile-screen-button { color: var(--accent-text); margin-right: 4px; }
+.tb-wahl-optionen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+/* Radio-Button als Chip: Das echte <input> bleibt für Tastatur und
+   Screenreader bedienbar, ist aber unsichtbar; sichtbar ist die Box
+   daneben. Gewählt = Goldgelb, wie .level-btn.active.               */
+.tb-wahl-chip {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+}
+/* Das unsichtbare <input> liegt über der ganzen Box: So trifft jeder
+   Tipp direkt den Radio-Button, und das Antippziel ist so groß wie
+   der sichtbare Chip (≥ 44 px). */
+.tb-wahl-chip input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+.tb-wahl-box {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 44px;
+  padding: 6px 16px;
+  border: 2px solid var(--primary);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--primary);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  line-height: 1.25;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.tb-wahl-zusatz {
+  font-family: 'Open Sans', sans-serif;
+  font-weight: 400;
+  font-size: 0.75rem;
+  color: #444;
+}
+.tb-wahl-chip:hover .tb-wahl-box { background: #eef3f7; }
+.tb-wahl-chip input:checked + .tb-wahl-box {
+  background: var(--accent);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+.tb-wahl-chip input:checked + .tb-wahl-box .tb-wahl-zusatz { color: var(--primary); }
+.tb-wahl-chip input:focus-visible + .tb-wahl-box {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ── Kopfzeile: Datum + Einstellungen ── */
+.tb-kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 14px;
+}
+.tb-datum {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--primary);
+}
+.tb-datum:focus { outline: none; }    /* nur programmatisch fokussiert, nicht bedienbar */
+.tb-einst-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #b9c6d1;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--primary);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.tb-einst-btn:hover,
+.tb-einst-btn[aria-expanded="true"] { background: #eef3f7; }
+.tb-klein-titel {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+.tb-einstellungen .tb-wahl legend { font-size: 0.88rem; }
+
+/* ── Die Frage ── */
+.tb-frage {
+  background: #fff;
+  border: 1px solid var(--neutral);
+  border-top: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 20px 20px 16px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+.tb-frage-etikett {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--secondary);
+  margin-bottom: 6px;
+}
+.tb-frage-text {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  line-height: 1.3;
+  color: var(--primary);
+  margin-bottom: 4px;
+  overflow-wrap: break-word;
+}
+.tb-frage-de {
+  font-size: 0.92rem;
+  color: #555;
+  margin-bottom: 14px;
+}
+.tb-frage-aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Hinweis-Kasten (z. B. Leitfragen nicht geladen) */
+.tb-hinweis-box {
+  background: #fff8e1;
+  border: 1px solid #ecd08a;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  color: #5c4700;
+  margin-bottom: 14px;
+}
+
+/* ── Hilfen ── */
+.tb-hilfen { margin-bottom: 14px; }
+
+/* Kleine Hilfe-Knöpfe (Andere Frage, Beispiel, Wörter, Wörterbuch …) –
+   bewusst zurückhaltender als .btn-outline, damit sie neben dem
+   Schreibfeld nicht wie Hauptaktionen wirken. */
+.tb-hilfe-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #b9c6d1;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--primary);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.tb-hilfe-btn:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.tb-hilfe-btn.offen {
+  background: #eef3f7;
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.tb-hilfe-btn .fa-chevron-down { font-size: 0.7rem; transition: transform 0.2s ease; }
+.tb-hilfe-btn.offen .fa-chevron-down { transform: rotate(180deg); }
+.tb-hilfe-btn .fa-arrow-up-right-from-square { font-size: 0.72rem; }
+
+.tb-hilfe-knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Satzanfang: Etikett + antippbare Anfänge */
+.tb-satzanfang {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.tb-hilfe-etikett {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #555;
+}
+.tb-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tb-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-family: 'Open Sans', sans-serif;
+  font-size: 0.92rem;
+  color: var(--primary);
+  cursor: pointer;
+  text-align: left;
+  overflow-wrap: break-word;
+  max-width: 100%;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+/* Satzanfang: hellgoldene Fläche (dunkelblauer Text darauf ≥ 10:1) */
+.tb-chip-anfang {
+  background: #fdf6e3;
+  border: 1px solid #ecd08a;
+  font-weight: 600;
+}
+.tb-chip-anfang:hover { background: #f9eac0; border-color: var(--accent-text); }
+.tb-chip-anfang .fa-plus { font-size: 0.72rem; color: var(--accent-text); }
+/* Wortbank: Wort fett, Bedeutung klein darunter */
+.tb-chip-wort {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  background: #fff;
+  border: 1px solid var(--neutral);
+  line-height: 1.25;
+}
+.tb-chip-wort:hover { border-color: var(--primary); background: #f7f9fb; }
+.tb-chip-bs { font-weight: 600; }
+.tb-chip-de { font-size: 0.75rem; color: #555; }
+
+/* Aufgeklappter Bereich (Beispiel, Wörter) */
+.tb-aufklapp {
+  background: #fff;
+  border: 1px solid var(--neutral);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-top: 10px;
+}
+.tb-beispiel-bs {
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+.tb-beispiel-de { font-size: 0.88rem; color: #555; }
+.tb-aufklapp-hinweis {
+  font-size: 0.82rem;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+/* ── Das Schreibfeld ── */
+.tb-text {
+  display: block;
+  width: 100%;
+  min-height: 170px;
+  padding: 14px 16px;
+  border: 2px solid var(--neutral);
+  border-radius: 10px;
+  background: #fff;
+  color: #1b2a36;
+  font-family: 'Open Sans', sans-serif;
+  font-size: 1.05rem;                 /* ≥ 16 px: iOS zoomt beim Antippen sonst hinein */
+  line-height: 1.6;
+  resize: none;                       /* wächst per JS mit dem Text mit */
+  overflow-y: hidden;
+  transition: border-color 0.2s ease;
+}
+.tb-text::placeholder { color: #767676; }   /* 4,5:1 auf Weiß */
+.tb-text:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-color: var(--primary);
+}
+
+/* Sonderzeichenleiste (Optik wie .frei-zeichen-btn aus 4e) */
+.tb-zeichen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.tb-zeichen-btn {
+  width: 44px;                         /* Mindest-Touch-Target */
+  height: 44px;
+  border: 1px solid #b9c6d1;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--primary);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 1.05rem;
+  cursor: pointer;
+  touch-action: manipulation;          /* kein Doppeltipp-Zoom beim schnellen Tippen */
+  -webkit-user-select: none;
+  user-select: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.tb-zeichen-btn:hover { border-color: var(--primary); background: #f7f9fb; }
+.tb-zeichen-gross {
+  font-size: 0.9rem;
+  margin-left: 4px;                    /* Aa etwas von den Buchstaben absetzen */
+}
+.tb-zeichen-gross.aktiv {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+/* Statuszeile: ✓ Gesichert · 2 Sätze · Ziel 2–3 */
+.tb-statuszeile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin-top: 10px;
+  min-height: 1.5em;                   /* springt nicht, wenn der Status wechselt */
+  font-size: 0.85rem;
+  color: #555;
+}
+.tb-sicher-gesichert { color: var(--secondary); font-weight: 600; }
+.tb-sicher-fehler,
+.tb-sicher-voll { color: #b03030; font-weight: 600; }
+.tb-rest { color: var(--accent-text); font-weight: 600; }
+
+/* Warnung, wenn nicht gespeichert werden kann */
+.tb-warnung {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid #f0b8b0;
+  border-radius: 10px;
+  background: #fdecea;
+  color: #8c2424;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.tb-warnung p { margin-bottom: 10px; }
+.tb-warnung .btn-outline { min-height: 44px; }
+.tb-kopieren-rueck { margin: 8px 0 0 !important; font-weight: 600; }
+.tb-kopieren-rueck:empty { display: none; }
+
+/* Abschluss */
+.tb-abschluss {
+  text-align: center;
+  margin: 26px 0 12px;
+}
+.tb-abschluss .btn-primary { min-width: 260px; min-height: 48px; }
+.tb-bestaetigung {
+  text-align: center;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #e8f4e8;
+  color: var(--secondary);
+  font-weight: 600;
+  line-height: 1.45;
+}
+.tb-bestaetigung-leer {
+  background: #fff;
+  border: 1px solid var(--neutral);
+  color: #555;
+  font-weight: 400;
+}
+
+/* Checkliste zur Selbstkontrolle (aufklappbar, wie .kasten-erklaerung) */
+.tb-checkliste {
+  background: #fff;
+  border: 1px solid var(--neutral);
+  border-radius: 10px;
+  padding: 0 18px;
+}
+.tb-checkliste summary {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--primary);
+}
+.tb-checkliste[open] { padding-bottom: 10px; }
+.tb-check-liste { list-style: none; }
+.tb-check-liste li + li { border-top: 1px solid #f0ede8; }
+.tb-check-liste label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 0;
+  font-size: 0.9rem;
+  color: #333;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.tb-check-liste input {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+.tb-check-liste input:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.tb-check-liste input:checked + span { color: #555; }
+
+/* Zähler unter allem */
+.tb-zaehler {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+/* Platzhalter „Meine Einträge" (bis Session 3) */
+.tb-platzhalter { text-align: center; }
+.tb-platzhalter-icon {
+  font-size: 2rem;
+  color: var(--accent-text);
+  margin-bottom: 10px;
+}
+.tb-platzhalter h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+.tb-platzhalter p { color: #555; font-size: 0.92rem; }
+.tb-platzhalter-zahl { margin-top: 8px; font-weight: 600; }
+
+@media (max-width: 768px) {
+  .tb-karte { padding: 20px 16px; }
+  .tb-frage { padding: 18px 14px 14px; }
+  .tb-frage-text { font-size: 1.25rem; }
+  .tb-abschluss .btn-primary,
+  .tb-einfuehrung-ok { width: 100%; min-width: 0; }
+}
+@media (max-width: 480px) {
+  .tb-frage-text { font-size: 1.15rem; }
+  .tb-hilfe-btn { padding: 8px 11px; font-size: 0.8rem; }
+  .tb-chip { font-size: 0.88rem; }
+  /* Sechs 44-px-Tasten müssen auch auf 320 px in eine Zeile passen:
+     6 × 44 + 5 × 5 = 289 px ≤ 320 px − 2 × 4 % Rand */
+  .tb-zeichen { gap: 5px; }
+  .tb-zeichen-gross { margin-left: 0; }
+  .tb-wahl-box { padding: 6px 12px; }
+}
+
+
 /* ── 6. Responsive Design ────────────────────────────── */
 
 /* Tablet */

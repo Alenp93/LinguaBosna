@@ -564,7 +564,7 @@ auf jeder Seite. Es hängt sich öffentlich an `window.LBFortschritt`.
 
 Seit Dezember 2026 gibt es im Lernen-Bereich das Lern-Tagebuch „Moj dnevnik"
 (`/Code/4_Lernen/lernen-tagebuch.html`, Karte an zweiter Stelle in
-`lernen-uebersicht.html`): jeden Tag eine Leitfrage (A1–A2, aus
+`lernen-uebersicht.html`): jeden Tag eine Leitfrage (A1–B1, aus
 `Code/4_Lernen/tagebuch_data.json`) und ein paar eigene Sätze. Quelle der Wahrheit ist
 `Doku/Status/KONZEPT_Tagebuch.md`, die Regeln für Änderungen stehen in
 `Doku/Workflows/WORKFLOW_Lernen.md` (Abschnitt 5). Kurz das, was man nicht übersehen darf:
@@ -585,8 +585,9 @@ Seit Dezember 2026 gibt es im Lernen-Bereich das Lern-Tagebuch „Moj dnevnik"
 - **Löschen:** einzeln auf der Tagebuch-Seite (mit „Rückgängig"), alles unter „Meine Einträge"
   oder auf der Datenschutzseite (Abschnitt 12, `LBTagebuch.alleLoeschen()`). Der
   Lernfortschritt-Knopf in Abschnitt 11 löscht das Tagebuch **nicht** und umgekehrt.
-- **Neue Leitfragen** nur in die JSON, jede durch den `bosnisch-pruefer`. B1 ist als nächste
-  Daten-Session geplant (Konzept 10).
+- **Neue Leitfragen** nur in die JSON, jede durch den `bosnisch-pruefer`. Seit 27.12.2026
+  gibt es A1, A2 und B1 (je 30 Fragen, B1 ohne Wortbank); B2 ist als nächste Daten-Session
+  geplant (Konzept 10).
 
 ## Bekannte Lösungen / Fallstricke (nicht wiederholen)
 

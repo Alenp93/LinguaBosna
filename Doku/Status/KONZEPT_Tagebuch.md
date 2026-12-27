@@ -1,8 +1,9 @@
 # KONZEPT: Lern-Tagebuch („Moj dnevnik")
 
-> Stand: 2026-12-16 · Status: **Version 1 gebaut** (Sessions 1–4: Leitfragen A1/A2,
+> Stand: 2026-12-27 · Status: **Version 1 gebaut** (Sessions 1–4: Leitfragen A1/A2,
 > „Heute", „Meine Einträge" mit Teilen, Sichern/Wiederherstellen, Datenschutz-Abschnitt 12,
-> Karte in der Lernen-Übersicht). Nächster Schritt laut Abschnitt 10: B1-Leitfragen.
+> Karte in der Lernen-Übersicht). **B1 ergänzt** am 27.12.2026 (30 Leitfragen + Checkliste,
+> nur Daten). Nächster Schritt laut Abschnitt 10: B2-Leitfragen.
 > Regeln für Änderungen: `Doku/Workflows/WORKFLOW_Lernen.md`, Abschnitt 5.
 > Grundlage: `Doku/Workflows/WORKFLOW_Lernen.md`, `Code/LB_fortschritt.js`,
 > `Code/4_Lernen/lernen-uebersicht.html`, `lernen-satzbau.html`,
@@ -175,7 +176,7 @@ Kontrolle möglich.
   ☐ Wo? → Lokativ (*u školi*, *u Njemačkoj*); aufpassen bei **u** oder **na** (*na fakultetu*)
   ☐ Weibliche Wörter auf -a werden als Objekt zu -u (*pijem kahvu*, *za sestru*)
   ☐ Nach *volim* / *moram* ein Infinitiv oder *da* + Präsens (*volim čitati* oder *volim da čitam*)
-- **B1 (später):** ☐ Passt *bio/bila*, *radio/radila* zu mir?
+- **B1 (Entwurf; geprüfte Endfassung in `tagebuch_data.json`):** ☐ Passt *bio/bila*, *radio/radila* zu mir?
   ☐ `sam`, `si`, `smo`, `ću` an zweiter Stelle, Futur getrennt geschrieben (*posjetit ću*)
   ☐ *Nedostaje mi* + Einzahl, *nedostaju mi* + Mehrzahl, und die Person im Dativ (*mi*)
   ☐ Nach *kod*, *iz*, *bez* kommt der Genitiv (*kod nane*, *iz Bosne*)
@@ -669,8 +670,8 @@ spätere Entscheidung (siehe 10).
 
 **Name:** Karte und `<h1>`: **Lern-Tagebuch**, Untertitel **„Moj dnevnik – jeden Tag
 ein paar Sätze auf Bosnisch"** (`lang="bs"` um „Moj dnevnik").
-Karte: Icon `fa-book-open` oder `fa-pen-nib`, Etikett „A1–A2 · Schreiben",
-`data-niveau="A1 A2"` (mit B1 erweitern). Sie steht **an zweiter Stelle**, direkt hinter „Vokabeln
+Karte: Icon `fa-book-open` oder `fa-pen-nib`, Etikett „A1–B1 · Schreiben",
+`data-niveau="A1 A2 B1"` (mit B2 erweitern). Sie steht **an zweiter Stelle**, direkt hinter „Vokabeln
 wiederholen": Beides sind tägliche Routinen. Plakette „Heute geschrieben ✓" nach dem
 Muster von `faelligBadge`.
 
@@ -731,12 +732,17 @@ technisch unter ihrer Adresse, ist aber nirgends verlinkt und trägt
 | **3 · Rückblick & Korrektur** | Ansicht „Meine Einträge": Zähler, Kalender, Liste, Bearbeiten, Löschen + Rückgängig; Zur Korrektur teilen, korrigierte Fassung | Tagebuch vollständig nutzbar |
 | **4 · Sichern & Freischalten** | Export/Import + Erinnerung, Hinweise, Datenschutzseite, Karte + Plakette, `noindex` raus, Sitemap, WORKFLOW + CLAUDE.md, komplette Browser-Prüfung | **live** |
 
-### Erste Ergänzung: B1 (eine kurze Session, nur Daten)
+### Erste Ergänzung: B1 (eine kurze Session, nur Daten) – erledigt am 27.12.2026
 
 30 B1-Fragen (Perfekt, Futur, Dativ; Beispiele B1-1 bis B1-3 aus 3.5 sind schon geprüft),
 B1-Checkliste, `bosnisch-pruefer`, Karte auf „A1–B1" erweitern. **Kein Code nötig**, wenn
 die Seite in Session 2 die Niveaus aus der JSON liest, statt A1/A2 fest einzubauen.
 Das ist eine Bauvorgabe für Session 2.
+
+**Ergebnis:** Kein Code nötig; auf der Tagebuch-Seite wurden nur zwei Niveau-Angaben im Text
+nachgezogen. Verteilung: Rückblick 6 · Pläne 4 · Herkunft 3 · Familie 3 · Befinden, Arbeit,
+Freizeit, Essen, Wohnen, Feste je 2 · Tagesablauf 1 · Wetter 1. Wörter, die im Bestand fehlen,
+stehen in `VOKABEL_BACKLOG.md`.
 
 ### Später (V2 und danach)
 

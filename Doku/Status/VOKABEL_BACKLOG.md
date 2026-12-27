@@ -408,6 +408,31 @@ Die Lücken unten stammen aus Fragen, Satzanfängen, Beispielen und dem Bitte-Sa
 > Ebenso `sok` (Saft), `kolač` (Kuchen, steht schon oben) und `šetati` (steht schon oben):
 > Sie kommen in den Beispielen nicht vor. Wer später Fragen ergänzt, findet sie hier.
 
+### Ergänzung B1 (2026-12-27)
+
+Aufgefallen beim Schreiben der 30 B1-Leitfragen, Niveau-Vorschläge vom `bosnisch-pruefer`.
+
+| Bosnisch | Deutsch | Wortart (Genus) | Niveau-Vorschlag | Gebraucht in / Notiz |
+|---|---|---|---|---|
+| praviti / napraviti | machen, herstellen | Verb | A1 | b1-essen-02 („Moja sestra će napraviti baklavu.“). Aspektpaar |
+| svidjeti se | gefallen | Verb (svršeni) | A1 | b1-freizeit-02. Partner zu `sviđati se` (A1, im Bestand) |
+| isti | gleich, derselbe | Adjektiv | A1 | b1-familie-02 („Imamo iste oči.“) |
+| provoditi / provesti | verbringen | Verb | A2 | b1-freizeit-01, b1-rueckblick-02. Aspektpaar |
+| slobodno vrijeme | Freizeit | Phrase | A2 | b1-freizeit-01. Bisher nur `slobodan` |
+| desiti se | passieren, geschehen | Verb (svršeni) | A2 | b1-rueckblick-05. Partner `dešavati se` prüfen |
+| sresti | treffen, begegnen | Verb (svršeni) | A2 | b1-rueckblick-05. Partner `sretati` prüfen |
+| rado | gern | Adverb | A2 | b1-rueckblick-04 |
+| stres | Stress | Substantiv (m) | A2 | b1-befinden-02 („pod stresom“) |
+| postati | werden | Verb (svršeni) | B1 | b1-arbeit-02. Partner `postajati` prüfen |
+| sjećati se | sich erinnern | Verb (nesvršeni) | B1 | b1-rueckblick-04 (+ Genitiv). Bisher nur `sjećanje`; Partner `sjetiti se` prüfen |
+| obradovati (se) | erfreuen, sich freuen | Verb (svršeni) | B1 | b1-befinden-01. Auch `radovati se` fehlt |
+
+> **Hier erneut gebraucht** (stehen schon weiter oben, Priorität steigt): `željeti`, `pomagati`,
+> `prošli`, `sljedeći`, `kod kuće`, `torta`, `šetati`, `Beč`, `lagan`, `prije`, `poslije`.
+>
+> **Bedeutung ergänzen:** `domaći` steht im Bestand nur als „häuslich / Haus-“, es fehlt
+> „hausgemacht“ (`domaća pita`, b1-herkunft-03).
+
 ---
 
 ## Offene Folgearbeit aus dem Tiere-Block (2026-09-02)

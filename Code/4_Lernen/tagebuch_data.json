@@ -1,7 +1,7 @@
 {
   "_hinweis": "Leitfragen für lernen-tagebuch.html (Lern-Tagebuch · Moj dnevnik). Reihenfolge der Fragen = Reihenfolge der Frage des Tages (Tagesnummer mod Anzahl, siehe Doku/Status/KONZEPT_Tagebuch.md, 3.2). Die Liste ist bewusst gemischt: Nie stehen zwei Fragen desselben Themas direkt hintereinander, auch nicht die letzte und die erste (nach Frage 30 kommt wieder Frage 1). {m|ž} = männliche/weibliche Form, die Seite setzt je nach Einstellung „Meine Form“ eine davon oder beide ein. In der Checkliste steht Bosnisch zwischen *Sternchen*, damit die Seite es mit lang=\"bs\" auszeichnen kann. Prüfung: python Werkzeuge/test_tagebuch_daten.py",
   "_felder": "id, thema, frage, frage_de, satzanfang, beispiel, beispiel_de, wortbank[] ({bs, de}, bs exakt wie in vokabeln_flat.json), grammatik_url (optional)",
-  "_regeln": "IDs nie ändern und nie neu vergeben: Sie stehen in gespeicherten Tagebuch-Einträgen. Fällt eine Frage weg, kommt ihre ID nach _entfernte_ids. A1 und A2 ohne Perfekt und Futur, Zuschnitt wie die Grammatikseiten des Niveaus (A1: Präsens, biti, keine sichtbaren Akkusativ-/Lokativ-Endungen in Satzanfang und Beispiel; A2: dazu Akkusativ, Lokativ, Adjektive, Modalverben, Personalpronomen).",
+  "_regeln": "IDs nie ändern und nie neu vergeben: Sie stehen in gespeicherten Tagebuch-Einträgen. Fällt eine Frage weg, kommt ihre ID nach _entfernte_ids. A1 und A2 ohne Perfekt und Futur, Zuschnitt wie die Grammatikseiten des Niveaus (A1: Präsens, biti, keine sichtbaren Akkusativ-/Lokativ-Endungen in Satzanfang und Beispiel; A2: dazu Akkusativ, Lokativ, Adjektive, Modalverben, Personalpronomen). Ab B1 dazu Perfekt, Futur und alle Fälle; B1 hat keine Wortbank (leere Liste, die Seite blendet den Knopf „Wörter“ dann aus).",
   "_entfernte_ids": [],
   "teilen": {
     "_hinweis": "Zwei Fassungen der Bitte: ti für Familie und Freunde, Vi für Lehrkräfte. Der Lernende wählt beim Teilen (Session 3).",
@@ -1230,6 +1230,347 @@
             {"bs": "rano", "de": "früh"}
           ],
           "grammatik_url": "/Code/3_Grammatik/Grammatik_A2/grammatik-satzbau.html"
+        }
+      ]
+    },
+    "B1": {
+      "ziel_saetze": "4–6",
+      "checkliste": [
+        "Passt die Vergangenheitsform zu dir? (*{bio|bila} sam*, *{radio|radila} sam*)",
+        "Stehen *sam*, *si*, *smo*, *ću* an zweiter Stelle, also nach dem ersten Satzteil? (*Jučer sam …*, *Prošle sedmice sam …*) Futur: *Sutra ću posjetiti …*, aber mit dem Verb vorn *Posjetit ću …* (ohne -i, getrennt geschrieben).",
+        "„Ich vermisse“: *nedostaje mi* + Einzahl, *nedostaju mi* + Mehrzahl. Wer vermisst, steht im Dativ (*mi*, *ti*); wen oder was man vermisst, im Nominativ (*Nedostaje mi nana*).",
+        "Nach *kod*, *iz* und *bez* kommt der Genitiv (*kod nane*, *iz Bosne*, *bez šećera*)."
+      ],
+      "fragen": [
+        {
+          "id": "b1-rueckblick-01",
+          "thema": "rueckblick",
+          "frage": "Šta si jučer {radio|radila}?",
+          "frage_de": "Was hast du gestern gemacht?",
+          "satzanfang": "Jučer sam …",
+          "beispiel": "Jučer sam {bio|bila} kod nane. Pili smo kahvu.",
+          "beispiel_de": "Gestern war ich bei Oma. Wir haben Kaffee getrunken.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B1/grammatik-perfekt.html"
+        },
+        {
+          "id": "b1-plaene-01",
+          "thema": "plaene",
+          "frage": "Šta ćeš raditi za vikend?",
+          "frage_de": "Was wirst du am Wochenende machen?",
+          "satzanfang": "Za vikend ću …",
+          "beispiel": "Za vikend ću posjetiti roditelje.",
+          "beispiel_de": "Am Wochenende werde ich meine Eltern besuchen.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B1/grammatik-futur.html"
+        },
+        {
+          "id": "b1-herkunft-01",
+          "thema": "herkunft",
+          "frage": "Šta ti nedostaje iz Bosne?",
+          "frage_de": "Was vermisst du aus Bosnien?",
+          "satzanfang": "Nedostaje mi … / Nedostaju mi …",
+          "beispiel": "Nedostaje mi porodica.",
+          "beispiel_de": "Ich vermisse meine Familie.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B1/grammatik-dativ.html"
+        },
+        {
+          "id": "b1-arbeit-01",
+          "thema": "arbeit",
+          "frage": "Kako ti je danas bilo na poslu ili u školi?",
+          "frage_de": "Wie war es heute bei der Arbeit oder in der Schule?",
+          "satzanfang": "Danas je na poslu bilo … / Danas je u školi bilo …",
+          "beispiel": "Danas je na poslu bilo zanimljivo. {Upoznao|Upoznala} sam novu koleginicu.",
+          "beispiel_de": "Heute war es bei der Arbeit interessant. Ich habe eine neue Kollegin kennengelernt.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B1/grammatik-perfekt.html"
+        },
+        {
+          "id": "b1-familie-01",
+          "thema": "familie",
+          "frage": "Kome si {pomogao|pomogla} ove sedmice?",
+          "frage_de": "Wem hast du diese Woche geholfen?",
+          "satzanfang": "{Pomogao|Pomogla} sam …",
+          "beispiel": "{Pomogao|Pomogla} sam majci. Zajedno smo pospremili kuhinju.",
+          "beispiel_de": "Ich habe meiner Mutter geholfen. Wir haben zusammen die Küche aufgeräumt.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B1/grammatik-dativ.html"
+        },
+        {
+          "id": "b1-essen-01",
+          "thema": "essen",
+          "frage": "Šta si jučer {jeo|jela}?",
+          "frage_de": "Was hast du gestern gegessen?",
+          "satzanfang": "Jučer sam {jeo|jela} …",
+          "beispiel": "Jučer sam {jeo|jela} sarmu. Bila je jako ukusna, pa sam {uzeo|uzela} još jednu.",
+          "beispiel_de": "Gestern habe ich Sarma gegessen. Sie war sehr lecker, also habe ich noch eine genommen.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B1/grammatik-perfekt.html"
+        },
+        {
+          "id": "b1-befinden-01",
+          "thema": "befinden",
+          "frage": "Šta te je ove sedmice obradovalo?",
+          "frage_de": "Was hat dich diese Woche gefreut?",
+          "satzanfang": "{Obradovao|Obradovala} sam se …",
+          "beispiel": "{Obradovao|Obradovala} sam se poruci od prijateljice. Ona uskoro dolazi u Njemačku!",
+          "beispiel_de": "Ich habe mich über eine Nachricht von einer Freundin gefreut. Sie kommt bald nach Deutschland!",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B1/grammatik-dativ.html"
+        },
+        {
+          "id": "b1-freizeit-01",
+          "thema": "freizeit",
+          "frage": "S kim voliš provoditi slobodno vrijeme?",
+          "frage_de": "Mit wem verbringst du gern deine Freizeit?",
+          "satzanfang": "Slobodno vrijeme volim provoditi s … / Slobodno vrijeme volim provoditi sa …",
+          "beispiel": "Slobodno vrijeme volim provoditi s prijateljima. Često zajedno kuhamo i gledamo filmove.",
+          "beispiel_de": "Meine Freizeit verbringe ich gern mit Freunden. Oft kochen wir zusammen und schauen Filme.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B1/grammatik-instrumental.html"
+        },
+        {
+          "id": "b1-rueckblick-02",
+          "thema": "rueckblick",
+          "frage": "Kako si {proveo|provela} prošli vikend?",
+          "frage_de": "Wie hast du das letzte Wochenende verbracht?",
+          "satzanfang": "Prošli vikend sam {proveo|provela} …",
+          "beispiel": "Prošli vikend sam {proveo|provela} kod kuće. U subotu sam dugo {spavao|spavala}, a u nedjelju smo igrali odbojku u parku.",
+          "beispiel_de": "Das letzte Wochenende habe ich zu Hause verbracht. Am Samstag habe ich lange geschlafen, und am Sonntag haben wir im Park Volleyball gespielt.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B1/grammatik-perfekt.html"
+        },
+        {
+          "id": "b1-wohnen-01",
+          "thema": "wohnen",
+          "frage": "Gdje si {živio|živjela} kao dijete?",
+          "frage_de": "Wo hast du als Kind gewohnt?",
+          "satzanfang": "Kao dijete sam {živio|živjela} …",
+          "beispiel": "Kao dijete sam {živio|živjela} u malom gradu. Naš stan je bio blizu škole.",
+          "beispiel_de": "Als Kind habe ich in einer kleinen Stadt gewohnt. Unsere Wohnung war in der Nähe der Schule.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B1/grammatik-perfekt.html"
+        },
+        {
+          "id": "b1-plaene-02",
+          "thema": "plaene",
+          "frage": "Šta ćeš raditi sljedećeg ljeta?",
+          "frage_de": "Was wirst du nächsten Sommer machen?",
+          "satzanfang": "Sljedećeg ljeta ću …",
+          "beispiel": "Sljedećeg ljeta ću putovati u Bosnu. Posjetit ću rodbinu i plivati u rijeci.",
+          "beispiel_de": "Nächsten Sommer werde ich nach Bosnien reisen. Ich werde die Verwandtschaft besuchen und im Fluss schwimmen.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B1/grammatik-futur.html"
+        },
+        {
+          "id": "b1-feste-01",
+          "thema": "feste",
+          "frage": "Kako ste proslavili posljednji praznik?",
+          "frage_de": "Wie habt ihr den letzten Feiertag gefeiert?",
+          "satzanfang": "Slavili smo …",
+          "beispiel": "Slavili smo Bajram kod nane. Jeli smo baklavu i dugo razgovarali.",
+          "beispiel_de": "Wir haben Bajram bei Oma gefeiert. Wir haben Baklava gegessen und uns lange unterhalten.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B1/grammatik-perfekt.html"
+        },
+        {
+          "id": "b1-familie-02",
+          "thema": "familie",
+          "frage": "Kome si {sličan|slična} u porodici?",
+          "frage_de": "Wem in der Familie bist du ähnlich?",
+          "satzanfang": "{Sličan|Slična} sam …",
+          "beispiel": "{Sličan|Slična} sam bratu. Imamo iste oči i volimo istu muziku.",
+          "beispiel_de": "Ich bin meinem Bruder ähnlich. Wir haben die gleichen Augen und mögen die gleiche Musik.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B1/grammatik-dativ.html"
+        },
+        {
+          "id": "b1-rueckblick-03",
+          "thema": "rueckblick",
+          "frage": "Šta si {naučio|naučila} prošle sedmice?",
+          "frage_de": "Was hast du letzte Woche gelernt?",
+          "satzanfang": "Prošle sedmice sam {naučio|naučila} …",
+          "beispiel": "Prošle sedmice sam {naučio|naučila} nove bosanske riječi. {Naučio|Naučila} sam i jedan recept od nane.",
+          "beispiel_de": "Letzte Woche habe ich neue bosnische Wörter gelernt. Ich habe auch ein Rezept von Oma gelernt.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B1/grammatik-perfekt.html"
+        },
+        {
+          "id": "b1-tagesablauf-01",
+          "thema": "tagesablauf",
+          "frage": "Kako je danas počeo tvoj dan?",
+          "frage_de": "Wie hat dein Tag heute angefangen?",
+          "satzanfang": "Danas sam se {probudio|probudila} …",
+          "beispiel": "Danas sam se {probudio|probudila} u sedam sati. Brzo sam se {obukao|obukla} i {popio|popila} kahvu.",
+          "beispiel_de": "Heute bin ich um sieben Uhr aufgewacht. Ich habe mich schnell angezogen und einen Kaffee getrunken.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B1/grammatik-reflexive-verben.html"
+        },
+        {
+          "id": "b1-herkunft-02",
+          "thema": "herkunft",
+          "frage": "Odakle je tvoja porodica?",
+          "frage_de": "Woher kommt deine Familie?",
+          "satzanfang": "Moja porodica je iz …",
+          "beispiel": "Moja porodica je iz Mostara. Djed je došao u Njemačku prije mnogo godina.",
+          "beispiel_de": "Meine Familie ist aus Mostar. Opa ist vor vielen Jahren nach Deutschland gekommen.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B1/grammatik-genitiv.html"
+        },
+        {
+          "id": "b1-essen-02",
+          "thema": "essen",
+          "frage": "Šta ćeš kuhati za goste?",
+          "frage_de": "Was wirst du für deine Gäste kochen?",
+          "satzanfang": "Za goste ću …",
+          "beispiel": "Za goste ću ispeći pitu. Moja sestra će napraviti baklavu.",
+          "beispiel_de": "Für die Gäste werde ich eine Pita backen. Meine Schwester wird Baklava machen.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B1/grammatik-futur.html"
+        },
+        {
+          "id": "b1-befinden-02",
+          "thema": "befinden",
+          "frage": "Šta ti pomaže kada si pod stresom?",
+          "frage_de": "Was hilft dir, wenn du Stress hast?",
+          "satzanfang": "Pomaže mi … / Pomažu mi …",
+          "beispiel": "Pomaže mi muzika. Poslije posla slušam laganu muziku i onda sam {mirniji|mirnija}.",
+          "beispiel_de": "Mir hilft Musik. Nach der Arbeit höre ich sanfte Musik, und dann bin ich ruhiger.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B1/grammatik-dativ.html"
+        },
+        {
+          "id": "b1-arbeit-02",
+          "thema": "arbeit",
+          "frage": "Šta si kao dijete {želio|željela} postati?",
+          "frage_de": "Was wolltest du als Kind werden?",
+          "satzanfang": "Kao dijete sam {želio|željela} postati …",
+          "beispiel": "Kao dijete sam {želio|željela} postati {učitelj|učiteljica}. Danas stvarno radim u školi!",
+          "beispiel_de": "Als Kind wollte ich {Lehrer|Lehrerin} werden. Heute arbeite ich wirklich in einer Schule!",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B1/grammatik-perfekt.html"
+        },
+        {
+          "id": "b1-rueckblick-04",
+          "thema": "rueckblick",
+          "frage": "Kojeg putovanja se rado sjećaš?",
+          "frage_de": "An welche Reise erinnerst du dich gern?",
+          "satzanfang": "Rado se sjećam …",
+          "beispiel": "Rado se sjećam putovanja u Sarajevo. Šetali smo po Baščaršiji i jeli ćevape.",
+          "beispiel_de": "Ich erinnere mich gern an die Reise nach Sarajevo. Wir sind durch die Baščaršija spaziert und haben Ćevapi gegessen.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B1/grammatik-genitiv.html"
+        },
+        {
+          "id": "b1-wetter-01",
+          "thema": "wetter",
+          "frage": "Šta je ljepše: ljeto ili zima?",
+          "frage_de": "Was ist schöner: der Sommer oder der Winter?",
+          "satzanfang": "Ljeto je ljepše od … / Zima je ljepša od …",
+          "beispiel": "Ljeto je ljepše od zime. Dani su duži, a ja sam {veseliji|veselija}.",
+          "beispiel_de": "Der Sommer ist schöner als der Winter. Die Tage sind länger, und ich bin fröhlicher.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B1/grammatik-komparation.html"
+        },
+        {
+          "id": "b1-plaene-03",
+          "thema": "plaene",
+          "frage": "Koga ćeš uskoro posjetiti?",
+          "frage_de": "Wen wirst du bald besuchen?",
+          "satzanfang": "Uskoro ću posjetiti …",
+          "beispiel": "Uskoro ću posjetiti tetku u Beču. Dugo je nisam {vidio|vidjela}.",
+          "beispiel_de": "Bald werde ich meine Tante in Wien besuchen. Ich habe sie lange nicht gesehen.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B1/grammatik-futur.html"
+        },
+        {
+          "id": "b1-freizeit-02",
+          "thema": "freizeit",
+          "frage": "Koja knjiga ili koji film ti se svidio?",
+          "frage_de": "Welches Buch oder welcher Film hat dir gefallen?",
+          "satzanfang": "Svidjela mi se knjiga … / Svidio mi se film …",
+          "beispiel": "Svidjela mi se knjiga o Sarajevu. {Pročitao|Pročitala} sam je za jedan dan.",
+          "beispiel_de": "Mir hat ein Buch über Sarajevo gefallen. Ich habe es an einem Tag gelesen.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B1/grammatik-dativ.html"
+        },
+        {
+          "id": "b1-familie-03",
+          "thema": "familie",
+          "frage": "Šta su ti pričali nana i djed?",
+          "frage_de": "Was haben dir Oma und Opa erzählt?",
+          "satzanfang": "Nana mi je pričala … / Djed mi je pričao …",
+          "beispiel": "Nana mi je pričala o svom selu. Do škole je hodala jedan sat.",
+          "beispiel_de": "Oma hat mir von ihrem Dorf erzählt. Zur Schule ist sie eine Stunde gelaufen.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B1/grammatik-perfekt.html"
+        },
+        {
+          "id": "b1-rueckblick-05",
+          "thema": "rueckblick",
+          "frage": "Šta ti se danas lijepo desilo?",
+          "frage_de": "Was ist dir heute Schönes passiert?",
+          "satzanfang": "Danas mi se desilo nešto lijepo: …",
+          "beispiel": "Danas mi se desilo nešto lijepo: {sreo|srela} sam starog prijatelja. Pili smo kahvu i mnogo se smijali.",
+          "beispiel_de": "Heute ist mir etwas Schönes passiert: Ich habe einen alten Freund getroffen. Wir haben Kaffee getrunken und viel gelacht.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B1/grammatik-perfekt.html"
+        },
+        {
+          "id": "b1-wohnen-02",
+          "thema": "wohnen",
+          "frage": "Gdje je bolje živjeti: u gradu ili na selu?",
+          "frage_de": "Wo lebt man besser: in der Stadt oder auf dem Dorf?",
+          "satzanfang": "Bolje je živjeti …",
+          "beispiel": "Bolje je živjeti na selu. Tamo je mirnije nego u gradu, a kuće su jeftinije.",
+          "beispiel_de": "Auf dem Dorf lebt man besser. Dort ist es ruhiger als in der Stadt, und die Häuser sind billiger.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B1/grammatik-komparation.html"
+        },
+        {
+          "id": "b1-herkunft-03",
+          "thema": "herkunft",
+          "frage": "Kada si posljednji put {bio|bila} u Bosni?",
+          "frage_de": "Wann warst du das letzte Mal in Bosnien?",
+          "satzanfang": "Posljednji put sam {bio|bila} u Bosni … / Još nisam {bio|bila} u Bosni, ali …",
+          "beispiel": "Posljednji put sam {bio|bila} u Bosni prošlog ljeta. Posjetili smo rodbinu i jeli domaću pitu.",
+          "beispiel_de": "Das letzte Mal war ich letzten Sommer in Bosnien. Wir haben die Verwandtschaft besucht und hausgemachte Pita gegessen.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B1/grammatik-perfekt.html"
+        },
+        {
+          "id": "b1-feste-02",
+          "thema": "feste",
+          "frage": "Šta ćeš pokloniti prijatelju ili prijateljici za rođendan?",
+          "frage_de": "Was wirst du einem Freund oder einer Freundin zum Geburtstag schenken?",
+          "satzanfang": "Prijatelju ću pokloniti … / Prijateljici ću pokloniti …",
+          "beispiel": "Prijateljici ću pokloniti knjigu. Ispeći ću joj i tortu.",
+          "beispiel_de": "Einer Freundin werde ich ein Buch schenken. Ich werde ihr auch eine Torte backen.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B1/grammatik-dativ.html"
+        },
+        {
+          "id": "b1-rueckblick-06",
+          "thema": "rueckblick",
+          "frage": "Šta si {volio|voljela} raditi kao dijete?",
+          "frage_de": "Was hast du als Kind gern gemacht?",
+          "satzanfang": "Kao dijete sam {volio|voljela} …",
+          "beispiel": "Kao dijete sam {volio|voljela} igrati fudbal. Igrali smo se na ulici do večere.",
+          "beispiel_de": "Als Kind habe ich gern Fußball gespielt. Wir haben bis zum Abendessen auf der Straße gespielt.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B1/grammatik-perfekt.html"
+        },
+        {
+          "id": "b1-plaene-04",
+          "thema": "plaene",
+          "frage": "Gdje ćeš živjeti za pet godina?",
+          "frage_de": "Wo wirst du in fünf Jahren leben?",
+          "satzanfang": "Za pet godina ću živjeti …",
+          "beispiel": "Za pet godina ću živjeti u Sarajevu. Kupit ću mali stan blizu rijeke.",
+          "beispiel_de": "In fünf Jahren werde ich in Sarajevo leben. Ich werde eine kleine Wohnung in der Nähe des Flusses kaufen.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B1/grammatik-futur.html"
         }
       ]
     }

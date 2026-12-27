@@ -77,6 +77,14 @@
    SCHEMA_VERSION + 1 ergänzen — die alte Tabelle nie ändern, sonst
    greift sie bei Ständen, die sie schon durchlaufen haben, nicht mehr.
 
+   Karten-Zusammenlegung (Schema-Version 5, Dezember 2026)
+   In "Konnektoren & Redemittel" (Kapitel 61) wurden gleichbedeutende
+   Wörter zu EINER Vokabel zusammengefasst ("iako / mada / premda").
+   Damit entstehen neue Karteikasten-Schlüssel. migrieren() führt die
+   alten Karten einmalig nach KARTEN_ZUSAMMENLEGUNG_V5 zusammen. Die
+   neue Karte übernimmt den schwächsten Stand: niedrigste Box, früheste
+   Fälligkeit — lieber einmal zu oft abfragen als zu selten.
+
    Warum "max" beim Quiz und nicht fest 10?
    Die meisten Grammatikseiten haben 10 Fragen, grammatik-alphabet.html
    aber nur 5. Gespeichert wird das jeweils BESTE Ergebnis.
@@ -136,7 +144,7 @@
 
   // ── Konstanten ────────────────────────────────────────────
   var SPEICHER_KEY   = 'linguabosna.fortschritt';
-  var SCHEMA_VERSION = 4;
+  var SCHEMA_VERSION = 5;
 
   // Alte Kapitelnummer → neue Kapitelnummer (Umnummerierung November 2026,
   // nach Niveau sortiert: A1 1–22, A2 23–48, B1 49–84, B2 85–106,
@@ -167,6 +175,19 @@
   // Wird ausschließlich von migrieren() für Stände der Version < 4 benutzt.
   var KARTEN_UMZUG_V4 = {
     '57|vjerovati': '59|vjerovati'
+  };
+
+  // Mehrere Karten, die zu einer Vokabel zusammengefasst wurden
+  // (Dezember 2026): neuer Karteikasten-Schlüssel → alte Schlüssel.
+  // Wird ausschließlich von migrieren() für Stände der Version < 5 benutzt.
+  var KARTEN_ZUSAMMENLEGUNG_V5 = {
+    '61|jer / zato što':           ['61|jer', '61|zato što'],
+    '61|pošto / budući da':        ['61|pošto', '61|budući da'],
+    '61|zato / zbog toga / stoga': ['61|zato', '61|zbog toga', '61|stoga'],
+    '61|iako / mada / premda':     ['61|iako', '61|mada', '61|premda'],
+    '61|osim toga / pored toga':   ['61|osim toga', '61|pored toga'],
+    '61|zatim / nakon toga':       ['61|zatim', '61|nakon toga'],
+    '61|zapravo / u stvari':       ['61|zapravo', '61|ustvari']
   };
 
   // Ab diesem Anteil richtiger Antworten gilt ein Grammatik-Quiz
@@ -296,6 +317,34 @@
     });
   }
 
+  // Version 4 → 5: mehrere Karten zu einer zusammenführen (Tabelle
+  // KARTEN_ZUSAMMENLEGUNG_V5). Gibt es zu keiner der alten Karten einen
+  // Eintrag, wird nichts angelegt. Sonst gilt je Feld der vorsichtigste
+  // Wert: niedrigste Box, früheste Fälligkeit, jüngstes "zuletzt geübt".
+  // Läuft gefahrlos mehrfach, weil die alten Schlüssel danach fehlen.
+  function kartenZusammenlegen(daten) {
+    Object.keys(KARTEN_ZUSAMMENLEGUNG_V5).forEach(function (neu) {
+      var alte    = KARTEN_ZUSAMMENLEGUNG_V5[neu];
+      var gemerkt = null;
+
+      alte.concat(neu).forEach(function (k) {
+        var e = daten.wiederholung[k];
+        if (!e || typeof e !== 'object') return;
+        if (!gemerkt) {
+          gemerkt = { box: e.box || 1, zuletzt: e.zuletzt || '', faellig: e.faellig || '' };
+          return;
+        }
+        gemerkt.box = Math.min(gemerkt.box, e.box || 1);
+        if ((e.zuletzt || '') > gemerkt.zuletzt) gemerkt.zuletzt = e.zuletzt;
+        // Fehlt ein Datum, gilt die Karte als sofort fällig ('' bleibt stehen).
+        if ((e.faellig || '') < gemerkt.faellig) gemerkt.faellig = e.faellig || '';
+      });
+
+      alte.forEach(function (k) { delete daten.wiederholung[k]; });
+      if (gemerkt) daten.wiederholung[neu] = gemerkt;
+    });
+  }
+
   // Alten Stand auf das aktuelle Schema bringen.
   // Version 1 → 2: Es kam nur das Unterobjekt "wiederholung" dazu —
   //   nichts muss umgerechnet werden, es genügt, die Unterobjekte
@@ -304,6 +353,7 @@
   // Version 3 → 4: Karten-Umzug, siehe kartenUmziehen(). Die Reihenfolge
   //   zählt: Stände < 3 bekommen ZUERST die neuen Kapitelnummern, DANN greift
   //   die Umzugstabelle (sie ist in der neuen Nummerierung geschrieben).
+  // Version 4 → 5: Karten-Zusammenlegung, siehe kartenZusammenlegen().
   function migrieren(daten) {
     var vorher = Number(daten.version) || 1;   // fehlend/kaputt = ganz alt
 
@@ -317,6 +367,9 @@
 
     // Einzelne verschobene Karten (Version < 4) mitnehmen.
     if (vorher < 4) kartenUmziehen(daten);
+
+    // Zusammengefasste Vokabeln (Version < 5): Karten zusammenführen.
+    if (vorher < 5) kartenZusammenlegen(daten);
 
     daten.version = SCHEMA_VERSION;
     return daten;

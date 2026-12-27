@@ -460,7 +460,7 @@ steckt in `/Code/LB_fortschritt.js`; das Modul wird von `LB_main.js` per
 auf jeder Seite. Es hängt sich öffentlich an `window.LBFortschritt`.
 
 - **Speicher-Key:** `linguabosna.fortschritt`, ein einziges JSON-Objekt mit
-  `version` (aktuell `4`), `vokabeln` (Kapitelnummer → `{name, zuletzt,
+  `version` (aktuell `5`), `vokabeln` (Kapitelnummer → `{name, zuletzt,
   durchgaenge}`), `grammatik` (Dateiname → `{gelesen, zuletzt, quiz:
   {punkte, max, am}}`) und `wiederholung` (siehe unten). Beim Vokabeleintrag steht der Kapitelname als
   Gegenprobe mit dabei: stimmt er nicht mehr mit der Karte überein (z. B. nach
@@ -485,6 +485,12 @@ auf jeder Seite. Es hängt sich öffentlich an `window.LBFortschritt`.
   gelten in der Nummerierung *nach* dem Version-3-Umzug. Reine Textänderungen im Deutsch-Feld
   oder neue Einträge ohne Kapitelwechsel brauchen das nicht – der Schlüssel besteht nur aus
   Kapitel und bosnischer Form.
+  **Schema-Version 5 (Dezember 2026) = Karten-Zusammenlegung:** In „Konnektoren & Redemittel“
+  stehen gleichbedeutende Wörter seither in **einem** Eintrag (`"iako / mada / premda"`), weil
+  einzelne Karten mit demselben deutschen Wort in der Richtung DE → BS nicht unterscheidbar
+  waren. `migrieren()` führt die alten Karten über `KARTEN_ZUSAMMENLEGUNG_V5` zusammen
+  (niedrigste Box, früheste Fälligkeit). Wird eine solche Sammelform später geändert, ändert
+  sich der Schlüssel – dann ebenfalls eine Tabelle samt Version + 1 ergänzen.
 - **Was zählt als „geübt"/„gelesen":** Im Vokabeltrainer nur eine
   *vollständig* durchgearbeitete Lerneinheit (Teil 1 oder Teil 2 eines
   Kapitels) – die Wiederholung „nur falscher Karten" zählt nicht mit. Auf

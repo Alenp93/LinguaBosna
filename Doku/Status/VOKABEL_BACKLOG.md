@@ -274,7 +274,7 @@ Aufgefallen bei: Lernen-Übung „Aspektwahl", Set 1, 2026-08-26
 > ⚠️ **`stvar` fehlt, obwohl `grammatik-lokativ.html` es als Musterwort benutzt** –
 > es ist dort das einzige Beispiel für „Feminin auf Konsonant" im Plural
 > (`stvar → u stvarima`, Gruppe 4). Im Bestand steht nur die Ableitung `stvarno`,
-> `stvarnost` und `ustvari`, also dreimal das Wortfeld ohne das Grundwort – dasselbe
+> `stvarnost` und `u stvari`, also dreimal das Wortfeld ohne das Grundwort – dasselbe
 > Muster wie bei `priča`/`pričati` und `pomoć` oben, und zugleich ein Verstoß gegen
 > „Grundwort nie über dem Kompositum". Als sehr häufiges Alltagswort („Kako stvari
 > stoje?", „To je druga stvar.") wäre A1 angemessen; ein Heimatkapitel fehlt aber,

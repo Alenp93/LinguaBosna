@@ -16045,7 +16045,7 @@
     "Kapitel": 61,
     "Kapitelname": "Konnektoren & Redemittel",
     "Niveau": "B1",
-    "Bosnisch": "jer",
+    "Bosnisch": "jer / zato što",
     "Deutsch": "weil",
     "Wortart": "Konjunktion"
   },
@@ -16054,26 +16054,8 @@
     "Kapitel": 61,
     "Kapitelname": "Konnektoren & Redemittel",
     "Niveau": "B1",
-    "Bosnisch": "zato što",
-    "Deutsch": "weil",
-    "Wortart": "Konjunktion"
-  },
-  {
-    "kategorie": "Kapitel 61",
-    "Kapitel": 61,
-    "Kapitelname": "Konnektoren & Redemittel",
-    "Niveau": "B1",
-    "Bosnisch": "pošto",
-    "Deutsch": "da / weil",
-    "Wortart": "Konjunktion"
-  },
-  {
-    "kategorie": "Kapitel 61",
-    "Kapitel": 61,
-    "Kapitelname": "Konnektoren & Redemittel",
-    "Niveau": "B1",
-    "Bosnisch": "budući da",
-    "Deutsch": "da",
+    "Bosnisch": "pošto / budući da",
+    "Deutsch": "da (begründend)",
     "Wortart": "Konjunktion"
   },
   {
@@ -16090,9 +16072,9 @@
     "Kapitel": 61,
     "Kapitelname": "Konnektoren & Redemittel",
     "Niveau": "B1",
-    "Bosnisch": "zbog toga",
-    "Deutsch": "deshalb",
-    "Wortart": "Phrase"
+    "Bosnisch": "zato / zbog toga / stoga",
+    "Deutsch": "deshalb / daher",
+    "Wortart": "Adverb"
   },
   {
     "kategorie": "Kapitel 61",
@@ -16108,43 +16090,7 @@
     "Kapitel": 61,
     "Kapitelname": "Konnektoren & Redemittel",
     "Niveau": "B1",
-    "Bosnisch": "stoga",
-    "Deutsch": "daher",
-    "Wortart": "Adverb"
-  },
-  {
-    "kategorie": "Kapitel 61",
-    "Kapitel": 61,
-    "Kapitelname": "Konnektoren & Redemittel",
-    "Niveau": "B1",
-    "Bosnisch": "zato",
-    "Deutsch": "deshalb",
-    "Wortart": "Adverb"
-  },
-  {
-    "kategorie": "Kapitel 61",
-    "Kapitel": 61,
-    "Kapitelname": "Konnektoren & Redemittel",
-    "Niveau": "B1",
-    "Bosnisch": "iako",
-    "Deutsch": "obwohl",
-    "Wortart": "Konjunktion"
-  },
-  {
-    "kategorie": "Kapitel 61",
-    "Kapitel": 61,
-    "Kapitelname": "Konnektoren & Redemittel",
-    "Niveau": "B1",
-    "Bosnisch": "mada",
-    "Deutsch": "obwohl",
-    "Wortart": "Konjunktion"
-  },
-  {
-    "kategorie": "Kapitel 61",
-    "Kapitel": 61,
-    "Kapitelname": "Konnektoren & Redemittel",
-    "Niveau": "B1",
-    "Bosnisch": "premda",
+    "Bosnisch": "iako / mada / premda",
     "Deutsch": "obwohl",
     "Wortart": "Konjunktion"
   },
@@ -16180,16 +16126,7 @@
     "Kapitel": 61,
     "Kapitelname": "Konnektoren & Redemittel",
     "Niveau": "B1",
-    "Bosnisch": "osim toga",
-    "Deutsch": "außerdem",
-    "Wortart": "Phrase"
-  },
-  {
-    "kategorie": "Kapitel 61",
-    "Kapitel": 61,
-    "Kapitelname": "Konnektoren & Redemittel",
-    "Niveau": "B1",
-    "Bosnisch": "pored toga",
+    "Bosnisch": "osim toga / pored toga",
     "Deutsch": "außerdem",
     "Wortart": "Phrase"
   },
@@ -16216,18 +16153,9 @@
     "Kapitel": 61,
     "Kapitelname": "Konnektoren & Redemittel",
     "Niveau": "B1",
-    "Bosnisch": "zatim",
+    "Bosnisch": "zatim / nakon toga",
     "Deutsch": "danach",
     "Wortart": "Adverb"
-  },
-  {
-    "kategorie": "Kapitel 61",
-    "Kapitel": 61,
-    "Kapitelname": "Konnektoren & Redemittel",
-    "Niveau": "B1",
-    "Bosnisch": "nakon toga",
-    "Deutsch": "danach",
-    "Wortart": "Phrase"
   },
   {
     "kategorie": "Kapitel 61",
@@ -16306,17 +16234,8 @@
     "Kapitel": 61,
     "Kapitelname": "Konnektoren & Redemittel",
     "Niveau": "B1",
-    "Bosnisch": "zapravo",
+    "Bosnisch": "zapravo / u stvari",
     "Deutsch": "eigentlich",
-    "Wortart": "Adverb"
-  },
-  {
-    "kategorie": "Kapitel 61",
-    "Kapitel": 61,
-    "Kapitelname": "Konnektoren & Redemittel",
-    "Niveau": "B1",
-    "Bosnisch": "ustvari",
-    "Deutsch": "in Wirklichkeit",
     "Wortart": "Adverb"
   },
   {

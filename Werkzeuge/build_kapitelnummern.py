@@ -26,7 +26,8 @@ SO ARBEITEST DU MIT NEUEN KAPITELN
    nach (Niveau, bisherige Nummer): Die Reihenfolge INNERHALB eines Niveaus
    bleibt, die neuen Kapitel landen am Ende ihres Niveaus, alle Nummern
    dahinter rücken nach.
-3. Danach die drei üblichen Skripte (Reihenfolge beachten):
+3. Danach die vier üblichen Skripte (Reihenfolge beachten):
+       python Werkzeuge/build_vokabel_ids.py
        python Werkzeuge/build_kapitel_index.py
        python Werkzeuge/build_woerterbuch.py
        python Werkzeuge/build_sitemap.py
@@ -46,7 +47,9 @@ SCHEMA_VERSION + 1 — sonst wird der Fortschritt still zurückgesetzt
 WAS DAS SKRIPT AN DER DATEI ÄNDERT
 ----------------------------------
 Nur die Felder "Kapitel" und "kategorie" und die Reihenfolge der Einträge
-(die Datei bleibt nach Kapitelnummer sortiert). `nur_woerterbuch`-Einträge
+(die Datei bleibt nach Kapitelnummer sortiert). Die festen IDs ("id",
+"KapitelID", siehe build_vokabel_ids.py) bleiben unverändert — genau dafür
+sind sie da. `nur_woerterbuch`-Einträge
 bleiben unberührt am Dateiende. Vor dem Schreiben prüft das Skript, dass es
 die vorhandene Datei byte-genau reproduzieren kann — sonst bricht es ab,
 statt die Formatierung der Datei zu verändern.
@@ -142,6 +145,7 @@ def main():
     for alt in sorted(verschoben):
         print(f"    {alt:>3} → {verschoben[alt]:>3}")
     print("\n  Nicht vergessen (in dieser Reihenfolge):")
+    print("    python Werkzeuge/build_vokabel_ids.py")
     print("    python Werkzeuge/build_kapitel_index.py")
     print("    python Werkzeuge/build_woerterbuch.py")
     print("    python Werkzeuge/build_sitemap.py")

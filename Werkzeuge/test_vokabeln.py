@@ -43,6 +43,13 @@ HARTE FEHLER (Exit 1) — technisch bindend, brechen eine konsumierende Seite
       Kapitel hinter C2-Kapiteln, überspringt "Weiter" Kapitel und springt
       zurück. Abhilfe: python Werkzeuge/build_kapitelnummern.py
 
+  [14] Feste IDs (build_vokabel_ids.py): jeder Eintrag hat eine gültige,
+      einmalige "id"; Kapitel ↔ KapitelID eindeutig; keine ID über dem
+      Zähler in vokabel_ids.json; "ersetzt" nennt nur IDs, die es nicht mehr
+      gibt. Dazu der Vergleich mit dem letzten Commit: Ein unverändertes Wort
+      darf keine andere ID haben, ein gleichnamiges Kapitel keine andere
+      KapitelID. An den IDs soll der Lernfortschritt der Besucher hängen
+
 HINWEISE (⚠, kein Fehlschlag) — Ermessen oder Altbestand
 --------------------------------------------------------
   [9]  Wortart-Monokultur je Kapitel. Zwölf Altkapitel waren schon vor der
@@ -58,6 +65,10 @@ HINWEISE (⚠, kein Fehlschlag) — Ermessen oder Altbestand
        (`nana` = Oma / Minze) — deshalb Hinweis
   [12] par_id-Lücken in der Nummerierung (ap01 … apNNN)
   [13] nur_woerterbuch-Einträge stehen nicht geschlossen am Dateiende
+  [15] Vergleich mit dem letzten Commit: Eine ID ist verschwunden, ohne in
+       "ersetzt" zu stehen (in Ordnung, wenn das Wort bewusst gelöscht wurde),
+       oder bei einer ID haben sich Bosnisch UND Deutsch zugleich geändert
+       (Verdacht: anderes Wort unter alter ID)
 
 NICHT geprüft: alles Sprachliche. Ob eine Form ijekavisch, bosnisch-standard
 und im richtigen Register ist, entscheidet der `bosnisch-pruefer`-Subagent —
@@ -70,10 +81,13 @@ Exit-Code 0 = keine harten Fehler, 1 = mindestens einer.
 import re
 import sys
 import json
+import subprocess
 import collections
 
 from lb_testlib import (utf8_ausgabe, repo_root, ok, fail, warn,
                         errors, warnings)
+from build_vokabel_ids import (ist_vokabel_id, nummer, widersprueche,
+                               zaehler_lesen)
 
 utf8_ausgabe()
 REPO_ROOT = repo_root()
@@ -125,6 +139,126 @@ def wortart_von(e):
     if "Wortart (Genus)" in e:
         return "Substantiv"
     return e.get("Wortart", "")
+
+
+def stand_im_letzten_commit():
+    """vokabeln_flat.json aus dem letzten Commit — oder None, wenn git fehlt
+    oder die Datei dort nicht lesbar ist (dann entfällt nur der Vergleich)."""
+    try:
+        r = subprocess.run(
+            ["git", "-C", str(REPO_ROOT), "show",
+             "HEAD:" + JSON_PFAD.relative_to(REPO_ROOT).as_posix()],
+            capture_output=True, check=True)
+        return json.loads(r.stdout.decode("utf-8"))
+    except (OSError, subprocess.CalledProcessError, ValueError):
+        return None
+
+
+def pruefe_ids(daten, gut):
+    """[14] Feste IDs und [15] Vergleich mit dem letzten Commit."""
+    print("\n[14] Feste IDs")
+    vorher = len(errors)
+
+    ohne_id = [e["Bosnisch"] for e in daten if "id" not in e]
+    ohne_kid = [e["Bosnisch"] for e in daten
+                if not e.get("nur_woerterbuch") and "KapitelID" not in e]
+    for feld, liste in (("id", ohne_id), ("KapitelID", ohne_kid)):
+        if liste:
+            fail(f"{len(liste)} Einträge ohne {feld} ({', '.join(liste[:5])}"
+                 f"{' …' if len(liste) > 5 else ''}). Abhilfe: "
+                 f"python Werkzeuge/build_vokabel_ids.py")
+    for m in widersprueche(daten)[:15]:
+        fail(m)
+
+    # Zähler: Liegt eine ID darüber, wurde sie von Hand vergeben
+    vorhanden = {e["id"] for e in daten if ist_vokabel_id(e.get("id"))}
+    zaehler = zaehler_lesen()
+    if zaehler is None:
+        fail("Werkzeuge/vokabel_ids.json (Zähler) fehlt")
+    else:
+        for feld, grenze in (("id", "naechste_vokabel"),
+                             ("KapitelID", "naechstes_kapitel")):
+            zu_hoch = sorted({e[feld] for e in daten
+                              if re.fullmatch(r"[vk]\d+", str(e.get(feld, "")))
+                              and nummer(e[feld]) >= zaehler.get(grenze, 0)})
+            if zu_hoch:
+                fail(f"{feld} über dem Zählerstand: {', '.join(zu_hoch[:5])} — "
+                     f"IDs vergibt nur build_vokabel_ids.py")
+
+    # "ersetzt": alte IDs zusammengelegter Vokabeln
+    ersetzt_von = collections.defaultdict(list)
+    for e in daten:
+        if "ersetzt" not in e:
+            continue
+        liste = e["ersetzt"]
+        if (not isinstance(liste, list) or not liste
+                or not all(ist_vokabel_id(x) for x in liste)):
+            fail(f"„{e['Bosnisch']}“: \"ersetzt\" muss eine Liste von IDs sein, "
+                 f"z. B. [\"v1890\", \"v1891\"]")
+            continue
+        for x in liste:
+            ersetzt_von[x].append(e["Bosnisch"])
+            if x in vorhanden:
+                fail(f"„{e['Bosnisch']}“ ersetzt {x}, aber diesen Eintrag gibt "
+                     f"es noch")
+    for x, wer in ersetzt_von.items():
+        if len(wer) > 1:
+            fail(f"{x} wird mehrfach ersetzt: {', '.join(wer)}")
+
+    # ── Vergleich mit dem letzten Commit ─────────────────────────────
+    alt = stand_im_letzten_commit()
+    vergleich = alt is not None and any("id" in e for e in alt)
+    hinweise = 0
+    if vergleich:
+        neu_nach_id = {e["id"]: e for e in daten if "id" in e}
+        neu_nach_wort = collections.defaultdict(set)
+        for e in daten:
+            neu_nach_wort[(e["Bosnisch"], e["Deutsch"])].add(e.get("id"))
+        kid_neu = {e["Kapitelname"]: e.get("KapitelID") for e in daten
+                   if "Kapitelname" in e}
+        kid_alt = {e["Kapitelname"]: e.get("KapitelID") for e in alt
+                   if "Kapitelname" in e}
+
+        # Harte Fehler: gleiche Sache, andere ID
+        for e in alt:
+            jetzt = neu_nach_wort.get((e["Bosnisch"], e["Deutsch"]))
+            if jetzt and e.get("id") and e["id"] not in jetzt:
+                fail(f"„{e['Bosnisch']}“ hatte im letzten Commit die ID "
+                     f"{e['id']}, jetzt {', '.join(sorted(map(str, jetzt)))} — "
+                     f"IDs dürfen sich nie ändern")
+        for name, kid in kid_alt.items():
+            if kid and name in kid_neu and kid_neu[name] != kid:
+                fail(f"Kapitel „{name}“ hatte im letzten Commit die KapitelID "
+                     f"{kid}, jetzt {kid_neu[name]} — IDs dürfen sich nie ändern")
+
+        # Hinweise: könnte Absicht sein
+        weg = [e for e in alt if e.get("id") and e["id"] not in neu_nach_id
+               and e["id"] not in ersetzt_von
+               and (e["Bosnisch"], e["Deutsch"]) not in neu_nach_wort]
+        if weg:
+            hinweise += 1
+            warn(f"[15] {len(weg)} ID(s) seit dem letzten Commit verschwunden: "
+                 f"{', '.join(e['id'] + ' ' + e['Bosnisch'] for e in weg[:8])}"
+                 f"{' …' if len(weg) > 8 else ''}. In Ordnung, wenn das Wort "
+                 f"gelöscht wurde. Wurde es zusammengelegt, gehört die ID beim "
+                 f"neuen Eintrag in \"ersetzt\"")
+        for e in alt:
+            n = neu_nach_id.get(e.get("id"))
+            if n and n["Bosnisch"] != e["Bosnisch"] and n["Deutsch"] != e["Deutsch"]:
+                hinweise += 1
+                warn(f"[15] {e['id']}: aus „{e['Bosnisch']}“ ({e['Deutsch']}) "
+                     f"wurde „{n['Bosnisch']}“ ({n['Deutsch']}). Ist das ein "
+                     f"anderes Wort? Dann \"id\" löschen und "
+                     f"build_vokabel_ids.py ausführen")
+
+    if len(errors) == vorher:
+        gut(f"Alle {len(daten)} Einträge haben eine feste, einmalige ID")
+        if vergleich and not hinweise:
+            gut("Verglichen mit dem letzten Commit: keine ID geändert oder "
+                "verschwunden")
+        elif not vergleich:
+            gut("Vergleich mit dem letzten Commit entfällt (dort gibt es noch "
+                "keine IDs)")
 
 
 def main():
@@ -430,6 +564,9 @@ def main():
     if not doppelt:
         gut("Jede bosnische Form kommt genau einmal vor")
 
+    # ── [14]/[15] Feste IDs ──────────────────────────────────────────
+    pruefe_ids(daten, gut)
+
     # ── Ergebnis ─────────────────────────────────────────────────────
     print("\n══ Ergebnis ═══════════════════════════════════════════════")
     if errors:
@@ -439,6 +576,7 @@ def main():
         if warnings:
             print(f"  (dazu {len(warnings)} Hinweis(e))")
         print("\n  Nach der Korrektur nicht vergessen:")
+        print("    python Werkzeuge/build_vokabel_ids.py")
         print("    python Werkzeuge/build_kapitel_index.py")
         print("    python Werkzeuge/build_woerterbuch.py")
         print("    python Werkzeuge/build_sitemap.py")

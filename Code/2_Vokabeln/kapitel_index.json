@@ -1,780 +1,910 @@
 [
   {
     "Kapitel": 1,
+    "KapitelID": "k001",
     "Kapitelname": "Begrüßung & Alltagssprache",
     "Niveau": "A1",
     "Anzahl": 33
   },
   {
     "Kapitel": 2,
+    "KapitelID": "k002",
     "Kapitelname": "Höflichkeit & Anlässe",
     "Niveau": "A1",
     "Anzahl": 34
   },
   {
     "Kapitel": 3,
+    "KapitelID": "k003",
     "Kapitelname": "Zahlen & Mengen",
     "Niveau": "A1",
     "Anzahl": 32
   },
   {
     "Kapitel": 4,
+    "KapitelID": "k004",
     "Kapitelname": "Zahlen 11–1000 & Ordnungszahlen",
     "Niveau": "A1",
     "Anzahl": 34
   },
   {
     "Kapitel": 5,
+    "KapitelID": "k005",
     "Kapitelname": "Farben & Formen",
     "Niveau": "A1",
     "Anzahl": 33
   },
   {
     "Kapitel": 6,
+    "KapitelID": "k006",
     "Kapitelname": "Körper",
     "Niveau": "A1",
     "Anzahl": 30
   },
   {
     "Kapitel": 7,
+    "KapitelID": "k007",
     "Kapitelname": "Familie & Freunde",
     "Niveau": "A1",
     "Anzahl": 32
   },
   {
     "Kapitel": 8,
+    "KapitelID": "k008",
     "Kapitelname": "Verwandtschaft & Lebensphasen",
     "Niveau": "A1",
     "Anzahl": 31
   },
   {
     "Kapitel": 9,
+    "KapitelID": "k009",
     "Kapitelname": "Häufige Verben & Handlungen",
     "Niveau": "A1",
     "Anzahl": 30
   },
   {
     "Kapitel": 10,
+    "KapitelID": "k010",
     "Kapitelname": "Häufige Adverbien & Partikeln",
     "Niveau": "A1",
     "Anzahl": 34
   },
   {
     "Kapitel": 11,
+    "KapitelID": "k011",
     "Kapitelname": "Essen & Trinken",
     "Niveau": "A1",
     "Anzahl": 35
   },
   {
     "Kapitel": 12,
+    "KapitelID": "k012",
     "Kapitelname": "Obst & Gemüse",
     "Niveau": "A1",
     "Anzahl": 35
   },
   {
     "Kapitel": 13,
+    "KapitelID": "k013",
     "Kapitelname": "Mahlzeiten & Geschirr",
     "Niveau": "A1",
     "Anzahl": 33
   },
   {
     "Kapitel": 14,
+    "KapitelID": "k014",
     "Kapitelname": "Zeit & Datum",
     "Niveau": "A1",
     "Anzahl": 33
   },
   {
     "Kapitel": 15,
+    "KapitelID": "k015",
     "Kapitelname": "Uhrzeit & Jahreszeiten",
     "Niveau": "A1",
     "Anzahl": 32
   },
   {
     "Kapitel": 16,
+    "KapitelID": "k016",
     "Kapitelname": "Haus & Wohnen",
     "Niveau": "A1",
     "Anzahl": 34
   },
   {
     "Kapitel": 17,
+    "KapitelID": "k017",
     "Kapitelname": "Kleidung & Aussehen",
     "Niveau": "A1",
     "Anzahl": 34
   },
   {
     "Kapitel": 18,
+    "KapitelID": "k018",
     "Kapitelname": "Tiere",
     "Niveau": "A1",
     "Anzahl": 35
   },
   {
     "Kapitel": 19,
+    "KapitelID": "k019",
     "Kapitelname": "Wetter",
     "Niveau": "A1",
     "Anzahl": 22
   },
   {
     "Kapitel": 20,
+    "KapitelID": "k020",
     "Kapitelname": "Natur & Länder",
     "Niveau": "A1",
     "Anzahl": 35
   },
   {
     "Kapitel": 21,
+    "KapitelID": "k021",
     "Kapitelname": "Reisen & Verkehr",
     "Niveau": "A1",
     "Anzahl": 33
   },
   {
     "Kapitel": 22,
+    "KapitelID": "k022",
     "Kapitelname": "Verkehrsmittel & unterwegs",
     "Niveau": "A1",
     "Anzahl": 34
   },
   {
     "Kapitel": 23,
+    "KapitelID": "k023",
     "Kapitelname": "Alltag & Routine",
     "Niveau": "A2",
     "Anzahl": 32
   },
   {
     "Kapitel": 24,
+    "KapitelID": "k024",
     "Kapitelname": "In der Stadt & Wegbeschreibung 1",
     "Niveau": "A2",
     "Anzahl": 23
   },
   {
     "Kapitel": 25,
+    "KapitelID": "k025",
     "Kapitelname": "In der Stadt & Wegbeschreibung 2",
     "Niveau": "A2",
     "Anzahl": 23
   },
   {
     "Kapitel": 26,
+    "KapitelID": "k026",
     "Kapitelname": "Einkaufen & Geld 1",
     "Niveau": "A2",
     "Anzahl": 20
   },
   {
     "Kapitel": 27,
+    "KapitelID": "k027",
     "Kapitelname": "Einkaufen & Geld 2",
     "Niveau": "A2",
     "Anzahl": 19
   },
   {
     "Kapitel": 28,
+    "KapitelID": "k028",
     "Kapitelname": "Hobbys & Freizeit 1",
     "Niveau": "A2",
     "Anzahl": 20
   },
   {
     "Kapitel": 29,
+    "KapitelID": "k029",
     "Kapitelname": "Hobbys & Freizeit 2",
     "Niveau": "A2",
     "Anzahl": 24
   },
   {
     "Kapitel": 30,
+    "KapitelID": "k030",
     "Kapitelname": "Berufe & Arbeit 1",
     "Niveau": "A2",
     "Anzahl": 23
   },
   {
     "Kapitel": 31,
+    "KapitelID": "k031",
     "Kapitelname": "Berufe & Arbeit 2",
     "Niveau": "A2",
     "Anzahl": 18
   },
   {
     "Kapitel": 32,
+    "KapitelID": "k032",
     "Kapitelname": "Schule & Bildung",
     "Niveau": "A2",
     "Anzahl": 35
   },
   {
     "Kapitel": 33,
+    "KapitelID": "k033",
     "Kapitelname": "Gesundheit & Medizin",
     "Niveau": "A2",
     "Anzahl": 35
   },
   {
     "Kapitel": 34,
+    "KapitelID": "k034",
     "Kapitelname": "Gefühle & Charakter",
     "Niveau": "A2",
     "Anzahl": 35
   },
   {
     "Kapitel": 35,
+    "KapitelID": "k035",
     "Kapitelname": "Kommunikation & Medien",
     "Niveau": "A2",
     "Anzahl": 32
   },
   {
     "Kapitel": 36,
+    "KapitelID": "k036",
     "Kapitelname": "Kultur & Gesellschaft",
     "Niveau": "A2",
     "Anzahl": 35
   },
   {
     "Kapitel": 37,
+    "KapitelID": "k037",
     "Kapitelname": "Bosnische Küche",
     "Niveau": "A2",
     "Anzahl": 34
   },
   {
     "Kapitel": 38,
+    "KapitelID": "k038",
     "Kapitelname": "Religion & Glaube",
     "Niveau": "A2",
     "Anzahl": 33
   },
   {
     "Kapitel": 39,
+    "KapitelID": "k039",
     "Kapitelname": "Feiertage & Bräuche",
     "Niveau": "A2",
     "Anzahl": 21
   },
   {
     "Kapitel": 40,
+    "KapitelID": "k040",
     "Kapitelname": "Tiere: Haustiere & Tierhaltung",
     "Niveau": "A2",
     "Anzahl": 35
   },
   {
     "Kapitel": 41,
+    "KapitelID": "k041",
     "Kapitelname": "Tiere: Laute von Haus- & Hoftieren",
     "Niveau": "A2",
     "Anzahl": 35
   },
   {
     "Kapitel": 42,
+    "KapitelID": "k042",
     "Kapitelname": "Tiere: Bauernhof & Nutztiere",
     "Niveau": "A2",
     "Anzahl": 35
   },
   {
     "Kapitel": 43,
+    "KapitelID": "k043",
     "Kapitelname": "Tiere: Wald, Wiese & Kleintiere",
     "Niveau": "A2",
     "Anzahl": 34
   },
   {
     "Kapitel": 44,
+    "KapitelID": "k044",
     "Kapitelname": "Tiere: Zootiere",
     "Niveau": "A2",
     "Anzahl": 29
   },
   {
     "Kapitel": 45,
+    "KapitelID": "k045",
     "Kapitelname": "Familie: Verwandtschaft & Generationen",
     "Niveau": "A2",
     "Anzahl": 31
   },
   {
     "Kapitel": 46,
+    "KapitelID": "k046",
     "Kapitelname": "Familie: Onkel, Tante & Verwandtenbesuch",
     "Niveau": "A2",
     "Anzahl": 25
   },
   {
     "Kapitel": 47,
+    "KapitelID": "k047",
     "Kapitelname": "Familienalltag & Zuhause",
     "Niveau": "A2",
     "Anzahl": 25
   },
   {
     "Kapitel": 48,
+    "KapitelID": "k048",
     "Kapitelname": "Baby & Kleinkind",
     "Niveau": "A2",
     "Anzahl": 31
   },
   {
     "Kapitel": 49,
+    "KapitelID": "k049",
     "Kapitelname": "Arbeit & Karriere 1",
     "Niveau": "B1",
     "Anzahl": 22
   },
   {
     "Kapitel": 50,
+    "KapitelID": "k050",
     "Kapitelname": "Arbeit & Karriere 2",
     "Niveau": "B1",
     "Anzahl": 24
   },
   {
     "Kapitel": 51,
+    "KapitelID": "k051",
     "Kapitelname": "Bildung & Studium 1",
     "Niveau": "B1",
     "Anzahl": 18
   },
   {
     "Kapitel": 52,
+    "KapitelID": "k052",
     "Kapitelname": "Bildung & Studium 2",
     "Niveau": "B1",
     "Anzahl": 19
   },
   {
     "Kapitel": 53,
+    "KapitelID": "k053",
     "Kapitelname": "Technik & Internet 1",
     "Niveau": "B1",
     "Anzahl": 20
   },
   {
     "Kapitel": 54,
+    "KapitelID": "k054",
     "Kapitelname": "Technik & Internet 2",
     "Niveau": "B1",
     "Anzahl": 20
   },
   {
     "Kapitel": 55,
+    "KapitelID": "k055",
     "Kapitelname": "Gesundheit & Symptome 1",
     "Niveau": "B1",
     "Anzahl": 19
   },
   {
     "Kapitel": 56,
+    "KapitelID": "k056",
     "Kapitelname": "Gesundheit & Symptome 2",
     "Niveau": "B1",
     "Anzahl": 22
   },
   {
     "Kapitel": 57,
+    "KapitelID": "k057",
     "Kapitelname": "Persönlichkeit & Charakter",
     "Niveau": "B1",
     "Anzahl": 35
   },
   {
     "Kapitel": 58,
+    "KapitelID": "k058",
     "Kapitelname": "Gefühle & Beziehungen",
     "Niveau": "B1",
     "Anzahl": 35
   },
   {
     "Kapitel": 59,
+    "KapitelID": "k059",
     "Kapitelname": "Meinung & Diskussion 1",
     "Niveau": "B1",
     "Anzahl": 28
   },
   {
     "Kapitel": 60,
+    "KapitelID": "k060",
     "Kapitelname": "Meinung & Diskussion 2",
     "Niveau": "B1",
     "Anzahl": 17
   },
   {
     "Kapitel": 61,
+    "KapitelID": "k061",
     "Kapitelname": "Konnektoren & Redemittel",
     "Niveau": "B1",
     "Anzahl": 26
   },
   {
     "Kapitel": 62,
+    "KapitelID": "k062",
     "Kapitelname": "Reisen & Behörden 1",
     "Niveau": "B1",
     "Anzahl": 19
   },
   {
     "Kapitel": 63,
+    "KapitelID": "k063",
     "Kapitelname": "Reisen & Behörden 2",
     "Niveau": "B1",
     "Anzahl": 21
   },
   {
     "Kapitel": 64,
+    "KapitelID": "k064",
     "Kapitelname": "Behörden & Recht – Einstieg",
     "Niveau": "B1",
     "Anzahl": 30
   },
   {
     "Kapitel": 65,
+    "KapitelID": "k065",
     "Kapitelname": "Umgangssprache & Bosnizismen 1",
     "Niveau": "B1",
     "Anzahl": 28
   },
   {
     "Kapitel": 66,
+    "KapitelID": "k066",
     "Kapitelname": "Umgangssprache & Bosnizismen 2",
     "Niveau": "B1",
     "Anzahl": 25
   },
   {
     "Kapitel": 67,
+    "KapitelID": "k067",
     "Kapitelname": "Hausbau: Fundament & Mauerwerk",
     "Niveau": "B1",
     "Anzahl": 33
   },
   {
     "Kapitel": 68,
+    "KapitelID": "k068",
     "Kapitelname": "Hausbau: Dach & Gebäudeteile",
     "Niveau": "B1",
     "Anzahl": 29
   },
   {
     "Kapitel": 69,
+    "KapitelID": "k069",
     "Kapitelname": "Werkzeug & Baustelle",
     "Niveau": "B1",
     "Anzahl": 30
   },
   {
     "Kapitel": 70,
+    "KapitelID": "k070",
     "Kapitelname": "Handwerker & Gewerke",
     "Niveau": "B1",
     "Anzahl": 27
   },
   {
     "Kapitel": 71,
+    "KapitelID": "k071",
     "Kapitelname": "Einrichtung & Möbel",
     "Niveau": "B1",
     "Anzahl": 27
   },
   {
     "Kapitel": 72,
+    "KapitelID": "k072",
     "Kapitelname": "Wohnen zur Miete & Nebenkosten",
     "Niveau": "B1",
     "Anzahl": 35
   },
   {
     "Kapitel": 73,
+    "KapitelID": "k073",
     "Kapitelname": "Tiere: Laute & Merkmale der Wildtiere",
     "Niveau": "B1",
     "Anzahl": 33
   },
   {
     "Kapitel": 74,
+    "KapitelID": "k074",
     "Kapitelname": "Tiere: Wildtiere & Jagd",
     "Niveau": "B1",
     "Anzahl": 32
   },
   {
     "Kapitel": 75,
+    "KapitelID": "k075",
     "Kapitelname": "Tiere: Vögel",
     "Niveau": "B1",
     "Anzahl": 35
   },
   {
     "Kapitel": 76,
+    "KapitelID": "k076",
     "Kapitelname": "Tiere: Wasser & Meer",
     "Niveau": "B1",
     "Anzahl": 35
   },
   {
     "Kapitel": 77,
+    "KapitelID": "k077",
     "Kapitelname": "Tiere: Insekten & Imkerei",
     "Niveau": "B1",
     "Anzahl": 32
   },
   {
     "Kapitel": 78,
+    "KapitelID": "k078",
     "Kapitelname": "Tiere: Hof, Haltung & Tierarzt",
     "Niveau": "B1",
     "Anzahl": 35
   },
   {
     "Kapitel": 79,
+    "KapitelID": "k079",
     "Kapitelname": "Verwandtschaft durch Heirat & Paten",
     "Niveau": "B1",
     "Anzahl": 35
   },
   {
     "Kapitel": 80,
+    "KapitelID": "k080",
     "Kapitelname": "Liebe, Partnerschaft & Verlobung",
     "Niveau": "B1",
     "Anzahl": 23
   },
   {
     "Kapitel": 81,
+    "KapitelID": "k081",
     "Kapitelname": "Hochzeit & Hochzeitsbräuche",
     "Niveau": "B1",
     "Anzahl": 25
   },
   {
     "Kapitel": 82,
+    "KapitelID": "k082",
     "Kapitelname": "Schwangerschaft & Geburt",
     "Niveau": "B1",
     "Anzahl": 27
   },
   {
     "Kapitel": 83,
+    "KapitelID": "k083",
     "Kapitelname": "Erziehung & Kindheit",
     "Niveau": "B1",
     "Anzahl": 31
   },
   {
     "Kapitel": 84,
+    "KapitelID": "k084",
     "Kapitelname": "Alter, Rente & Pflege",
     "Niveau": "B1",
     "Anzahl": 27
   },
   {
     "Kapitel": 85,
+    "KapitelID": "k085",
     "Kapitelname": "Gesellschaft & Soziales",
     "Niveau": "B2",
     "Anzahl": 31
   },
   {
     "Kapitel": 86,
+    "KapitelID": "k086",
     "Kapitelname": "Politik & Staat",
     "Niveau": "B2",
     "Anzahl": 31
   },
   {
     "Kapitel": 87,
+    "KapitelID": "k087",
     "Kapitelname": "Umwelt & Klima",
     "Niveau": "B2",
     "Anzahl": 30
   },
   {
     "Kapitel": 88,
+    "KapitelID": "k088",
     "Kapitelname": "Wirtschaft & Finanzen",
     "Niveau": "B2",
     "Anzahl": 34
   },
   {
     "Kapitel": 89,
+    "KapitelID": "k089",
     "Kapitelname": "Medien & Öffentlichkeit",
     "Niveau": "B2",
     "Anzahl": 30
   },
   {
     "Kapitel": 90,
+    "KapitelID": "k090",
     "Kapitelname": "Recht & Justiz",
     "Niveau": "B2",
     "Anzahl": 30
   },
   {
     "Kapitel": 91,
+    "KapitelID": "k091",
     "Kapitelname": "Wissenschaft & Forschung",
     "Niveau": "B2",
     "Anzahl": 30
   },
   {
     "Kapitel": 92,
+    "KapitelID": "k092",
     "Kapitelname": "Abstrakte Begriffe & Konzepte",
     "Niveau": "B2",
     "Anzahl": 30
   },
   {
     "Kapitel": 93,
+    "KapitelID": "k093",
     "Kapitelname": "Kollokationen & feste Wendungen",
     "Niveau": "B2",
     "Anzahl": 30
   },
   {
     "Kapitel": 94,
+    "KapitelID": "k094",
     "Kapitelname": "Formeller Sprachgebrauch",
     "Niveau": "B2",
     "Anzahl": 30
   },
   {
     "Kapitel": 95,
+    "KapitelID": "k095",
     "Kapitelname": "Hausbau: Ausbau & Oberflächen",
     "Niveau": "B2",
     "Anzahl": 32
   },
   {
     "Kapitel": 96,
+    "KapitelID": "k096",
     "Kapitelname": "Hausbau: Haustechnik & Dämmung",
     "Niveau": "B2",
     "Anzahl": 35
   },
   {
     "Kapitel": 97,
+    "KapitelID": "k097",
     "Kapitelname": "Grundstück & Baugenehmigung",
     "Niveau": "B2",
     "Anzahl": 33
   },
   {
     "Kapitel": 98,
+    "KapitelID": "k098",
     "Kapitelname": "Amtliche Anerkennung & Papiere",
     "Niveau": "B2",
     "Anzahl": 33
   },
   {
     "Kapitel": 99,
+    "KapitelID": "k099",
     "Kapitelname": "Versicherung, Steuer & Soziales",
     "Niveau": "B2",
     "Anzahl": 34
   },
   {
     "Kapitel": 100,
+    "KapitelID": "k100",
     "Kapitelname": "Bankgeschäfte & Finanzen",
     "Niveau": "B2",
     "Anzahl": 34
   },
   {
     "Kapitel": 101,
+    "KapitelID": "k101",
     "Kapitelname": "Tierkunde, Artenschutz & Lebensräume",
     "Niveau": "B2",
     "Anzahl": 34
   },
   {
     "Kapitel": 102,
+    "KapitelID": "k102",
     "Kapitelname": "Ehe, Krise & Scheidung",
     "Niveau": "B2",
     "Anzahl": 28
   },
   {
     "Kapitel": 103,
+    "KapitelID": "k103",
     "Kapitelname": "Familienformen, Behörden & Dokumente",
     "Niveau": "B2",
     "Anzahl": 23
   },
   {
     "Kapitel": 104,
+    "KapitelID": "k104",
     "Kapitelname": "Familienbräuche & Religion",
     "Niveau": "B2",
     "Anzahl": 18
   },
   {
     "Kapitel": 105,
+    "KapitelID": "k105",
     "Kapitelname": "Familie & Diaspora",
     "Niveau": "B2",
     "Anzahl": 21
   },
   {
     "Kapitel": 106,
+    "KapitelID": "k106",
     "Kapitelname": "Tod, Trauer & Bestattung",
     "Niveau": "B2",
     "Anzahl": 24
   },
   {
     "Kapitel": 107,
+    "KapitelID": "k107",
     "Kapitelname": "Gehobene & abstrakte Lexik 1",
     "Niveau": "C1",
     "Anzahl": 32
   },
   {
     "Kapitel": 108,
+    "KapitelID": "k108",
     "Kapitelname": "Gehobene & abstrakte Lexik 2",
     "Niveau": "C1",
     "Anzahl": 32
   },
   {
     "Kapitel": 109,
+    "KapitelID": "k109",
     "Kapitelname": "Fachsprache: Recht & Verwaltung",
     "Niveau": "C1",
     "Anzahl": 31
   },
   {
     "Kapitel": 110,
+    "KapitelID": "k110",
     "Kapitelname": "Fachsprache: Medizin",
     "Niveau": "C1",
     "Anzahl": 33
   },
   {
     "Kapitel": 111,
+    "KapitelID": "k111",
     "Kapitelname": "Fachsprache: Wirtschaft",
     "Niveau": "C1",
     "Anzahl": 28
   },
   {
     "Kapitel": 112,
+    "KapitelID": "k112",
     "Kapitelname": "Redewendungen & Idiome",
     "Niveau": "C1",
     "Anzahl": 32
   },
   {
     "Kapitel": 113,
+    "KapitelID": "k113",
     "Kapitelname": "Gehobene Synonyme & Nuancen",
     "Niveau": "C1",
     "Anzahl": 29
   },
   {
     "Kapitel": 114,
+    "KapitelID": "k114",
     "Kapitelname": "Akademische Redemittel",
     "Niveau": "C1",
     "Anzahl": 26
   },
   {
     "Kapitel": 115,
+    "KapitelID": "k115",
     "Kapitelname": "Emotion & Haltung (nuanciert)",
     "Niveau": "C1",
     "Anzahl": 28
   },
   {
     "Kapitel": 116,
+    "KapitelID": "k116",
     "Kapitelname": "Bauvertrag & Abrechnung",
     "Niveau": "C1",
     "Anzahl": 23
   },
   {
     "Kapitel": 117,
+    "KapitelID": "k117",
     "Kapitelname": "Tiere in Redewendungen & Kultur",
     "Niveau": "C1",
     "Anzahl": 20
   },
   {
     "Kapitel": 118,
+    "KapitelID": "k118",
     "Kapitelname": "Erbe, Nachlass & Erbrecht",
     "Niveau": "C1",
     "Anzahl": 20
   },
   {
     "Kapitel": 119,
+    "KapitelID": "k119",
     "Kapitelname": "Familie, Gesellschaft & Wandel",
     "Niveau": "C1",
     "Anzahl": 25
   },
   {
     "Kapitel": 120,
+    "KapitelID": "k120",
     "Kapitelname": "Gehobener Familienwortschatz",
     "Niveau": "C1",
     "Anzahl": 21
   },
   {
     "Kapitel": 121,
+    "KapitelID": "k121",
     "Kapitelname": "Sprichwörter",
     "Niveau": "C2",
     "Anzahl": 30
   },
   {
     "Kapitel": 122,
+    "KapitelID": "k122",
     "Kapitelname": "Literatur- & Bildungssprache",
     "Niveau": "C2",
     "Anzahl": 32
   },
   {
     "Kapitel": 123,
+    "KapitelID": "k123",
     "Kapitelname": "Orientalizmi – Kulturlexik",
     "Niveau": "C2",
     "Anzahl": 30
   },
   {
     "Kapitel": 124,
+    "KapitelID": "k124",
     "Kapitelname": "Sevdah & Kulturerbe",
     "Niveau": "C2",
     "Anzahl": 28
   },
   {
     "Kapitel": 125,
+    "KapitelID": "k125",
     "Kapitelname": "Idiomatik & Stil",
     "Niveau": "C2",
     "Anzahl": 30
   },
   {
     "Kapitel": 126,
+    "KapitelID": "k126",
     "Kapitelname": "Archaismen & feierliche Sprache",
     "Niveau": "C2",
     "Anzahl": 23
   },
   {
     "Kapitel": 127,
+    "KapitelID": "k127",
     "Kapitelname": "Regionalismen & Diskurspartikeln",
     "Niveau": "C2",
     "Anzahl": 18
   },
   {
     "Kapitel": 128,
+    "KapitelID": "k128",
     "Kapitelname": "Traditionelle Baukultur",
     "Niveau": "C2",
     "Anzahl": 35
   },
   {
     "Kapitel": 129,
+    "KapitelID": "k129",
     "Kapitelname": "Archaischer & literarischer Familienwortschatz",
     "Niveau": "C2",
     "Anzahl": 18
   },
   {
     "Kapitel": 130,
+    "KapitelID": "k130",
     "Kapitelname": "Familie in Sprichwörtern & Redewendungen",
     "Niveau": "C2",
     "Anzahl": 17

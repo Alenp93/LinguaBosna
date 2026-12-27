@@ -243,6 +243,23 @@ etwa ein Beitrag pro Woche erscheint.
   Steht ein Wort noch nicht im Bestand, ist die Formwahl frei – dann aber im ganzen
   Projekt einheitlich. (Ausgenommen: feste Redewendungen wie „Bolje ikad nego nikad“,
   die als Einheit überliefert sind.)
+- **Feste IDs (seit Dezember 2026, verbindlich):** Jeder Eintrag hat eine `"id"` (`v0815`),
+  jeder Kapiteleintrag zusätzlich eine `"KapitelID"` (`k049`). IDs werden **nie geändert und
+  nie neu vergeben**, vergeben werden sie nur von `Werkzeuge/build_vokabel_ids.py` (Zähler:
+  `Werkzeuge/vokabel_ids.json`, mitcommitten). Die Zahl hat keine Bedeutung – nie eine
+  Kapitelnummer daraus ableiten.
+  - Neuer Eintrag: ohne `id` schreiben, dann das Skript laufen lassen. Beim Kopieren eines
+    Eintrags als Vorlage `id` löschen.
+  - Korrigiert, umbenannt, verschoben: `id` bleibt. Beim Verschieben in ein anderes Kapitel
+    `KapitelID` zusammen mit `Kapitel`, `Kapitelname` und `kategorie` anpassen.
+  - Anderes Wort an derselben Stelle: neue `id`. Kapitel geteilt: Teil 1 behält die `KapitelID`.
+  - Zusammengelegt: neue `id` plus `"ersetzt": ["v1890", "v1891"]` mit den alten IDs.
+
+  ⚠️ **Der Lernfortschritt der Besucher hängt noch NICHT an den IDs** (Schema-Version 6 nutzt
+  weiter Kapitelnummer und Wortform). Das kommt mit Session 2 aus
+  `Doku/Status/KONZEPT_Fortschritt_IDs.md`. Bis dahin gelten die Umzugstabellen unter
+  „Lernfortschritt-System" unverändert – am besten bis dahin keine Kapitel umbauen und keine
+  Vokabeln umbenennen.
 - JSON-Schema: `"Wortart (Genus)"` für Substantive, `"Wortart"` für andere Wortarten –
   **diese Konvention darf nicht gebrochen werden**
 - Verben: `aspekt`-Feld, 111 Aspektpaare über `par_id` (`ap01`–`ap111`, lückenlos belegt) verlinkt
@@ -300,7 +317,8 @@ etwa ein Beitrag pro Woche erscheint.
   Index zusätzlich zur vollen Liste – für die Vor-/Zurück-Kapitel-Navigation, während
   die volle Liste dort weiterhin für die Vokabeln des angezeigten Kapitels (und beim
   Trainer zusätzlich für kapitelübergreifende Wiederholungskarten) gebraucht wird.
-  **Nach jeder Änderung an `vokabeln_flat.json`** `python3 Werkzeuge/build_kapitel_index.py`
+  **Nach jeder Änderung an `vokabeln_flat.json`** (und nach `build_vokabel_ids.py`)
+  `python3 Werkzeuge/build_kapitel_index.py`
   ausführen und `kapitel_index.json` mitcommitten (`--check` prüft nur, ob er
   veraltet ist – analog zu `Werkzeuge/build_sitemap.py`).
 - **Progression: Grundwort nie über dem Kompositum.** `bruto plata` stand auf B2, `bruto`
@@ -386,7 +404,7 @@ Kapitel innerhalb eines Niveaus ist dabei gleich geblieben.
 **Neue Kapitel** also hinten anhängen (nächste freie Nummer, richtiges Niveau) und dann
 `python Werkzeuge/build_kapitelnummern.py` ausführen – es sortiert nach Niveau, schiebt die
 Nummern nach und behält Dateiformat und Reihenfolge der Einträge bei (`--check` prüft nur).
-Danach wie immer `Werkzeuge/build_kapitel_index.py` → `Werkzeuge/build_woerterbuch.py` → `Werkzeuge/build_sitemap.py`.
+Danach wie immer `Werkzeuge/build_vokabel_ids.py` → `Werkzeuge/build_kapitel_index.py` → `Werkzeuge/build_woerterbuch.py` → `Werkzeuge/build_sitemap.py`.
 `Werkzeuge/test_vokabeln.py` meldet eine falsche Reihenfolge als harten Fehler.
 Nebeneffekt wie im August 2026: alte `?kapitel=N`-Links zeigen auf ein anderes Kapitel.
 Der gespeicherte Lernfortschritt der Besucher (Haken, Karteikasten) wurde im November 2026
@@ -443,13 +461,14 @@ aus **drei** Teilen, die zusammengehören:
      Einteilung ergeben (Digraphen `Dž`/`Lj`/`Nj` als eigene Buchstaben), sonst zeigen
      dynamische und statische Seite unter demselben Buchstaben verschiedene Wörter.
 
-**Nach jeder Änderung an `vokabeln_flat.json`** also drei Skripte, in dieser Reihenfolge:
+**Nach jeder Änderung an `vokabeln_flat.json`** also vier Skripte, in dieser Reihenfolge:
 ```
+python3 Werkzeuge/build_vokabel_ids.py
 python3 Werkzeuge/build_kapitel_index.py
 python3 Werkzeuge/build_woerterbuch.py
 python3 Werkzeuge/build_sitemap.py
 ```
-Alle drei kennen `--check` (Exit 1, wenn veraltet) und alle drei Ergebnisse mitcommitten.
+Alle vier kennen `--check` (Exit 1, wenn veraltet) und alle vier Ergebnisse mitcommitten.
 
 ## Lernfortschritt-System
 
@@ -656,7 +675,9 @@ Für Kultur-Beiträge sind es drei Prüfungen: `Werkzeuge/test_kultur_beitrag.py
   maschinell nach: Wortart-Konvention (`Wortart (Genus)` vs. `Wortart`), ein Niveau je
   Kapitel, Kapitelgröße ≤ 35, Kapitelnummer ↔ -name eindeutig, `nur_woerterbuch` ohne
   Kapitelfelder, Aspektpaare (genau zwei Partner, je ein Aspekt, ein Niveau) und die
-  Sortierung nach Kapitelnummer samt aufsteigendem Niveau (A1 → C2). Das sind harte
+  Sortierung nach Kapitelnummer samt aufsteigendem Niveau (A1 → C2), feste IDs (vorhanden,
+  einmalig, gegenüber dem letzten Commit unverändert – deshalb **vor** dem Commit laufen
+  lassen). Das sind harte
   Fehler (Exit 1), weil jeder davon eine konsumierende Seite bricht. Zusätzlich als
   Hinweis: Wortart-Monokultur (zwölf Altkapitel sind per Namensliste
   `MISCHUNG_AUSNAHMEN` ausgenommen), Grundwort-über-Kompositum, doppelte

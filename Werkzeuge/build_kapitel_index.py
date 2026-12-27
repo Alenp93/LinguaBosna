@@ -23,6 +23,7 @@ Kapitelnummern werden NICHT fest verdrahtet, nur aus der JSON übernommen —
 das ist Bedingung dafür, dass eine künftige Neunummerierung (wie im August
 2026) weiterhin ohne Codeänderung funktioniert.
 
+Vorher muss build_vokabel_ids.py gelaufen sein (es ergänzt die KapitelID).
 Nach JEDER Änderung an vokabeln_flat.json ausführen und kapitel_index.json
 mitcommitten (analog zu build_sitemap.py / sitemap.xml).
 """
@@ -60,6 +61,9 @@ def build_index():
         if kap not in chapters:
             chapters[kap] = {
                 "Kapitel":     kap,
+                # Feste Kennung des Kapitels (build_vokabel_ids.py). Anders
+                # als die Nummer ändert sie sich bei einer Neunummerierung nie.
+                "KapitelID":   entry["KapitelID"],
                 "Kapitelname": entry["Kapitelname"],
                 "Niveau":      entry["Niveau"],
                 "Anzahl":      0,
@@ -76,7 +80,13 @@ def render(index):
 
 def main():
     check_only = "--check" in sys.argv[1:]
-    index = build_index()
+    try:
+        index = build_index()
+    except KeyError as e:
+        # Verständliche Meldung statt Traceback, wenn die IDs noch fehlen
+        print(f"✗ In vokabeln_flat.json fehlt das Feld {e} — bitte zuerst "
+              f"`python Werkzeuge/build_vokabel_ids.py` ausführen.")
+        sys.exit(1)
     text = render(index)
     target = REPO_ROOT / INDEX_REL
 

@@ -460,7 +460,7 @@ steckt in `/Code/LB_fortschritt.js`; das Modul wird von `LB_main.js` per
 auf jeder Seite. Es hängt sich öffentlich an `window.LBFortschritt`.
 
 - **Speicher-Key:** `linguabosna.fortschritt`, ein einziges JSON-Objekt mit
-  `version` (aktuell `5`), `vokabeln` (Kapitelnummer → `{name, zuletzt,
+  `version` (aktuell `6`), `vokabeln` (Kapitelnummer → `{name, zuletzt,
   durchgaenge}`), `grammatik` (Dateiname → `{gelesen, zuletzt, quiz:
   {punkte, max, am}}`) und `wiederholung` (siehe unten). Beim Vokabeleintrag steht der Kapitelname als
   Gegenprobe mit dabei: stimmt er nicht mehr mit der Karte überein (z. B. nach
@@ -491,6 +491,8 @@ auf jeder Seite. Es hängt sich öffentlich an `window.LBFortschritt`.
   waren. `migrieren()` führt die alten Karten über `KARTEN_ZUSAMMENLEGUNG_V5` zusammen
   (niedrigste Box, früheste Fälligkeit). Wird eine solche Sammelform später geändert, ändert
   sich der Schlüssel – dann ebenfalls eine Tabelle samt Version + 1 ergänzen.
+  **Schema-Version 6** macht dasselbe für „Akademische Redemittel“
+  (`KARTEN_ZUSAMMENLEGUNG_V6`).
 - **Was zählt als „geübt"/„gelesen":** Im Vokabeltrainer nur eine
   *vollständig* durchgearbeitete Lerneinheit (Teil 1 oder Teil 2 eines
   Kapitels) – die Wiederholung „nur falscher Karten" zählt nicht mit. Auf

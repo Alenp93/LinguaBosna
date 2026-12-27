@@ -30653,8 +30653,8 @@
     "Kapitel": 114,
     "Kapitelname": "Akademische Redemittel",
     "Niveau": "C1",
-    "Bosnisch": "u krajnjoj liniji",
-    "Deutsch": "letztlich",
+    "Bosnisch": "u krajnjoj liniji / u konačnici",
+    "Deutsch": "letztlich / letztendlich",
     "Wortart": "Phrase"
   },
   {
@@ -30671,18 +30671,9 @@
     "Kapitel": 114,
     "Kapitelname": "Akademische Redemittel",
     "Niveau": "C1",
-    "Bosnisch": "bez sumnje",
-    "Deutsch": "zweifellos",
+    "Bosnisch": "bez sumnje / nesumnjivo",
+    "Deutsch": "zweifellos / unzweifelhaft",
     "Wortart": "Phrase"
-  },
-  {
-    "kategorie": "Kapitel 114",
-    "Kapitel": 114,
-    "Kapitelname": "Akademische Redemittel",
-    "Niveau": "C1",
-    "Bosnisch": "nesumnjivo",
-    "Deutsch": "unzweifelhaft",
-    "Wortart": "Adverb"
   },
   {
     "kategorie": "Kapitel 114",
@@ -30709,15 +30700,6 @@
     "Niveau": "C1",
     "Bosnisch": "s tim na umu",
     "Deutsch": "vor diesem Hintergrund",
-    "Wortart": "Phrase"
-  },
-  {
-    "kategorie": "Kapitel 114",
-    "Kapitel": 114,
-    "Kapitelname": "Akademische Redemittel",
-    "Niveau": "C1",
-    "Bosnisch": "u konačnici",
-    "Deutsch": "letztendlich",
     "Wortart": "Phrase"
   },
   {

@@ -84,6 +84,8 @@
    alten Karten einmalig nach KARTEN_ZUSAMMENLEGUNG_V5 zusammen. Die
    neue Karte übernimmt den schwächsten Stand: niedrigste Box, früheste
    Fälligkeit — lieber einmal zu oft abfragen als zu selten.
+   Schema-Version 6 macht dasselbe für "Akademische Redemittel"
+   (Kapitel 114, Tabelle KARTEN_ZUSAMMENLEGUNG_V6).
 
    Warum "max" beim Quiz und nicht fest 10?
    Die meisten Grammatikseiten haben 10 Fragen, grammatik-alphabet.html
@@ -144,7 +146,7 @@
 
   // ── Konstanten ────────────────────────────────────────────
   var SPEICHER_KEY   = 'linguabosna.fortschritt';
-  var SCHEMA_VERSION = 5;
+  var SCHEMA_VERSION = 6;
 
   // Alte Kapitelnummer → neue Kapitelnummer (Umnummerierung November 2026,
   // nach Niveau sortiert: A1 1–22, A2 23–48, B1 49–84, B2 85–106,
@@ -188,6 +190,13 @@
     '61|osim toga / pored toga':   ['61|osim toga', '61|pored toga'],
     '61|zatim / nakon toga':       ['61|zatim', '61|nakon toga'],
     '61|zapravo / u stvari':       ['61|zapravo', '61|ustvari']
+  };
+
+  // Dasselbe für "Akademische Redemittel" — eigene Tabelle, weil Version 5
+  // schon veröffentlicht war. Nur für Stände der Version < 6.
+  var KARTEN_ZUSAMMENLEGUNG_V6 = {
+    '114|bez sumnje / nesumnjivo':          ['114|bez sumnje', '114|nesumnjivo'],
+    '114|u krajnjoj liniji / u konačnici':  ['114|u krajnjoj liniji', '114|u konačnici']
   };
 
   // Ab diesem Anteil richtiger Antworten gilt ein Grammatik-Quiz
@@ -317,14 +326,14 @@
     });
   }
 
-  // Version 4 → 5: mehrere Karten zu einer zusammenführen (Tabelle
-  // KARTEN_ZUSAMMENLEGUNG_V5). Gibt es zu keiner der alten Karten einen
+  // Version 4 → 5 und 5 → 6: mehrere Karten zu einer zusammenführen (Tabellen
+  // KARTEN_ZUSAMMENLEGUNG_V5 / _V6). Gibt es zu keiner der alten Karten einen
   // Eintrag, wird nichts angelegt. Sonst gilt je Feld der vorsichtigste
   // Wert: niedrigste Box, früheste Fälligkeit, jüngstes "zuletzt geübt".
   // Läuft gefahrlos mehrfach, weil die alten Schlüssel danach fehlen.
-  function kartenZusammenlegen(daten) {
-    Object.keys(KARTEN_ZUSAMMENLEGUNG_V5).forEach(function (neu) {
-      var alte    = KARTEN_ZUSAMMENLEGUNG_V5[neu];
+  function kartenZusammenlegen(daten, tabelle) {
+    Object.keys(tabelle).forEach(function (neu) {
+      var alte    = tabelle[neu];
       var gemerkt = null;
 
       alte.concat(neu).forEach(function (k) {
@@ -353,7 +362,7 @@
   // Version 3 → 4: Karten-Umzug, siehe kartenUmziehen(). Die Reihenfolge
   //   zählt: Stände < 3 bekommen ZUERST die neuen Kapitelnummern, DANN greift
   //   die Umzugstabelle (sie ist in der neuen Nummerierung geschrieben).
-  // Version 4 → 5: Karten-Zusammenlegung, siehe kartenZusammenlegen().
+  // Version 4 → 5 → 6: Karten-Zusammenlegungen, siehe kartenZusammenlegen().
   function migrieren(daten) {
     var vorher = Number(daten.version) || 1;   // fehlend/kaputt = ganz alt
 
@@ -369,7 +378,8 @@
     if (vorher < 4) kartenUmziehen(daten);
 
     // Zusammengefasste Vokabeln (Version < 5): Karten zusammenführen.
-    if (vorher < 5) kartenZusammenlegen(daten);
+    if (vorher < 5) kartenZusammenlegen(daten, KARTEN_ZUSAMMENLEGUNG_V5);
+    if (vorher < 6) kartenZusammenlegen(daten, KARTEN_ZUSAMMENLEGUNG_V6);
 
     daten.version = SCHEMA_VERSION;
     return daten;

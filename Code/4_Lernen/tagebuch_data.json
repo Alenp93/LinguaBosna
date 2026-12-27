@@ -1,7 +1,7 @@
 {
   "_hinweis": "Leitfragen für lernen-tagebuch.html (Lern-Tagebuch · Moj dnevnik). Reihenfolge der Fragen = Reihenfolge der Frage des Tages (Tagesnummer mod Anzahl, siehe Doku/Status/KONZEPT_Tagebuch.md, 3.2). Die Liste ist bewusst gemischt: Nie stehen zwei Fragen desselben Themas direkt hintereinander, auch nicht die letzte und die erste (nach Frage 30 kommt wieder Frage 1). {m|ž} = männliche/weibliche Form, die Seite setzt je nach Einstellung „Meine Form“ eine davon oder beide ein. In der Checkliste steht Bosnisch zwischen *Sternchen*, damit die Seite es mit lang=\"bs\" auszeichnen kann. Prüfung: python Werkzeuge/test_tagebuch_daten.py",
   "_felder": "id, thema, frage, frage_de, satzanfang, beispiel, beispiel_de, wortbank[] ({bs, de}, bs exakt wie in vokabeln_flat.json), grammatik_url (optional)",
-  "_regeln": "IDs nie ändern und nie neu vergeben: Sie stehen in gespeicherten Tagebuch-Einträgen. Fällt eine Frage weg, kommt ihre ID nach _entfernte_ids. A1 und A2 ohne Perfekt und Futur, Zuschnitt wie die Grammatikseiten des Niveaus (A1: Präsens, biti, keine sichtbaren Akkusativ-/Lokativ-Endungen in Satzanfang und Beispiel; A2: dazu Akkusativ, Lokativ, Adjektive, Modalverben, Personalpronomen). Ab B1 dazu Perfekt, Futur und alle Fälle; B1 hat keine Wortbank (leere Liste, die Seite blendet den Knopf „Wörter“ dann aus).",
+  "_regeln": "IDs nie ändern und nie neu vergeben: Sie stehen in gespeicherten Tagebuch-Einträgen. Fällt eine Frage weg, kommt ihre ID nach _entfernte_ids. A1 und A2 ohne Perfekt und Futur, Zuschnitt wie die Grammatikseiten des Niveaus (A1: Präsens, biti, keine sichtbaren Akkusativ-/Lokativ-Endungen in Satzanfang und Beispiel; A2: dazu Akkusativ, Lokativ, Adjektive, Modalverben, Personalpronomen). Ab B1 dazu Perfekt, Futur und alle Fälle; ab B1 gibt es keine Wortbank (leere Liste, die Seite blendet den Knopf „Wörter“ dann aus). B2: dazu Konditional I, Nebensätze, Enklitika-Kette, Aspekt und Passiv, aber kein Konditional II und kein Futur II (erst C1); Gedankenspiele also mit da + Präsens.",
   "_entfernte_ids": [],
   "teilen": {
     "_hinweis": "Zwei Fassungen der Bitte: ti für Familie und Freunde, Vi für Lehrkräfte. Der Lernende wählt beim Teilen (Session 3).",
@@ -1571,6 +1571,348 @@
           "beispiel_de": "In fünf Jahren werde ich in Sarajevo leben. Ich werde eine kleine Wohnung in der Nähe des Flusses kaufen.",
           "wortbank": [],
           "grammatik_url": "/Code/3_Grammatik/Grammatik_B1/grammatik-futur.html"
+        }
+      ]
+    },
+    "B2": {
+      "ziel_saetze": "5–8",
+      "checkliste": [
+        "„Würde“-Form: Passt das kleine Wort zur Person (*ja bih*, *ti bi*, *mi bismo*, *vi biste*, *oni bi*) und das Verb zu dir (*{radio|radila} bih*)? In der Umgangssprache hört man oft nur *bi*.",
+        "„Wenn ich Zeit hätte, würde ich …“: Im Teil mit *da* steht meist das Präsens, im anderen Teil die „würde“-Form (*Da imam vremena, {putovao|putovala} bih*).",
+        "Stehen die kleinen Wörter zusammen an zweiter Stelle, und zwar in dieser Reihenfolge: *sam* / *ću* / *bih*, dann *mi* / *mu*, dann *ga* / *ih*, dann *se*? Nur *je* (ist/hat) kommt ganz ans Ende (*Dala mi ga je*). *Nisam*, *neću* und *ne bih* zählen nicht dazu (*Jednom se nisam …*).",
+        "Vorgang oder Ergebnis? *{Čitao|Čitala} sam knjigu* heißt: Ich war am Lesen oder habe öfter darin gelesen. *{Pročitao|Pročitala} sam knjigu* heißt: Ich habe sie zu Ende gelesen. Nach *početi*, *prestati* und *nastaviti* steht der Vorgang (*{Počeo|Počela} sam učiti*).",
+        "Passt das Bindewort? *jer* = weil, *iako* = obwohl, *ako* = falls, *kada* = wenn/als (Zeit), *da* = dass/damit, *(to) što* = dass, nach Gefühl oder Bewertung (*{Sretan|Sretna} sam što …*, *Lijepo je to što …*). Das Verb rutscht danach nicht ans Satzende (*… jer sutra putujem u Sarajevo*)."
+      ],
+      "fragen": [
+        {
+          "id": "b2-rueckblick-01",
+          "thema": "rueckblick",
+          "frage": "Koji dan nikada nećeš zaboraviti?",
+          "frage_de": "Welchen Tag wirst du nie vergessen?",
+          "satzanfang": "Nikada neću zaboraviti dan kada …",
+          "beispiel": "Nikada neću zaboraviti dan kada sam {dobio|dobila} prvi posao. Dugo sam {čekao|čekala} odgovor, a onda je odjednom zazvonio telefon. Odmah sam {nazvao|nazvala} roditelje i svi smo plakali od sreće.",
+          "beispiel_de": "Ich werde nie den Tag vergessen, an dem ich meine erste Stelle bekommen habe. Ich habe lange auf eine Antwort gewartet, und dann klingelte plötzlich das Telefon. Ich habe sofort meine Eltern angerufen, und wir haben alle vor Glück geweint.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B2/grammatik-verbalaspekt.html"
+        },
+        {
+          "id": "b2-plaene-01",
+          "thema": "plaene",
+          "frage": "Šta bi {radio|radila} da imaš mjesec dana slobodno?",
+          "frage_de": "Was würdest du machen, wenn du einen Monat frei hättest?",
+          "satzanfang": "Da imam mjesec dana slobodno, …",
+          "beispiel": "Da imam mjesec dana slobodno, {putovao|putovala} bih po Bosni. Prvo bih {posjetio|posjetila} rodbinu, a onda bih {otišao|otišla} na planinu. Mobitel bih {ostavio|ostavila} kod kuće jer mi treba mir.",
+          "beispiel_de": "Wenn ich einen Monat frei hätte, würde ich durch Bosnien reisen. Zuerst würde ich die Verwandtschaft besuchen, und dann würde ich in die Berge fahren. Das Handy würde ich zu Hause lassen, weil ich Ruhe brauche.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B2/grammatik-konditional-1.html"
+        },
+        {
+          "id": "b2-sprache-01",
+          "thema": "sprache",
+          "frage": "Zašto ti je bosanski jezik važan?",
+          "frage_de": "Warum ist dir die bosnische Sprache wichtig?",
+          "satzanfang": "Bosanski mi je važan jer …",
+          "beispiel": "Bosanski mi je važan jer moja nana ne govori njemački. Kada razgovaramo na bosanskom, priča mi o stvarima koje ranije nisam {znao|znala}. Zato želim naučiti još više riječi.",
+          "beispiel_de": "Bosnisch ist mir wichtig, weil meine Oma kein Deutsch spricht. Wenn wir uns auf Bosnisch unterhalten, erzählt sie mir von Dingen, die ich früher nicht wusste. Deshalb möchte ich noch mehr Wörter lernen.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B2/grammatik-nebensaetze.html"
+        },
+        {
+          "id": "b2-arbeit-01",
+          "thema": "arbeit",
+          "frage": "Šta je bolje: raditi od kuće ili u kancelariji?",
+          "frage_de": "Was ist besser: von zu Hause oder im Büro arbeiten?",
+          "satzanfang": "Mislim da je bolje raditi …",
+          "beispiel": "Mislim da je bolje raditi od kuće jer ne gubim vrijeme na putu. Nedostatak je to što rjeđe vidim kolege. Zato bih {radio|radila} tri dana kod kuće, a dva dana u kancelariji.",
+          "beispiel_de": "Ich finde, es ist besser, von zu Hause zu arbeiten, weil ich unterwegs keine Zeit verliere. Ein Nachteil ist, dass ich die Kollegen seltener sehe. Deshalb würde ich drei Tage zu Hause und zwei Tage im Büro arbeiten.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B2/grammatik-nebensaetze.html"
+        },
+        {
+          "id": "b2-herkunft-01",
+          "thema": "herkunft",
+          "frage": "Šta je lijepo, a šta teško kada živiš između dvije zemlje?",
+          "frage_de": "Was ist schön und was ist schwer, wenn man zwischen zwei Ländern lebt?",
+          "satzanfang": "Lijepo je to što …, ali je teško kada …",
+          "beispiel": "Lijepo je to što imam prijatelje u obje zemlje. Teško je kada se godišnji odmor završi i kada se moram vratiti. Iako se često čujemo telefonom, to nije isto kao kada sjedimo zajedno.",
+          "beispiel_de": "Schön ist, dass ich in beiden Ländern Freunde habe. Schwer ist es, wenn der Urlaub zu Ende geht und ich zurückmuss. Obwohl wir oft telefonieren, ist es nicht dasselbe, wie zusammenzusitzen.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B2/grammatik-nebensaetze.html"
+        },
+        {
+          "id": "b2-familie-01",
+          "thema": "familie",
+          "frage": "Koji savjet iz porodice ti je pomogao?",
+          "frage_de": "Welcher Rat aus der Familie hat dir geholfen?",
+          "satzanfang": "Najbolji savjet mi je dala … / Najbolji savjet mi je dao …",
+          "beispiel": "Najbolji savjet mi je dala nana: ne odlučuj ništa kada si {ljut|ljuta}. Dala mi ga je prije mnogo godina, ali mi i danas pomaže. Kada se s nekim posvađam, prvo popijem čaj i razmislim.",
+          "beispiel_de": "Den besten Rat hat mir Oma gegeben: Entscheide nichts, wenn du wütend bist. Sie hat ihn mir vor vielen Jahren gegeben, aber er hilft mir bis heute. Wenn ich mich mit jemandem streite, trinke ich zuerst einen Tee und denke nach.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B2/grammatik-enklitika.html"
+        },
+        {
+          "id": "b2-behoerden-01",
+          "thema": "behoerden",
+          "frage": "Kako je prošao tvoj posljednji odlazak u općinu ili konzulat?",
+          "frage_de": "Wie ist dein letzter Gang zum Rathaus oder Konsulat gelaufen?",
+          "satzanfang": "Posljednji put sam {išao|išla} u …",
+          "beispiel": "Posljednji put sam {išao|išla} u konzulat zbog novog pasoša. {Čekao|Čekala} sam dva sata, a onda su mi na šalteru rekli da nedostaje jedna potvrda. {Morao|Morala} sam doći ponovo, ali sam na kraju ipak {predao|predala} zahtjev.",
+          "beispiel_de": "Das letzte Mal bin ich wegen eines neuen Passes zum Konsulat gegangen. Ich habe zwei Stunden gewartet, und dann haben sie mir am Schalter gesagt, dass eine Bescheinigung fehlt. Ich musste noch einmal kommen, aber am Ende habe ich den Antrag doch eingereicht.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B2/grammatik-verbalaspekt.html"
+        },
+        {
+          "id": "b2-befinden-01",
+          "thema": "befinden",
+          "frage": "Šta radiš kada te neko naljuti?",
+          "frage_de": "Was machst du, wenn dich jemand ärgert?",
+          "satzanfang": "Kada me neko naljuti, …",
+          "beispiel": "Kada me neko naljuti, prvo izađem iz kuće i malo prošetam. Ako se odmah posvađam, kažem nešto zbog čega mi je kasnije žao. Tek kada se smirim, razgovaram s tom osobom.",
+          "beispiel_de": "Wenn mich jemand ärgert, gehe ich zuerst aus dem Haus und ein bisschen spazieren. Wenn ich gleich zu streiten anfange, sage ich etwas, das mir später leidtut. Erst wenn ich mich beruhigt habe, rede ich mit der Person.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B2/grammatik-nebensaetze.html"
+        },
+        {
+          "id": "b2-rueckblick-02",
+          "thema": "rueckblick",
+          "frage": "Zbog koje odluke si danas {sretan|sretna}?",
+          "frage_de": "Über welche Entscheidung bist du heute glücklich?",
+          "satzanfang": "Danas sam {sretan|sretna} što sam …",
+          "beispiel": "Danas sam {sretan|sretna} što sam {upisao|upisala} kurs bosanskog. Dugo sam {razmišljao|razmišljala} o tome, a onda sam se jednog dana konačno {prijavio|prijavila}. Sada mogu razgovarati s rodbinom, iako još pravim greške.",
+          "beispiel_de": "Heute bin ich glücklich, dass ich einen Bosnischkurs belegt habe. Ich habe lange darüber nachgedacht, und eines Tages habe ich mich dann endlich angemeldet. Jetzt kann ich mich mit der Verwandtschaft unterhalten, obwohl ich noch Fehler mache.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B2/grammatik-verbalaspekt.html"
+        },
+        {
+          "id": "b2-wohnen-01",
+          "thema": "wohnen",
+          "frage": "Kako bi izgledala kuća tvojih snova?",
+          "frage_de": "Wie würde dein Traumhaus aussehen?",
+          "satzanfang": "Kuća mojih snova bi imala …",
+          "beispiel": "Kuća mojih snova bi imala veliku baštu i terasu. Nalazila bi se blizu rijeke, ali ne daleko od grada. Svako jutro bih {pio|pila} kahvu napolju i {slušao|slušala} ptice.",
+          "beispiel_de": "Mein Traumhaus hätte einen großen Garten und eine Terrasse. Es würde in der Nähe eines Flusses stehen, aber nicht weit von der Stadt. Jeden Morgen würde ich draußen Kaffee trinken und den Vögeln zuhören.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B2/grammatik-konditional-1.html"
+        },
+        {
+          "id": "b2-freizeit-01",
+          "thema": "freizeit",
+          "frage": "Da li bi {mogao|mogla} živjeti sedmicu dana bez mobitela?",
+          "frage_de": "Könntest du eine Woche ohne Handy leben?",
+          "satzanfang": "Bez mobitela bih {mogao|mogla} … / Bez mobitela ne bih {mogao|mogla} …",
+          "beispiel": "Bez mobitela bih {mogao|mogla} izdržati možda tri dana. Nedostajale bi mi poruke od prijatelja, ali bih konačno {čitao|čitala} više knjiga. Najteže bi mi bilo uveče jer tada obično gledam filmove na mobitelu.",
+          "beispiel_de": "Ohne Handy könnte ich es vielleicht drei Tage aushalten. Mir würden die Nachrichten von Freunden fehlen, aber ich würde endlich mehr Bücher lesen. Am schwersten wäre es für mich am Abend, weil ich dann gewöhnlich Filme auf dem Handy schaue.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B2/grammatik-konditional-1.html"
+        },
+        {
+          "id": "b2-herkunft-02",
+          "thema": "herkunft",
+          "frage": "Šta bi {pokazao|pokazala} prijateljima koji prvi put dolaze u Bosnu?",
+          "frage_de": "Was würdest du Freunden zeigen, die zum ersten Mal nach Bosnien kommen?",
+          "satzanfang": "Prvo bih im {pokazao|pokazala} …",
+          "beispiel": "Prvo bih im {pokazao|pokazala} Baščaršiju. Onda bismo zajedno otišli u Mostar i gledali ljude koji skaču sa Starog mosta. Na kraju bih ih {odveo|odvela} kod nane jer se tamo najbolje jede.",
+          "beispiel_de": "Zuerst würde ich ihnen die Baščaršija zeigen. Dann würden wir zusammen nach Mostar fahren und den Leuten zuschauen, die von der Alten Brücke springen. Am Ende würde ich sie zu Oma bringen, weil man dort am besten isst.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B2/grammatik-konditional-1.html"
+        },
+        {
+          "id": "b2-sprache-02",
+          "thema": "sprache",
+          "frage": "Kada se nisi {mogao|mogla} sjetiti neke bosanske riječi?",
+          "frage_de": "Wann ist dir einmal ein bosnisches Wort nicht eingefallen?",
+          "satzanfang": "Jednom se nisam {mogao|mogla} sjetiti riječi …",
+          "beispiel": "Jednom se nisam {mogao|mogla} sjetiti riječi „lopata“. {Pokazivao|Pokazivala} sam rukama šta mi treba i svi su se smijali. Prodavač me je ipak razumio, a tu riječ više nikada nisam {zaboravio|zaboravila}.",
+          "beispiel_de": "Einmal ist mir das Wort „lopata“ (Schaufel) nicht eingefallen. Ich habe mit den Händen gezeigt, was ich brauche, und alle haben gelacht. Der Verkäufer hat mich trotzdem verstanden, und das Wort habe ich nie wieder vergessen.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B2/grammatik-enklitika.html"
+        },
+        {
+          "id": "b2-plaene-02",
+          "thema": "plaene",
+          "frage": "Koje bi prednosti, a koje nedostatke imao život u Bosni?",
+          "frage_de": "Welche Vorteile und welche Nachteile hätte ein Leben in Bosnien?",
+          "satzanfang": "Velika prednost je to što …",
+          "beispiel": "Velika prednost je to što bih {bio|bila} blizu porodice. S druge strane, {morao|morala} bih tražiti novi posao, a to nije lako. Ipak vjerujem da bih tamo {živio|živjela} mirnije.",
+          "beispiel_de": "Ein großer Vorteil ist, dass ich in der Nähe der Familie wäre. Andererseits müsste ich eine neue Arbeit suchen, und das ist nicht leicht. Trotzdem glaube ich, dass ich dort ruhiger leben würde.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B2/grammatik-konditional-1.html"
+        },
+        {
+          "id": "b2-arbeit-02",
+          "thema": "arbeit",
+          "frage": "Šta ti je najvažnije kada biraš posao: plata, kolege ili slobodno vrijeme?",
+          "frage_de": "Was ist dir am wichtigsten, wenn du dir eine Arbeit aussuchst: Gehalt, Kollegen oder Freizeit?",
+          "satzanfang": "Najvažnije mi je da …",
+          "beispiel": "Najvažnije mi je da se dobro slažem s kolegama. Dobra plata mi ne pomaže ako svako jutro {nervozan|nervozna} idem na posao. Zato sam prošle godine {promijenio|promijenila} firmu, iako sada zarađujem malo manje.",
+          "beispiel_de": "Am wichtigsten ist mir, dass ich mich mit den Kollegen gut verstehe. Ein gutes Gehalt hilft mir nicht, wenn ich jeden Morgen nervös zur Arbeit gehe. Deshalb habe ich letztes Jahr die Firma gewechselt, obwohl ich jetzt etwas weniger verdiene.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B2/grammatik-nebensaetze.html"
+        },
+        {
+          "id": "b2-rueckblick-03",
+          "thema": "rueckblick",
+          "frage": "Iz koje greške si nešto {naučio|naučila}?",
+          "frage_de": "Aus welchem Fehler hast du etwas gelernt?",
+          "satzanfang": "Jednom sam {pogriješio|pogriješila} kada sam …",
+          "beispiel": "Jednom sam {pogriješio|pogriješila} kada sam {potpisao|potpisala} ugovor koji nisam {pročitao|pročitala} do kraja. Kasnije sam {morao|morala} platiti mnogo više nego što sam {mislio|mislila}. Sada uvijek sve pažljivo pročitam prije nego što potpišem.",
+          "beispiel_de": "Einmal habe ich einen Fehler gemacht, als ich einen Vertrag unterschrieben habe, den ich nicht bis zum Ende gelesen hatte. Später musste ich viel mehr bezahlen, als ich dachte. Jetzt lese ich immer alles sorgfältig durch, bevor ich unterschreibe.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B2/grammatik-verbalaspekt.html"
+        },
+        {
+          "id": "b2-familie-02",
+          "thema": "familie",
+          "frage": "Koji porodični običaj bi {prenio|prenijela} na djecu?",
+          "frage_de": "Welchen Familienbrauch würdest du an Kinder weitergeben?",
+          "satzanfang": "Na djecu bih {prenio|prenijela} …",
+          "beispiel": "Na djecu bih {prenio|prenijela} običaj da nedjeljom ručamo zajedno. Moji roditelji su uvijek gasili televizor i svi smo pričali o svom danu. {Volio|Voljela} bih da i moja djeca imaju taj osjećaj.",
+          "beispiel_de": "An Kinder würde ich den Brauch weitergeben, dass wir sonntags zusammen zu Mittag essen. Meine Eltern haben immer den Fernseher ausgemacht, und wir haben alle von unserem Tag erzählt. Ich hätte gern, dass auch meine Kinder dieses Gefühl haben.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B2/grammatik-konditional-1.html"
+        },
+        {
+          "id": "b2-essen-01",
+          "thema": "essen",
+          "frage": "Kako se kod vas pravi tvoje omiljeno jelo?",
+          "frage_de": "Wie wird bei euch dein Lieblingsgericht gemacht?",
+          "satzanfang": "Kod nas se pravi … / Kod nas se prave …",
+          "beispiel": "Kod nas se često pravi bosanski lonac. Meso i povrće se stavljaju u lonac, a onda se sve polako kuha nekoliko sati. Najljepše mi je kada zamiriše cijela kuća i kada svi sjednemo za sto.",
+          "beispiel_de": "Bei uns wird oft Bosnischer Topf gemacht. Fleisch und Gemüse werden in den Topf gelegt, und dann wird alles einige Stunden langsam gekocht. Am schönsten finde ich es, wenn das ganze Haus duftet und wir uns alle an den Tisch setzen.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B2/grammatik-passiv.html"
+        },
+        {
+          "id": "b2-behoerden-02",
+          "thema": "behoerden",
+          "frage": "Šta misliš o dvojnom državljanstvu?",
+          "frage_de": "Was denkst du über die doppelte Staatsbürgerschaft?",
+          "satzanfang": "Mislim da je dvojno državljanstvo …",
+          "beispiel": "Mislim da je dvojno državljanstvo dobra stvar jer ne moram birati između dvije zemlje. Prednost je i to što lakše putujem i radim. Nedostatak je to što mi treba mnogo obrazaca i potvrda.",
+          "beispiel_de": "Ich finde, die doppelte Staatsbürgerschaft ist eine gute Sache, weil ich mich nicht zwischen zwei Ländern entscheiden muss. Ein Vorteil ist auch, dass ich leichter reisen und arbeiten kann. Ein Nachteil ist, dass ich viele Formulare und Bescheinigungen brauche.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B2/grammatik-nebensaetze.html"
+        },
+        {
+          "id": "b2-befinden-02",
+          "thema": "befinden",
+          "frage": "Šta te brine, a šta ti daje nadu?",
+          "frage_de": "Was macht dir Sorgen, und was gibt dir Hoffnung?",
+          "satzanfang": "Brine me to što …, a nadu mi daje …",
+          "beispiel": "Brine me to što su moji roditelji sve stariji, a ja živim daleko od njih. Nadu mi daje to što su zdravi i što se svaki dan čujemo. Nadam se da ću ih ove godine češće posjećivati.",
+          "beispiel_de": "Mir macht Sorgen, dass meine Eltern immer älter werden und ich weit weg von ihnen lebe. Hoffnung gibt mir, dass sie gesund sind und dass wir jeden Tag voneinander hören. Ich hoffe, dass ich sie dieses Jahr öfter besuchen werde.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B2/grammatik-nebensaetze.html"
+        },
+        {
+          "id": "b2-rueckblick-04",
+          "thema": "rueckblick",
+          "frage": "Koja osoba je na tebe ostavila poseban utisak?",
+          "frage_de": "Welcher Mensch hat dich besonders beeindruckt?",
+          "satzanfang": "{Upoznao|Upoznala} sam ženu koja … / {Upoznao|Upoznala} sam čovjeka koji …",
+          "beispiel": "{Upoznao|Upoznala} sam ženu koja je sa šezdeset godina naučila njemački. Cijeli dan je radila, a uveče je išla na kurs. Uvijek kada mislim da je nešto preteško, sjetim se nje.",
+          "beispiel_de": "Ich habe eine Frau kennengelernt, die mit sechzig Jahren Deutsch gelernt hat. Sie hat den ganzen Tag gearbeitet, und abends ist sie zum Kurs gegangen. Immer wenn ich denke, dass etwas zu schwer ist, erinnere ich mich an sie.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B2/grammatik-nebensaetze.html"
+        },
+        {
+          "id": "b2-plaene-03",
+          "thema": "plaene",
+          "frage": "S kim bi se {zamijenio|zamijenila} na jedan dan?",
+          "frage_de": "Mit wem würdest du für einen Tag tauschen?",
+          "satzanfang": "Na jedan dan bih se {zamijenio|zamijenila} s … / Na jedan dan bih se {zamijenio|zamijenila} sa …",
+          "beispiel": "Na jedan dan bih se {zamijenio|zamijenila} s pilotom. {Volio|Voljela} bih vidjeti Sarajevo iz aviona. Ipak bih se rado {vratio|vratila} na svoj posao jer nemam strpljenja za duge letove.",
+          "beispiel_de": "Für einen Tag würde ich mit einem Piloten tauschen. Ich würde Sarajevo gern aus dem Flugzeug sehen. Trotzdem würde ich gern zu meiner eigenen Arbeit zurückkehren, weil ich keine Geduld für lange Flüge habe.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B2/grammatik-konditional-1.html"
+        },
+        {
+          "id": "b2-herkunft-03",
+          "thema": "herkunft",
+          "frage": "Gdje se osjećaš kao kod kuće i zašto?",
+          "frage_de": "Wo fühlst du dich zu Hause und warum?",
+          "satzanfang": "Kao kod kuće se osjećam …",
+          "beispiel": "Kao kod kuće se osjećam tamo gdje su moji ljudi. U Njemačkoj imam posao i prijatelje, a u Bosni rodbinu i uspomene. Iako me često pitaju koja mi je zemlja draža, ne želim birati.",
+          "beispiel_de": "Zu Hause fühle ich mich dort, wo meine Leute sind. In Deutschland habe ich Arbeit und Freunde und in Bosnien Verwandtschaft und Erinnerungen. Obwohl man mich oft fragt, welches Land mir lieber ist, möchte ich mich nicht entscheiden.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B2/grammatik-nebensaetze.html"
+        },
+        {
+          "id": "b2-feste-01",
+          "thema": "feste",
+          "frage": "Kakvu bi svadbu {volio|voljela}: veliku ili malu?",
+          "frage_de": "Was für eine Hochzeit hättest du gern: eine große oder eine kleine?",
+          "satzanfang": "{Volio|Voljela} bih svadbu na kojoj …",
+          "beispiel": "{Volio|Voljela} bih svadbu na kojoj su samo porodica i najbliži prijatelji. Da dođe tristo gostiju, ne bih {mogao|mogla} razgovarati sa svima. Moja majka bi ipak pozvala cijelo selo!",
+          "beispiel_de": "Ich hätte gern eine Hochzeit, auf der nur die Familie und die engsten Freunde sind. Wenn dreihundert Gäste kämen, könnte ich nicht mit allen reden. Meine Mutter würde trotzdem das ganze Dorf einladen!",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B2/grammatik-konditional-1.html"
+        },
+        {
+          "id": "b2-sprache-03",
+          "thema": "sprache",
+          "frage": "Kako djeca u dijaspori mogu najbolje naučiti bosanski?",
+          "frage_de": "Wie können Kinder in der Diaspora am besten Bosnisch lernen?",
+          "satzanfang": "Mislim da djeca najbolje uče kada …",
+          "beispiel": "Mislim da djeca najbolje uče kada jezik čuju svaki dan. Važno je da roditelji s njima govore bosanski, iako je njemački ponekad lakši. Dobro je i da djeca ljeto provode s rodbinom kako bi više razgovarala.",
+          "beispiel_de": "Ich denke, dass Kinder am besten lernen, wenn sie die Sprache jeden Tag hören. Es ist wichtig, dass die Eltern mit ihnen Bosnisch sprechen, obwohl Deutsch manchmal leichter ist. Es ist auch gut, wenn die Kinder den Sommer bei der Verwandtschaft verbringen, damit sie mehr reden.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B2/grammatik-nebensaetze.html"
+        },
+        {
+          "id": "b2-familie-03",
+          "thema": "familie",
+          "frage": "Oko čega se ne slažete u porodici?",
+          "frage_de": "Worüber seid ihr euch in der Familie nicht einig?",
+          "satzanfang": "U mojoj porodici se ne slažemo oko …",
+          "beispiel": "U mojoj porodici se ne slažemo oko godišnjeg odmora. Roditelji žele svake godine ići u Bosnu, a ja bih {volio|voljela} vidjeti i neku drugu zemlju. Iako se malo svađamo, na kraju uvijek nađemo rješenje.",
+          "beispiel_de": "In meiner Familie sind wir uns beim Urlaub nicht einig. Meine Eltern möchten jedes Jahr nach Bosnien fahren, und ich würde gern auch einmal ein anderes Land sehen. Obwohl wir ein bisschen streiten, finden wir am Ende immer eine Lösung.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B2/grammatik-nebensaetze.html"
+        },
+        {
+          "id": "b2-rueckblick-05",
+          "thema": "rueckblick",
+          "frage": "Šta se kod tebe promijenilo u posljednjih godinu dana?",
+          "frage_de": "Was hat sich bei dir im letzten Jahr verändert?",
+          "satzanfang": "U posljednjih godinu dana sam …",
+          "beispiel": "U posljednjih godinu dana sam {promijenio|promijenila} posao i stan. Dugo sam {tražio|tražila} i na kraju sam {našao|našla} stan s balkonom. {Počeo|Počela} sam i trčati, pa se osjećam mnogo bolje.",
+          "beispiel_de": "Im letzten Jahr habe ich die Arbeit und die Wohnung gewechselt. Ich habe lange gesucht und am Ende eine Wohnung mit Balkon gefunden. Ich habe auch angefangen zu laufen und fühle mich deshalb viel besser.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B2/grammatik-verbalaspekt.html"
+        },
+        {
+          "id": "b2-arbeit-03",
+          "thema": "arbeit",
+          "frage": "Da li bi se {preselio|preselila} zbog boljeg posla?",
+          "frage_de": "Würdest du für eine bessere Arbeit umziehen?",
+          "satzanfang": "Zbog boljeg posla bih se {preselio|preselila} … / Zbog boljeg posla se ne bih {preselio|preselila} …",
+          "beispiel": "Zbog boljeg posla bih se {preselio|preselila} samo ako to želi i moja porodica. Veća plata bi nam pomogla, ali bi djeca morala promijeniti školu. Zato bih prvo {razgovarao|razgovarala} sa svima, a tek onda bih {odlučio|odlučila}.",
+          "beispiel_de": "Für eine bessere Arbeit würde ich nur umziehen, wenn meine Familie das auch möchte. Ein höheres Gehalt würde uns helfen, aber die Kinder müssten die Schule wechseln. Deshalb würde ich zuerst mit allen reden und erst dann entscheiden.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B2/grammatik-konditional-1.html"
+        },
+        {
+          "id": "b2-herkunft-04",
+          "thema": "herkunft",
+          "frage": "Šta je izgrađeno ili obnovljeno u mjestu iz kojeg je tvoja porodica?",
+          "frage_de": "Was wurde in dem Ort gebaut oder erneuert, aus dem deine Familie kommt?",
+          "satzanfang": "U našem mjestu je izgrađen … / U našem mjestu je izgrađena …",
+          "beispiel": "U našem mjestu je obnovljena stara škola u koju je išao moj djed. Izgrađen je i novi most, pa se brže stiže do grada. Kada sam to {vidio|vidjela}, {bio|bila} sam {sretan|sretna}, iako mi nedostaje stari drveni most.",
+          "beispiel_de": "In unserem Ort wurde die alte Schule erneuert, in die mein Opa gegangen ist. Auch eine neue Brücke wurde gebaut, und so kommt man schneller in die Stadt. Als ich das gesehen habe, war ich glücklich, obwohl mir die alte Holzbrücke fehlt.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B2/grammatik-passiv.html"
+        },
+        {
+          "id": "b2-plaene-04",
+          "thema": "plaene",
+          "frage": "Šta bi danas {rekao|rekla} sebi kao djetetu?",
+          "frage_de": "Was würdest du heute dir selbst als Kind sagen?",
+          "satzanfang": "{Rekao|Rekla} bih sebi: …",
+          "beispiel": "{Rekao|Rekla} bih sebi: „Ne boj se grešaka!“ Kao dijete sam često {šutio|šutjela} kada nisam {znao|znala} neku riječ. Danas znam da se jezik najbolje uči kada se govori.",
+          "beispiel_de": "Ich würde mir sagen: „Hab keine Angst vor Fehlern!“ Als Kind habe ich oft geschwiegen, wenn ich ein Wort nicht wusste. Heute weiß ich, dass man eine Sprache am besten lernt, wenn man sie spricht.",
+          "wortbank": [],
+          "grammatik_url": "/Code/3_Grammatik/Grammatik_B2/grammatik-konditional-1.html"
         }
       ]
     }

@@ -433,6 +433,46 @@ Aufgefallen beim Schreiben der 30 B1-Leitfragen, Niveau-Vorschläge vom `bosnisc
 > **Bedeutung ergänzen:** `domaći` steht im Bestand nur als „häuslich / Haus-“, es fehlt
 > „hausgemacht“ (`domaća pita`, b1-herkunft-03).
 
+### Ergänzung B2 (2026-12-27)
+
+Aufgefallen beim Schreiben der 30 B2-Leitfragen, Niveau-Vorschläge vom `bosnisch-pruefer`.
+
+| Bosnisch | Deutsch | Wortart (Genus) | Niveau-Vorschlag | Gebraucht in / Notiz |
+|---|---|---|---|---|
+| dobiti | bekommen, erhalten | Verb (svršeni) | A1 | b2-rueckblick-01. Partner `dobijati` prüfen |
+| naći | finden | Verb (svršeni) | A1 | b2-familie-03, b2-rueckblick-05. Bisher nur `pronaći` und Wendungen (`naći se na raskršću`) |
+| razumjeti | verstehen | Verb | A1 | b2-sprache-02. Bisher nur in ganzen Sätzen |
+| osoba | Person | Substantiv (f) | A1 | b2-befinden-01, b2-rueckblick-04. Bisher nur `odrasla osoba` (A1) |
+| televizor | Fernseher | Substantiv (m) | A1 | b2-familie-02 |
+| gubiti | verlieren | Verb (nesvršeni) | A1 | b2-arbeit-01. Partner zu `izgubiti` (A1, im Bestand) |
+| omiljen | Lieblings- | Adjektiv | A2 | b2-essen-01. In A1/A2 noch bewusst umgangen (siehe oben) |
+| jednom | einmal | Adverb | A2 | b2-sprache-02, b2-rueckblick-03 |
+| san | Traum | Substantiv (m) | A2 | b2-wohnen-01 („kuća mojih snova“). Bisher nur `spavati zimski san` |
+| nalaziti se | sich befinden | Verb (nesvršeni) | A2 | b2-wohnen-01 |
+| gasiti / ugasiti | ausschalten, löschen | Verb | A2 | b2-familie-02. Aspektpaar |
+| promijeniti | ändern, wechseln | Verb (svršeni) | B1 | b2-arbeit-02, b2-arbeit-03, b2-rueckblick-05. Bisher nur `promijeniti se` (C1). Partner `mijenjati` prüfen |
+| odlučiti / odlučivati | entscheiden | Verb | B1 | b2-familie-01, b2-arbeit-03. Aspektpaar |
+| pogriješiti / griješiti | einen Fehler machen | Verb | B1 | b2-rueckblick-03. Aspektpaar |
+| naljutiti | (jdn.) verärgern | Verb (svršeni) | B1 | b2-befinden-01 |
+| razmisliti | nachdenken, überlegen | Verb (svršeni) | B1 | b2-familie-01. Partner zu `razmišljati` (B1, im Bestand) |
+| upisati | (einen Kurs) belegen, eintragen | Verb (svršeni) | B1 | b2-rueckblick-02. Bisher nur `upisati se` (A2) |
+| predati | abgeben, einreichen | Verb (svršeni) | B1 | b2-behoerden-01. Bisher nur `predati zahtjev` (B2), also greift „Grundwort nie über dem Kompositum“ |
+| šutjeti | schweigen | Verb (nesvršeni) | B1 | b2-plaene-04 |
+| odvesti | (jdn.) hinbringen, hinfahren | Verb (svršeni) | B1 | b2-herkunft-02 |
+| drven | hölzern, Holz- | Adjektiv | B1 | b2-herkunft-04 |
+| pilot | Pilot | Substantiv (m) | B1 | b2-plaene-03 |
+| brinuti | (jdm.) Sorgen machen | Verb (nesvršeni) | B2 | b2-befinden-02 („Brine me to što …“). Bisher nur `brinuti se` (A2) |
+| izdržati | aushalten | Verb (svršeni) | B2 | b2-freizeit-01 |
+| odlazak | Weggang, Gang (zu) | Substantiv (m) | B2 | b2-behoerden-01. Bisher nur `odlazak sa sela` (C1) |
+| zamirisati | (anfangen zu) duften | Verb (svršeni) | B2 | b2-essen-01 |
+
+> **Hier erneut gebraucht** (stehen schon weiter oben, Priorität steigt): `zaboraviti`, `odluka`,
+> `stvar`, `mjesto`, `zbog`, `što`, `prije nego što`, `odjednom`, `napolju`, `ljeti`, `kod kuće`,
+> `preseliti se`, `pokazivati`, `zvoniti`, `rado`, `slobodno vrijeme`.
+>
+> **Niveau prüfen:** `promijeniti se` und `tek` stehen im Bestand auf C1, kommen aber schon in
+> B2-Fragen vor. Vorschlag: beide auf B1.
+
 ---
 
 ## Offene Folgearbeit aus dem Tiere-Block (2026-09-02)

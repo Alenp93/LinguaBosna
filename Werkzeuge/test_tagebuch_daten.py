@@ -86,7 +86,9 @@ VOKABELN = REPO_ROOT / "Code" / "2_Vokabeln" / "vokabeln_flat.json"
 
 # Themen aus KONZEPT_Tagebuch.md, Abschnitt 3.1 (Feld „thema“).
 THEMEN = {"befinden", "tagesablauf", "essen", "wetter", "familie", "wohnen",
-          "arbeit", "freizeit", "herkunft", "feste", "plaene", "rueckblick"}
+          "arbeit", "freizeit", "herkunft", "feste", "plaene", "rueckblick",
+          # seit der B2-Ergänzung (27.12.2026):
+          "sprache", "behoerden"}
 NUR_AB_B1 = {"rueckblick"}
 
 NIVEAU_RANG = {"A1": 1, "A2": 2, "B1": 3, "B2": 4, "C1": 5, "C2": 6}

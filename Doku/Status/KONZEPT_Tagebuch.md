@@ -3,7 +3,8 @@
 > Stand: 2026-12-27 · Status: **Version 1 gebaut** (Sessions 1–4: Leitfragen A1/A2,
 > „Heute", „Meine Einträge" mit Teilen, Sichern/Wiederherstellen, Datenschutz-Abschnitt 12,
 > Karte in der Lernen-Übersicht). **B1 ergänzt** am 27.12.2026 (30 Leitfragen + Checkliste,
-> nur Daten). Nächster Schritt laut Abschnitt 10: B2-Leitfragen.
+> nur Daten). **B2 ergänzt** am 27.12.2026 (30 Leitfragen + Checkliste, nur Daten).
+> Nächster Schritt laut Abschnitt 10: Pools auf 60 Fragen je Niveau.
 > Regeln für Änderungen: `Doku/Workflows/WORKFLOW_Lernen.md`, Abschnitt 5.
 > Grundlage: `Doku/Workflows/WORKFLOW_Lernen.md`, `Code/LB_fortschritt.js`,
 > `Code/4_Lernen/lernen-uebersicht.html`, `lernen-satzbau.html`,
@@ -156,7 +157,7 @@ Schreibfeld bleibt auf eine Lesebreite von etwa 720 px begrenzt.
 Die Seite **bewertet nichts**. Die Hilfen machen den Anfang leichter und die eigene
 Kontrolle möglich.
 
-| Hilfe | A1 | A2 | B1 (ab Datenergänzung) | Umsetzung |
+| Hilfe | A1 | A2 | B1 und B2 | Umsetzung |
 |---|---|---|---|---|
 | **Satzanfang** | ✓ sichtbar | ✓ sichtbar | ✓ sichtbar | Knopf fügt ihn ins leere Feld ein (oder an der Cursorposition). |
 | **Beispielantwort** | ✓ aufklappbar | ✓ aufklappbar | ✓ aufklappbar | Standardmäßig zu, damit man nicht nur abschreibt. Mit deutscher Übersetzung. |
@@ -234,10 +235,14 @@ nichts selbst.**
   Modalverben), B1 mit Perfekt,
   Futur und Dativ. Das ist dieselbe Regel wie im Lückentext: **Die Übung verlangt nichts,
   was die Erklärseite des Niveaus noch nicht gelehrt hat.**
-- **B2 später** (Konditional, Nebensätze, Meinung äußern).
+- **B2** (seit 27.12.2026): Meinung begründen, abwägen, Gedankenspiele, ausführlicher erzählen.
+  Zuschnitt: Konditional I, Nebensätze, Enklitika-Kette, Verbalaspekt, Passiv. **Kein
+  Konditional II und kein Futur II**, beides lehrt erst die C1-Seite. Gedankenspiele stehen
+  deshalb mit *da* + Präsens (*Da imam vremena, {putovao|putovala} bih*).
 - **Themen (Feld `thema`):** Befinden · Tagesablauf · Essen & Trinken · Wetter &
   Jahreszeiten · Familie & Freunde · Wohnen · Arbeit & Schule · Freizeit · Bosnien &
-  Herkunft · Feste · Pläne & Wünsche · Rückblick (nur B1: gestern, letzte Woche).
+  Herkunft · Feste · Pläne & Wünsche · Rückblick (ab B1: gestern, letzte Woche) ·
+  Sprache und Behörden (`sprache`, `behoerden`, seit der B2-Ergänzung).
   Fragen zum Thema „Bosnien & Herkunft" sind diaspora-first, aber nie die einzige Wahl:
   „Andere Frage" führt immer weiter.
 
@@ -670,8 +675,8 @@ spätere Entscheidung (siehe 10).
 
 **Name:** Karte und `<h1>`: **Lern-Tagebuch**, Untertitel **„Moj dnevnik – jeden Tag
 ein paar Sätze auf Bosnisch"** (`lang="bs"` um „Moj dnevnik").
-Karte: Icon `fa-book-open` oder `fa-pen-nib`, Etikett „A1–B1 · Schreiben",
-`data-niveau="A1 A2 B1"` (mit B2 erweitern). Sie steht **an zweiter Stelle**, direkt hinter „Vokabeln
+Karte: Icon `fa-book-open` oder `fa-pen-nib`, Etikett „A1–B2 · Schreiben",
+`data-niveau="A1 A2 B1 B2"`. Sie steht **an zweiter Stelle**, direkt hinter „Vokabeln
 wiederholen": Beides sind tägliche Routinen. Plakette „Heute geschrieben ✓" nach dem
 Muster von `faelligBadge`.
 
@@ -744,9 +749,25 @@ nachgezogen. Verteilung: Rückblick 6 · Pläne 4 · Herkunft 3 · Familie 3 · 
 Freizeit, Essen, Wohnen, Feste je 2 · Tagesablauf 1 · Wetter 1. Wörter, die im Bestand fehlen,
 stehen in `VOKABEL_BACKLOG.md`.
 
+### Zweite Ergänzung: B2 (nur Daten) – erledigt am 27.12.2026
+
+30 B2-Fragen und eine Checkliste mit 5 Punkten (Konditional-Form, *da* + Präsens im
+Gedankenspiel, Enklitika-Kette, Aspekt, Bindewörter), ohne Wortbank, 5–8 Sätze.
+
+**Ergebnis:** Kein Code nötig; auf der Tagebuch-Seite wurden wieder nur zwei Niveau-Angaben im
+Text nachgezogen, im Prüfskript kamen die Themen `sprache` und `behoerden` dazu. Verteilung:
+Rückblick 5 · Herkunft 4 · Pläne 4 · Arbeit, Familie, Sprache je 3 · Behörden, Befinden je 2 ·
+Wohnen, Freizeit, Essen, Feste je 1 (Wetter und Tagesablauf bewusst nicht). Grammatik-Links:
+Nebensätze 11 · Konditional I 10 · Aspekt 5 · Enklitika 2 · Passiv 2. Sorgen, Streit und
+Zugehörigkeit sind offen gefragt, ohne Krieg oder Politik vorzugeben. Wörter, die im Bestand
+fehlen, stehen in `VOKABEL_BACKLOG.md`. Der `bosnisch-pruefer` fand keinen Grammatikfehler; seine
+Vorschläge hat Alen am 27.12.2026 übernommen (Ausnahme: *volio bih svadbu* bleibt).
+*(to) što* („dass“ nach Gefühl oder Bewertung) erklärt bisher keine Grammatikseite, nur die
+B2-Checkliste.
+
 ### Später (V2 und danach)
 
-- **B2-Fragen** (Meinung, Konditional, Nebensätze), dann Pools auf 60 je Niveau.
+- **Pools auf 60 Fragen je Niveau** erweitern.
 - **„Vor 30 Tagen hast du geschrieben …"**: dieselbe Frage im Vergleich.
 - **Unterschiede zur korrigierten Fassung farbig markieren** (Wort-für-Wort-Vergleich).
 - **Export als lesbarer Text / Druckansicht** (z. B. für Lehrer oder zum Ausdrucken).
